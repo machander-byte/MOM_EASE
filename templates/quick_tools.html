@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Tools - MomEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../static/css/playful.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../home_standalone.html">
+                <i class="fas fa-home-heart text-primary"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-tools"></i> Tools
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="quick_tools.html">Quick Tools Hub</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-language"></i> <span id="languageText">English</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="hi">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="te">తెలుగు</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> <span id="usernameDisplay">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+<div class="hero-section text-center fade-in">
+    <h1><i class="fas fa-tools"></i> Quick Tools Hub</h1>
+    <p class="lead">Access all your family management tools in one place</p>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow-soft">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="fas fa-th-large"></i> All Quick Tools</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <!-- Health Tracker Tool -->
+                    <div class="col-md-3 mb-4">
+                        <div class="card text-center h-100 gradient-card-blue animated-card">
+                            <div class="card-body">
+                                <i class="fas fa-heartbeat fa-3x mb-3"></i>
+                                <h5>Health Tracker</h5>
+                                <p class="card-text">Monitor family health and wellness</p>
+                                <a href="health_tool.html" class="btn btn-sm btn-primary mt-2">Open Health</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Budget Tracker Tool -->
+                    <div class="col-md-3 mb-4">
+                        <div class="card text-center h-100 gradient-card-green animated-card">
+                            <div class="card-body">
+                                <i class="fas fa-money-bill-wave fa-3x mb-3"></i>
+                                <h5>Budget Tracker</h5>
+                                <p class="card-text">Manage family finances and expenses</p>
+                                <a href="budget_tool.html" class="btn btn-sm btn-primary mt-2">Open Budget</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Notes & Reminders Tool -->
+                    <div class="col-md-3 mb-4">
+                        <div class="card text-center h-100 gradient-card-purple animated-card">
+                            <div class="card-body">
+                                <i class="fas fa-sticky-note fa-3x mb-3"></i>
+                                <h5>Notes & Reminders</h5>
+                                <p class="card-text">Keep track of important information</p>
+                                <a href="notes_tool.html" class="btn btn-sm btn-primary mt-2">Open Notes</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Learning Sessions Tool -->
+                    <div class="col-md-3 mb-4">
+                        <div class="card text-center h-100 gradient-card-orange animated-card">
+                            <div class="card-body">
+                                <i class="fas fa-chalkboard-teacher fa-3x mb-3"></i>
+                                <h5>Learning Sessions</h5>
+                                <p class="card-text">Track children's learning activities</p>
+                                <a href="sessions_tool.html" class="btn btn-sm btn-primary mt-2">Open Sessions</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Messages Tool -->
+                    <div class="col-md-3 mb-4">
+                        <div class="card text-center h-100 gradient-card-pink animated-card">
+                            <div class="card-body">
+                                <i class="fas fa-envelope fa-3x mb-3"></i>
+                                <h5>Messages</h5>
+                                <p class="card-text">Communicate with family and teachers</p>
+                                <a href="inbox_tool.html" class="btn btn-sm btn-primary mt-2">Open Messages</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-lightbulb"></i> Quick Tips</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex">
+                            <i class="fas fa-check-circle text-success mt-1 me-2"></i>
+                            <p class="mb-0">Use the Calendar to schedule recurring family activities</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex">
+                            <i class="fas fa-check-circle text-success mt-1 me-2"></i>
+                            <p class="mb-0">Track health metrics regularly in the Health Tracker</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="d-flex">
+                            <i class="fas fa-check-circle text-success mt-1 me-2"></i>
+                            <p class="mb-0">Set reminders for important tasks and appointments</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Language Switcher JS -->
+    <script src="../static/js/language-switcher.js"></script>
+    
+    <script>
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize language switching
+            if (typeof updatePageLanguage === 'function') {
+                // Small delay to ensure language switcher is fully loaded
+                setTimeout(function() {
+                    updatePageLanguage();
+                }, 100);
+            }
+            
+            // Set up language switching event listeners
+            if (typeof switchLanguage === 'function') {
+                // Use a slight delay to ensure DOM is fully ready
+                setTimeout(function() {
+                    const languageItems = document.querySelectorAll('[data-lang]');
+                    languageItems.forEach(item => {
+                        // Remove any existing event listeners to prevent duplication
+                        item.removeEventListener('click', handleLanguageSwitch);
+                        // Add the event listener
+                        item.addEventListener('click', handleLanguageSwitch);
+                    });
+                }, 150);
+            }
+            
+            // Apply saved theme
+            const savedTheme = localStorage.getItem('selectedTheme');
+            if (savedTheme) {
+                document.body.classList.add(`theme-${savedTheme}`);
+            }
+            
+            // Handle logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('user');
+                    window.location.href = '../home_standalone.html';
+                });
+            }
+            
+            // Display user information
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && user.username) {
+                const usernameDisplay = document.getElementById('usernameDisplay');
+                if (usernameDisplay) {
+                    usernameDisplay.textContent = user.username;
+                }
+            }
+        });
+        
+        // Separate function to handle language switching to avoid duplication
+        function handleLanguageSwitch(e) {
+            e.preventDefault();
+            const lang = this.getAttribute('data-lang');
+            switchLanguage(lang);
+        }
+    </script>
+</body>
+</html>

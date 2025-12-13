@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracker - MomEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../static/css/playful.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../home_standalone.html">
+                <i class="fas fa-home-heart text-primary"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../home_standalone.html">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard_standalone.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="routine.html">
+                            <i class="fas fa-calendar-alt"></i> Daily Routine
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="poems_stories.html">
+                            <i class="fas fa-book-open"></i> Poems & Stories
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-tools"></i> Tools
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="calendar_tool.html">Calendar</a></li>
+                            <li><a class="dropdown-item" href="health_tool.html">Health Tracker</a></li>
+                            <li><a class="dropdown-item" href="budget_tool.html">Budget Tracker</a></li>
+                            <li><a class="dropdown-item" href="notes_tool.html">Notes & Reminders</a></li>
+                            <li><a class="dropdown-item" href="sessions_tool.html">Learning Sessions</a></li>
+                            <li><a class="dropdown-item" href="inbox_tool.html">Messages</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="quick_tools.html">Quick Tools Hub</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-language"></i> <span id="languageText">English</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="hi">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="te">తెలుగు</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> <span id="usernameDisplay">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <div class="hero-section text-center fade-in">
+            <h1><i class="fas fa-money-bill-wave"></i> Family Budget Tracker</h1>
+            <p class="lead">Manage your family finances and expenses</p>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center gradient-card-green shadow-soft">
+                    <div class="card-body">
+                        <i class="fas fa-wallet fa-2x mb-3"></i>
+                        <h5>Total Balance</h5>
+                        <h3>$2,450<span class="small">.00</span></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center gradient-card-blue shadow-soft">
+                    <div class="card-body">
+                        <i class="fas fa-arrow-down fa-2x mb-3 text-success"></i>
+                        <h5>Income</h5>
+                        <h3>$8,200<span class="small">.00</span></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center gradient-card-pink shadow-soft">
+                    <div class="card-body">
+                        <i class="fas fa-arrow-up fa-2x mb-3 text-danger"></i>
+                        <h5>Expenses</h5>
+                        <h3>$5,750<span class="small">.00</span></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center gradient-card-purple shadow-soft">
+                    <div class="card-body">
+                        <i class="fas fa-piggy-bank fa-2x mb-3"></i>
+                        <h5>Savings</h5>
+                        <h3>$1,200<span class="small">.00</span></h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow-soft">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-chart-pie"></i> Expense Breakdown</h5>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary me-1">
+                                <i class="fas fa-sync"></i> Refresh
+                            </button>
+                            <button class="btn btn-sm btn-primary">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="budgetChart" height="300"></canvas>
+                    </div>
+                </div>
+                
+                <div class="card shadow-soft mt-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-receipt"></i> Recent Transactions</h5>
+                        <button class="btn btn-sm btn-primary">
+                            <i class="fas fa-plus"></i> Add Transaction
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Category</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Dec 10, 2025</td>
+                                        <td>Grocery Shopping</td>
+                                        <td><span class="badge bg-success">Food</span></td>
+                                        <td class="text-danger">-$125.50</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dec 8, 2025</td>
+                                        <td>Children's School Fees</td>
+                                        <td><span class="badge bg-primary">Education</span></td>
+                                        <td class="text-danger">-$850.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dec 5, 2025</td>
+                                        <td>Salary Deposit</td>
+                                        <td><span class="badge bg-info">Income</span></td>
+                                        <td class="text-success">+$4,200.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dec 3, 2025</td>
+                                        <td>Doctor Visit</td>
+                                        <td><span class="badge bg-warning">Health</span></td>
+                                        <td class="text-danger">-$180.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dec 1, 2025</td>
+                                        <td>Utility Bills</td>
+                                        <td><span class="badge bg-danger">Utilities</span></td>
+                                        <td class="text-danger">-$220.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card shadow-soft mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5><i class="fas fa-plus-circle"></i> Add Transaction</h5>
+                    </div>
+                    <div class="card-body">
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <input type="text" class="form-control" placeholder="e.g., Grocery Shopping">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Amount</label>
+                                <input type="number" class="form-control" placeholder="0.00">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Type</label>
+                                <select class="form-select">
+                                    <option>Expense</option>
+                                    <option>Income</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Category</label>
+                                <select class="form-select">
+                                    <option>Food</option>
+                                    <option>Education</option>
+                                    <option>Health</option>
+                                    <option>Utilities</option>
+                                    <option>Entertainment</option>
+                                    <option>Transportation</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Date</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="fas fa-save"></i> Save Transaction
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card shadow-soft">
+                    <div class="card-header bg-info text-white">
+                        <h5><i class="fas fa-lightbulb"></i> Budget Tips</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <div class="d-flex">
+                                    <i class="fas fa-lightbulb text-warning me-2 mt-1"></i>
+                                    <div>
+                                        <h6>Track Daily Expenses</h6>
+                                        <p class="small mb-0">Record small purchases to avoid budget surprises</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="mb-3">
+                                <div class="d-flex">
+                                    <i class="fas fa-lightbulb text-warning me-2 mt-1"></i>
+                                    <div>
+                                        <h6>Set Category Limits</h6>
+                                        <p class="small mb-0">Allocate specific amounts for each spending category</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="d-flex">
+                                    <i class="fas fa-lightbulb text-warning me-2 mt-1"></i>
+                                    <div>
+                                        <h6>Review Monthly</h6>
+                                        <p class="small mb-0">Analyze spending patterns to improve next month</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Language Switcher JS -->
+    <script src="../static/js/language-switcher.js"></script>
+    
+    <script>
+        // Initialize budget chart
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize language switching
+            if (typeof updatePageLanguage === 'function') {
+                updatePageLanguage();
+            }
+            
+            // Set up language switching event listeners if not already set up
+            if (typeof switchLanguage === 'function') {
+                const languageItems = document.querySelectorAll('[data-lang]');
+                languageItems.forEach(item => {
+                    // Check if event listener is already attached
+                    if (!item.dataset.listenerAttached) {
+                        item.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            const lang = this.getAttribute('data-lang');
+                            switchLanguage(lang);
+                        });
+                        item.dataset.listenerAttached = 'true';
+                    }
+                });
+            }
+            
+            // Apply saved theme
+            const savedTheme = localStorage.getItem('selectedTheme');
+            if (savedTheme) {
+                document.body.classList.add(`theme-${savedTheme}`);
+            }
+            
+            // Handle logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('user');
+                    window.location.href = '../home_standalone.html';
+                });
+            }
+            
+            // Display user information
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && user.username) {
+                const usernameDisplay = document.getElementById('usernameDisplay');
+                if (usernameDisplay) {
+                    usernameDisplay.textContent = user.username;
+                }
+            }
+            
+            // Initialize budget chart
+            const ctx = document.getElementById('budgetChart').getContext('2d');
+            const budgetChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Food', 'Education', 'Health', 'Utilities', 'Entertainment', 'Savings'],
+                    datasets: [{
+                        data: [30, 25, 15, 10, 10, 10],
+                        backgroundColor: [
+                            '#FF6B6B',
+                            '#4ECDC4',
+                            '#45B7D1',
+                            '#96CEB4',
+                            '#FFEAA7',
+                            '#DDA0DD'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

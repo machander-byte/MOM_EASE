@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - MomEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for Telugu -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu&display=swap" rel="stylesheet">
+    <!-- Playful CSS -->
+    <link href="../static/css/playful.css" rel="stylesheet">
+    <style>
+        /* Define theme color variables */
+        :root {
+            /* Default theme colors */
+            --primary-color: #FF6B6B;
+            --secondary-color: #4ECDC4;
+            
+            /* Pink theme */
+            --pink-primary: #FF6B6B;
+            --pink-secondary: #FF8E8E;
+            
+            /* Purple theme */
+            --purple-primary: #9B5DE5;
+            --purple-secondary: #B47DFA;
+            
+            /* Blue theme */
+            --blue-primary: #00BBF9;
+            --blue-secondary: #83C5BE;
+            
+            /* Yellow theme */
+            --yellow-primary: #FFD166;
+            --yellow-secondary: #FFDE7D;
+            
+            /* Green theme */
+            --green-primary: #06D6A0;
+            --green-secondary: #4DE0B9;
+        }
+        
+        /* Theme-specific body styles */
+        body.theme-pink {
+            --primary-color: var(--pink-primary);
+            --secondary-color: var(--pink-secondary);
+        }
+    
+        body.theme-purple {
+            --primary-color: var(--purple-primary);
+            --secondary-color: var(--purple-secondary);
+        }
+    
+        body.theme-blue {
+            --primary-color: var(--blue-primary);
+            --secondary-color: var(--blue-secondary);
+        }
+    
+        body.theme-yellow {
+            --primary-color: var(--yellow-primary);
+            --secondary-color: var(--yellow-secondary);
+        }
+    
+        body.theme-green {
+            --primary-color: var(--green-primary);
+            --secondary-color: var(--green-secondary);
+        }
+    
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+        }
+    
+        .feature-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+    
+        .shadow-soft {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 25px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+        }
+        
+        .profile-header {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .profile-picture {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            margin: 0 auto 1rem;
+        }
+        
+        footer {
+            background-color: white;
+            border-top: 1px solid #eee;
+            margin-top: 3rem;
+            padding: 2rem 0;
+        }
+        
+        /* Theme preview styles */
+        .theme-option {
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.2s ease;
+            border-radius: 8px;
+            padding: 10px;
+            width: 100px;
+        }
+        
+        .theme-option:hover {
+            transform: scale(1.05);
+            background-color: rgba(0,0,0,0.05);
+        }
+        
+        .theme-preview {
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+            height: 80px;
+        }
+        
+        .preview-header {
+            height: 20px;
+        }
+        
+        .preview-content {
+            height: 60px;
+            padding: 5px;
+        }
+        
+        .preview-box {
+            height: 100%;
+            border-radius: 3px;
+        }
+        
+        /* Theme specific colors */
+        .bg-pink { background-color: var(--pink-primary); }
+        .bg-light-pink { background-color: var(--pink-secondary); }
+        .bg-purple { background-color: var(--purple-primary); }
+        .bg-light-purple { background-color: var(--purple-secondary); }
+        .bg-blue { background-color: var(--blue-primary); }
+        .bg-light-blue { background-color: var(--blue-secondary); }
+        .bg-yellow { background-color: var(--yellow-primary); }
+        .bg-light-yellow { background-color: var(--yellow-secondary); }
+        .bg-green { background-color: var(--green-primary); }
+        .bg-light-green { background-color: var(--green-secondary); }
+        
+        /* Active theme indicator */
+        .theme-option.active {
+            border: 3px solid #333;
+            transform: scale(1.1);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .theme-option {
+                width: 80px;
+                margin-bottom: 10px;
+            }
+            
+            .hero-section {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="home_standalone.html">
+                <i class="fas fa-home-heart text-primary"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="home_standalone.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard_standalone.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="templates/routine.html">Daily Routine</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="templates/poems_stories.html">Poems & Stories</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-tools"></i> Tools
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="templates/calendar.html">Calendar</a></li>
+                            <li><a class="dropdown-item" href="templates/health.html">Health Tracker</a></li>
+                            <li><a class="dropdown-item" href="templates/budget.html">Budget Tracker</a></li>
+                            <li><a class="dropdown-item" href="templates/notes.html">Notes & Reminders</a></li>
+                            <li><a class="dropdown-item" href="templates/sessions.html">Learning Sessions</a></li>
+                            <li><a class="dropdown-item" href="templates/inbox.html">Messages</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-language"></i> <span id="languageText">English</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="hi">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="te">తెలుగు</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> <span id="usernameDisplay">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero-section text-center">
+            <h1><i class="fas fa-user-circle"></i> My Profile</h1>
+            <p class="lead">Manage your account settings and preferences</p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="profile-header text-center">
+                    <div class="profile-picture">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3 id="profileName">User Name</h3>
+                    <p id="profileEmail" class="text-muted">user@example.com</p>
+                    <button class="btn btn-outline-primary">
+                        <i class="fas fa-camera"></i> Change Photo
+                    </button>
+                </div>
+                
+                <div class="card shadow-soft">
+                    <div class="card-header">
+                        <h5><i class="fas fa-cog"></i> Account Settings</h5>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <i class="fas fa-lock me-2"></i> Change Password
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <i class="fas fa-bell me-2"></i> Notification Preferences
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <i class="fas fa-globe me-2"></i> Language Settings
+                        </a>
+                        <a href="#themeSettings" class="list-group-item list-group-item-action" data-bs-toggle="collapse" data-bs-target="#themeSettings" id="themeSettingsLink">
+                            <i class="fas fa-palette me-2"></i> Theme Settings
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <i class="fas fa-shield-alt me-2"></i> Privacy Settings
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-8">
+                <div class="card shadow-soft">
+                    <div class="card-header">
+                        <h5><i class="fas fa-info-circle"></i> Personal Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="profileForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" placeholder="First Name">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" placeholder="Last Name">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" placeholder="Email Address">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="Phone Number">
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" id="dob">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Preferred Language</label>
+                                    <select class="form-select" id="language">
+                                        <option>English</option>
+                                        <option>हिंदी</option>
+                                        <option>తెలుగు</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Address</label>
+                                <textarea class="form-control" id="address" rows="3" placeholder="Your Address"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card shadow-soft mt-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-users"></i> Family Members</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Relationship</th>
+                                        <th>Age</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Sarah Patel</td>
+                                        <td>Daughter</td>
+                                        <td>7 years</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Rohan Patel</td>
+                                        <td>Son</td>
+                                        <td>5 years</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <button class="btn btn-outline-primary">
+                            <i class="fas fa-plus"></i> Add Family Member
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Theme Settings -->
+                <div class="collapse" id="themeSettings">
+                    <div class="card shadow-soft mt-4">
+                        <div class="card-header">
+                            <h5><i class="fas fa-palette"></i> Theme Settings</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Choose your preferred theme for the MomEase portal:</p>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-12">
+                                    <h6>Color Themes:</h6>
+                                    <div class="d-flex flex-wrap gap-3 mt-3">
+                                        <div class="theme-option theme-pink-option" data-theme="pink" title="Pink Theme">
+                                            <div class="theme-preview">
+                                                <div class="preview-header bg-pink"></div>
+                                                <div class="preview-content">
+                                                    <div class="preview-box bg-light-pink"></div>
+                                                </div>
+                                            </div>
+                                            <div class="theme-name mt-2">Pink</div>
+                                        </div>
+                                        
+                                        <div class="theme-option theme-purple-option" data-theme="purple" title="Purple Theme">
+                                            <div class="theme-preview">
+                                                <div class="preview-header bg-purple"></div>
+                                                <div class="preview-content">
+                                                    <div class="preview-box bg-light-purple"></div>
+                                                </div>
+                                            </div>
+                                            <div class="theme-name mt-2">Purple</div>
+                                        </div>
+                                        
+                                        <div class="theme-option theme-blue-option" data-theme="blue" title="Blue Theme">
+                                            <div class="theme-preview">
+                                                <div class="preview-header bg-blue"></div>
+                                                <div class="preview-content">
+                                                    <div class="preview-box bg-light-blue"></div>
+                                                </div>
+                                            </div>
+                                            <div class="theme-name mt-2">Blue</div>
+                                        </div>
+                                        
+                                        <div class="theme-option theme-yellow-option" data-theme="yellow" title="Yellow Theme">
+                                            <div class="theme-preview">
+                                                <div class="preview-header bg-yellow"></div>
+                                                <div class="preview-content">
+                                                    <div class="preview-box bg-light-yellow"></div>
+                                                </div>
+                                            </div>
+                                            <div class="theme-name mt-2">Yellow</div>
+                                        </div>
+                                        
+                                        <div class="theme-option theme-green-option" data-theme="green" title="Green Theme">
+                                            <div class="theme-preview">
+                                                <div class="preview-header bg-green"></div>
+                                                <div class="preview-content">
+                                                    <div class="preview-box bg-light-green"></div>
+                                                </div>
+                                            </div>
+                                            <div class="theme-name mt-2">Green</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <button id="resetTheme" class="btn btn-outline-secondary">
+                                        <i class="fas fa-redo"></i> Reset to Default Theme
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-home-heart"></i> MomEase</h5>
+                    <p>A smart portal designed for modern moms to manage kids' routines, learning, and family activities with ease.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="home_standalone.html" class="text-decoration-none">Home</a></li>
+                        <li><a href="templates/features.html" class="text-decoration-none">Features</a></li>
+                        <li><a href="#languages" class="text-decoration-none">Languages</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Connect</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none"><i class="fab fa-facebook me-2"></i>Facebook</a></li>
+                        <li><a href="#" class="text-decoration-none"><i class="fab fa-instagram me-2"></i>Instagram</a></li>
+                        <li><a href="#" class="text-decoration-none"><i class="fab fa-twitter me-2"></i>Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2025 MomEase - Smart Kids & Home Management Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Language Switcher JS -->
+    <script src="./static/js/language-switcher.js"></script>
+    <script>
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize language switching
+            if (typeof updatePageLanguage === 'function') {
+                updatePageLanguage();
+            }
+            
+            // Set up language switching event listeners if not already set up
+            if (typeof switchLanguage === 'function') {
+                const languageItems = document.querySelectorAll('[data-lang]');
+                languageItems.forEach(item => {
+                    // Check if event listener is already attached
+                    if (!item.dataset.listenerAttached) {
+                        item.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            const lang = this.getAttribute('data-lang');
+                            switchLanguage(lang);
+                        });
+                        item.dataset.listenerAttached = 'true';
+                    }
+                });
+            }
+            const user = JSON.parse(localStorage.getItem('user'));
+            
+            if (!user || !user.loggedIn) {
+                // Redirect to login if not logged in
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Display user information
+            document.getElementById('usernameDisplay').textContent = user.username;
+            document.getElementById('profileName').textContent = user.fullname || user.username;
+            if (user.email) {
+                document.getElementById('profileEmail').textContent = user.email;
+            }
+            
+            // Handle logout
+            document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('user');
+                window.location.href = 'home_standalone.html';
+            });
+            
+            // Handle profile form submission
+            document.getElementById('profileForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Profile information saved successfully!');
+            });
+            
+            // Theme switching functionality
+            const themeOptions = document.querySelectorAll('.theme-option');
+            const resetThemeBtn = document.getElementById('resetTheme');
+            
+            // Initialize theme options when theme settings panel is opened
+            const themeSettingsLink = document.getElementById('themeSettingsLink');
+            const themeSettingsPanel = document.getElementById('themeSettings');
+            
+            themeSettingsLink.addEventListener('click', function() {
+                // Small delay to ensure panel is rendered
+                setTimeout(function() {
+                    initializeThemeOptions();
+                }, 100);
+            });
+            
+            // Function to initialize theme options
+            function initializeThemeOptions() {
+                // Apply saved theme on panel open
+                const savedTheme = localStorage.getItem('selectedTheme');
+                if (savedTheme) {
+                    // Remove active class from all options first
+                    themeOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Highlight the active theme option
+                    try {
+                        document.querySelector(`.theme-option[data-theme="${savedTheme}"]`).classList.add('active');
+                    } catch (e) {
+                        console.log('Could not highlight active theme option');
+                    }
+                }
+            }
+            
+            // Initialize on page load as well
+            initializeThemeOptions();
+            
+            // Apply saved theme on page load
+            const savedTheme = localStorage.getItem('selectedTheme');
+            if (savedTheme) {
+                applyTheme(savedTheme);
+                // Highlight the active theme option
+                try {
+                    document.querySelector(`.theme-option[data-theme="${savedTheme}"]`).classList.add('active');
+                } catch (e) {
+                    console.log('Could not highlight active theme option');
+                }
+            }
+            
+            // Add event listeners to theme options
+            themeOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const theme = this.getAttribute('data-theme');
+                    
+                    // Remove active class from all options
+                    themeOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    
+                    applyTheme(theme);
+                    saveTheme(theme);
+                    
+                    // Visual feedback
+                    this.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1.05)';
+                    }, 200);
+                });
+            });
+            
+            // Reset theme to default
+            resetThemeBtn.addEventListener('click', function() {
+                resetTheme();
+                // Remove active class from all options
+                themeOptions.forEach(opt => opt.classList.remove('active'));
+            });
+            
+            // Function to apply theme
+            function applyTheme(theme) {
+                // Remove all theme classes
+                document.body.classList.remove('theme-pink', 'theme-purple', 'theme-blue', 'theme-yellow', 'theme-green');
+                
+                // Add selected theme class
+                if (theme) {
+                    document.body.classList.add(`theme-${theme}`);
+                }
+                
+                // Also update CSS variables for immediate effect
+                updateCSSVariables(theme);
+                
+                // Save to localStorage
+                localStorage.setItem('selectedTheme', theme || '');
+            }
+            
+            // Function to update CSS variables
+            function updateCSSVariables(theme) {
+                const root = document.documentElement;
+                
+                // Define theme colors
+                const themes = {
+                    pink: { primary: '#FF6B6B', secondary: '#FF8E8E' },
+                    purple: { primary: '#9B5DE5', secondary: '#B47DFA' },
+                    blue: { primary: '#00BBF9', secondary: '#83C5BE' },
+                    yellow: { primary: '#FFD166', secondary: '#FFDE7D' },
+                    green: { primary: '#06D6A0', secondary: '#4DE0B9' }
+                };
+                
+                if (themes[theme]) {
+                    root.style.setProperty('--primary-color', themes[theme].primary);
+                    root.style.setProperty('--secondary-color', themes[theme].secondary);
+                } else {
+                    // Default theme
+                    root.style.setProperty('--primary-color', '#FF6B6B');
+                    root.style.setProperty('--secondary-color', '#4ECDC4');
+                }
+            }
+            
+            // Function to save theme
+            function saveTheme(theme) {
+                localStorage.setItem('selectedTheme', theme);
+                showNotification('Theme updated successfully!', 'success');
+                
+                // Also apply theme to all other pages by sending a message
+                try {
+                    // Notify other tabs/windows about theme change
+                    localStorage.setItem('themeChange', Date.now().toString());
+                } catch (e) {
+                    console.log('Could not notify other pages about theme change');
+                }
+            }
+            
+            // Function to reset theme
+            function resetTheme() {
+                // Remove all theme classes
+                document.body.classList.remove('theme-pink', 'theme-purple', 'theme-blue', 'theme-yellow', 'theme-green');
+                
+                // Reset CSS variables to default
+                updateCSSVariables(null);
+                
+                // Clear saved theme
+                localStorage.removeItem('selectedTheme');
+                
+                showNotification('Theme reset to default!', 'info');
+            }
+            
+            // Simple notification function
+            function showNotification(message, type) {
+                // Create notification element
+                const notification = document.createElement('div');
+                notification.className = `alert alert-${type} position-fixed`;
+                notification.style.top = '20px';
+                notification.style.right = '20px';
+                notification.style.zIndex = '9999';
+                notification.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+                notification.textContent = message;
+                
+                // Add to document
+                document.body.appendChild(notification);
+                
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>

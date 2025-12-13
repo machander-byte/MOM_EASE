@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Voice Commands Demo - MomEase{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center fade-in">
+    <h1><i class="fas fa-microphone"></i> Voice Commands Demo</h1>
+    <p class="lead">Experience hands-free operation with voice commands</p>
+    <p class="mt-3">MomEase supports voice-first interaction for busy moms who need to multitask.</p>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-voice"></i> Voice Command Simulation</h5>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    <button id="voice-btn" class="btn btn-primary btn-lg pulse-animation" onclick="activateVoiceCommand()">
+                        <i class="fas fa-microphone-alt fa-2x"></i>
+                        <div class="mt-2">Activate Voice Command</div>
+                    </button>
+                </div>
+                
+                <div class="border rounded p-4 bg-light mb-4">
+                    <h5>Try Saying:</h5>
+                    <div class="row mt-3">
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <i class="fas fa-tasks text-primary fa-2x mb-2"></i>
+                                    <p class="mb-0">"Show my kid's homework"</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <i class="fas fa-book-open text-success fa-2x mb-2"></i>
+                                    <p class="mb-0">"Generate bedtime story"</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <i class="fas fa-language text-warning fa-2x mb-2"></i>
+                                    <p class="mb-0">"Switch to Telugu"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info">
+                    <h6><i class="fas fa-info-circle"></i> How Voice Commands Work</h6>
+                    <p class="mb-0">In the full implementation, MomEase uses advanced speech recognition to understand your commands and navigate to the appropriate sections, generate content, or change settings without touching your device.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft mt-4">
+            <div class="card-header">
+                <h5><i class="fas fa-sliders-h"></i> Voice Settings</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Voice Recognition Sensitivity</label>
+                    <input type="range" class="form-range" min="0" max="100" value="75">
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Voice Feedback</label>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="voiceFeedback" checked>
+                        <label class="form-check-label" for="voiceFeedback">Enable spoken responses</label>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Wake Word</label>
+                    <select class="form-select">
+                        <option>"Hey MomEase"</option>
+                        <option>"Okay Mom"</option>
+                        <option>"Listen Up"</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-primary">Save Voice Settings</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+</style>
+{% endblock %}

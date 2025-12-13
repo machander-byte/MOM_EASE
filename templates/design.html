@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+
+{% block title %}UI/UX Design - MomEase{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center fade-in">
+    <h1><i class="fas fa-paint-brush"></i> UI/UX Design</h1>
+    <p class="lead">Beautiful, intuitive design for modern moms and kids</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-ruler-combined"></i> Design Principles</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center p-3 bg-light rounded">
+                            <div class="feature-icon text-primary mb-3">
+                                <i class="fas fa-hand-pointer fa-3x"></i>
+                            </div>
+                            <h5>Big Buttons</h5>
+                            <p class="text-muted">Easy to tap for moms with busy hands</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center p-3 bg-light rounded">
+                            <div class="feature-icon text-success mb-3">
+                                <i class="fas fa-palette fa-3x"></i>
+                            </div>
+                            <h5>Soft Colors</h5>
+                            <p class="text-muted">Calming palette for kids and moms</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center p-3 bg-light rounded">
+                            <div class="feature-icon text-warning mb-3">
+                                <i class="fas fa-sitemap fa-3x"></i>
+                            </div>
+                            <h5>Simple Navigation</h5>
+                            <p class="text-muted">No confusing menus or complex flows</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card shadow-soft mb-4">
+            <div class="card-header">
+                <h5><i class="fas fa-mobile-alt"></i> Mobile-First Design</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-center mb-4">
+                    <div class="border rounded p-3 bg-light" style="width: 250px; height: 500px;">
+                        <div class="text-center mb-3">
+                            <div class="bg-primary rounded-circle mx-auto" style="width: 50px; height: 50px;"></div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-lg btn-primary">Daily Routine</button>
+                            <button class="btn btn-lg btn-success">Poems & Stories</button>
+                            <button class="btn btn-lg btn-info">Learning Corner</button>
+                            <button class="btn btn-lg btn-warning">Parenting Zone</button>
+                            <button class="btn btn-lg btn-danger">Family Tools</button>
+                        </div>
+                    </div>
+                </div>
+                <p>Designed for smartphones with large touch targets and intuitive navigation.</p>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-icons"></i> Visual Elements</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6 mb-3">
+                        <i class="fas fa-sun fa-3x text-warning mb-2"></i>
+                        <p>Icons for quick recognition</p>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <i class="fas fa-book fa-3x text-primary mb-2"></i>
+                        <p>Visual cues for different sections</p>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <div class="rounded-circle bg-success mx-auto" style="width: 50px; height: 50px;"></div>
+                        <p class="mt-2">Color coding for organization</p>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <div class="progress">
+                            <div class="progress-bar bg-info" role="progressbar" style="width: 75%"></div>
+                        </div>
+                        <p class="mt-2">Progress indicators</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="card shadow-soft mb-4">
+            <div class="card-header">
+                <h5><i class="fas fa-user-friends"></i> User-Friendly Features</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-4">
+                    <h6><i class="fas fa-volume-up text-primary"></i> Voice Icons</h6>
+                    <p>Easily identifiable voice command buttons for hands-free operation.</p>
+                    <div class="text-center">
+                        <button class="btn btn-primary btn-lg pulse-animation">
+                            <i class="fas fa-microphone-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h6><i class="fas fa-wheelchair text-success"></i> Accessibility</h6>
+                    <p>Accessible for elderly moms and users with different abilities.</p>
+                    <ul>
+                        <li>High contrast mode support</li>
+                        <li>Reduced motion options</li>
+                        <li>Screen reader compatibility</li>
+                        <li>Keyboard navigation</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h6><i class="fas fa-child text-warning"></i> Kids-Friendly Screens</h6>
+                    <p>Special interface elements designed for children.</p>
+                    <ul>
+                        <li>Large, colorful buttons</li>
+                        <li>Simple interactions</li>
+                        <li>Positive feedback animations</li>
+                        <li>Age-appropriate content</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-cloud-download-alt"></i> Offline Support</h5>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-3">
+                    <i class="fas fa-wifi-slash fa-3x text-secondary"></i>
+                </div>
+                <p>MomEase works even when you're offline:</p>
+                <ul>
+                    <li>Access downloaded poems and stories</li>
+                    <li>View saved routines and schedules</li>
+                    <li>Continue learning activities</li>
+                    <li>Track progress locally</li>
+                </ul>
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-info-circle"></i> Content automatically syncs when connection is restored.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-heart"></i> Emotional Design</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 text-center mb-3">
+                        <div class="display-4 text-warning mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h6>Reward System</h6>
+                        <p class="text-muted">Stars and badges motivate kids</p>
+                    </div>
+                    <div class="col-md-4 text-center mb-3">
+                        <div class="display-4 text-success mb-2">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <h6>Positive Feedback</h6>
+                        <p class="text-muted">Encouraging messages for accomplishments</p>
+                    </div>
+                    <div class="col-md-4 text-center mb-3">
+                        <div class="display-4 text-primary mb-2">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h6>Playful Elements</h6>
+                        <p class="text-muted">Animations and illustrations delight kids</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

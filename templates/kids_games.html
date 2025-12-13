@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Games Portal - MomEase</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts for Telugu -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', Noto Sans Telugu, sans-serif;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #9B5DE5 0%, #F15BB5 100%);
+            color: white;
+            border-radius: 15px;
+            margin: 1rem 0;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .game-card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .game-placeholder {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            border-radius: 10px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .floating-element {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        
+        .float-1 {
+            top: 10%;
+            left: 5%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .float-2 {
+            top: 20%;
+            right: 10%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .float-3 {
+            bottom: 15%;
+            left: 10%;
+            animation: float 7s ease-in-out infinite;
+        }
+        
+        .float-4 {
+            bottom: 25%;
+            right: 15%;
+            animation: float 9s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Game specific styles */
+        .math-game {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+        }
+        
+        .memory-game {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+        }
+        
+        .puzzle-game {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+        }
+        
+        .word-game {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+        }
+        
+        .logic-game {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+        }
+        
+        .quiz-game {
+            background: linear-gradient(135deg, #9B5DE5 0%, #F15BB5 100%);
+        }
+        
+        /* Game board styles */
+        .game-board {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .game-piece {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 5px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .game-piece:hover {
+            transform: scale(1.1);
+        }
+        
+        .game-controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .difficulty-badge {
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating animated elements -->
+    <div class="floating-element float-1">
+        <i class="fas fa-star fa-2x text-warning"></i>
+    </div>
+    <div class="floating-element float-2">
+        <i class="fas fa-heart fa-2x text-danger"></i>
+    </div>
+    <div class="floating-element float-3">
+        <i class="fas fa-cloud fa-2x text-primary"></i>
+    </div>
+    <div class="floating-element float-4">
+        <i class="fas fa-moon fa-2x text-secondary"></i>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="../home_standalone.html">
+                <i class="fas fa-home-heart"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard_standalone.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="routine.html">
+                            <i class="fas fa-calendar-alt"></i> Daily Routine
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="poems_stories.html">
+                            <i class="fas fa-book-open"></i> Poems & Stories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="learning.html">
+                            <i class="fas fa-graduation-cap"></i> Learning Corner
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="parenting_standalone.html">
+                            <i class="fas fa-heart"></i> Parenting Zone
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="family_management.html">
+                            <i class="fas fa-users"></i> Family Management
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="kids_games.html">
+                            <i class="fas fa-gamepad"></i> Kids Games
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="hero-section text-center">
+                    <h1><i class="fas fa-gamepad"></i> <span data-i18n="kids_games_portal">Kids Games Portal</span></h1>
+                    <p class="lead" data-i18n="mind_games_puzzles">Mind Games, Puzzles & Brain Teasers for Kids</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-soft">
+                    <div class="card-header">
+                        <h5><i class="fas fa-info-circle"></i> <span data-i18n="about_our_games">About Our Games</span></h5>
+                    </div>
+                    <div class="card-body">
+                        <p data-i18n="welcome_kids_games">Welcome to the Kids Games Portal! Here you'll find fun and educational games designed to challenge young minds and develop critical thinking skills. All games are age-appropriate and designed to be both entertaining and educational.</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-primary" data-i18n="ages_3_5">Ages 3-5</span>
+                            <span class="badge bg-success" data-i18n="ages_6_8">Ages 6-8</span>
+                            <span class="badge bg-warning" data-i18n="ages_9_12">Ages 9-12</span>
+                            <span class="badge bg-info" data-i18n="educational">Educational</span>
+                            <span class="badge bg-danger" data-i18n="fun">Fun</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card game-card math-game shadow-soft" onclick="startGame('math')">
+                    <div class="game-placeholder">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 data-i18n="math_challenge">Math Challenge</h5>
+                            <span class="difficulty-badge badge bg-success" data-i18n="easy">Easy</span>
+                        </div>
+                        <p class="text-muted" data-i18n="solve_math_problems">Solve fun math problems with colorful visuals</p>
+                        <div class="d-flex justify-content-between">
+                            <small><i class="fas fa-brain text-info"></i> <span data-i18n="logic">Logic</span></small>
+                            <small><i class="fas fa-clock text-warning"></i> <span data-i18n="mins_10">10 mins</span></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card game-card memory-game shadow-soft" onclick="startGame('memory')">
+                    <div class="game-placeholder">
+                        <i class="fas fa-memory"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 data-i18n="memory_match">Memory Match</h5>
+                            <span class="difficulty-badge badge bg-warning" data-i18n="medium">Medium</span>
+                        </div>
+                        <p class="text-muted" data-i18n="flip_cards_matching">Flip cards to find matching pairs</p>
+                        <div class="d-flex justify-content-between">
+                            <small><i class="fas fa-brain text-info"></i> <span data-i18n="memory">Memory</span></small>
+                            <small><i class="fas fa-clock text-warning"></i> <span data-i18n="mins_15">15 mins</span></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card game-card puzzle-game shadow-soft" onclick="startGame('puzzle')">
+                    <div class="game-placeholder">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 data-i18n="jigsaw_puzzle">Jigsaw Puzzle</h5>
+                            <span class="difficulty-badge badge bg-danger" data-i18n="hard">Hard</span>
+                        </div>
+                        <p class="text-muted" data-i18n="complete_puzzles">Complete puzzles with beautiful images</p>
+                        <div class="d-flex justify-content-between">
+                            <small><i class="fas fa-brain text-info"></i> <span data-i18n="spatial">Spatial</span></small>
+                            <small><i class="fas fa-clock text-warning"></i> <span data-i18n="mins_20">20 mins</span></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card game-card word-game shadow-soft" onclick="startGame('word')">
+                    <div class="game-placeholder">
+                        <i class="fas fa-spell-check"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 data-i18n="word_scramble">Word Scramble</h5>
+                            <span class="difficulty-badge badge bg-success" data-i18n="easy2">Easy</span>
+                        </div>
+                        <p class="text-muted" data-i18n="unscramble_letters">Unscramble letters to form words</p>
+                        <div class="d-flex justify-content-between">
+                            <small><i class="fas fa-brain text-info"></i> <span data-i18n="vocabulary">Vocabulary</span></small>
+                            <small><i class="fas fa-clock text-warning"></i> <span data-i18n="mins_12">12 mins</span></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card game-card logic-game shadow-soft" onclick="startGame('logic')">
+                    <div class="game-placeholder">
+                        <i class="fas fa-chess-board"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 data-i18n="logic_maze">Logic Maze</h5>
+                            <span class="difficulty-badge badge bg-warning" data-i18n="medium2">Medium</span>
+                        </div>
+                        <p class="text-muted" data-i18n="navigate_mazes">Navigate through mazes using logic</p>
+                        <div class="d-flex justify-content-between">
+                            <small><i class="fas fa-brain text-info"></i> <span data-i18n="problem_solving">Problem Solving</span></small>
+                            <small><i class="fas fa-clock text-warning"></i> <span data-i18n="mins_18">18 mins</span></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card game-card quiz-game shadow-soft" onclick="startGame('quiz')">
+                    <div class="game-placeholder">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 data-i18n="general_quiz">General Quiz</h5>
+                            <span class="difficulty-badge badge bg-danger" data-i18n="hard2">Hard</span>
+                        </div>
+                        <p class="text-muted" data-i18n="test_knowledge">Test your knowledge with fun questions</p>
+                        <div class="d-flex justify-content-between">
+                            <small><i class="fas fa-brain text-info"></i> <span data-i18n="knowledge">Knowledge</span></small>
+                            <small><i class="fas fa-clock text-warning"></i> <span data-i18n="mins_25">25 mins</span></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Game Boards -->
+        <div id="mathGame" class="game-board">
+            <h4><i class="fas fa-calculator"></i> <span data-i18n="math_challenge2">Math Challenge</span></h4>
+            <div class="game-controls">
+                <button class="btn btn-primary" onclick="generateMathProblem()" data-i18n="new_problem">New Problem</button>
+                <button class="btn btn-secondary" onclick="hideAllGames()" data-i18n="back_to_games">Back to Games</button>
+            </div>
+            <div class="text-center">
+                <div id="mathProblem" class="display-4 mb-3">5 + 3 = ?</div>
+                <div class="input-group mb-3 mx-auto" style="max-width: 200px;">
+                    <input type="number" id="mathAnswer" class="form-control" placeholder="Your answer" data-i18n="your_answer;placeholder">
+                    <button class="btn btn-success" onclick="checkMathAnswer()" data-i18n="check">Check</button>
+                </div>
+                <div id="mathResult"></div>
+            </div>
+        </div>
+        
+        <div id="memoryGame" class="game-board">
+            <h4><i class="fas fa-memory"></i> <span data-i18n="memory_match2">Memory Match</span></h4>
+            <div class="game-controls">
+                <button class="btn btn-primary" onclick="startMemoryGame()" data-i18n="start_game">Start Game</button>
+                <button class="btn btn-secondary" onclick="hideAllGames()" data-i18n="back_to_games2">Back to Games</button>
+            </div>
+            <div id="memoryBoard" class="text-center">
+                <div id="memoryGrid"></div>
+                <div id="memoryStatus" class="mt-3"></div>
+                <div id="memoryStats" class="mt-2"></div>
+            </div>
+        </div>
+        
+        <div id="puzzleGame" class="game-board">
+            <h4><i class="fas fa-puzzle-piece"></i> <span data-i18n="jigsaw_puzzle2">Jigsaw Puzzle</span></h4>
+            <div class="game-controls">
+                <button class="btn btn-primary" onclick="startPuzzleGame()" data-i18n="start_puzzle">Start Puzzle</button>
+                <button class="btn btn-secondary" onclick="hideAllGames()" data-i18n="back_to_games3">Back to Games</button>
+            </div>
+            <div id="puzzleBoard" class="text-center">
+                <div id="puzzleArea"></div>
+                <div id="puzzleStatus" class="mt-3"></div>
+            </div>
+        </div>
+        
+        <div id="wordGame" class="game-board">
+            <h4><i class="fas fa-spell-check"></i> <span data-i18n="word_scramble2">Word Scramble</span></h4>
+            <div class="game-controls">
+                <button class="btn btn-primary" onclick="getWordQuestion()" data-i18n="new_word">New Word</button>
+                <button class="btn btn-secondary" onclick="hideAllGames()" data-i18n="back_to_games4">Back to Games</button>
+            </div>
+            <div class="text-center">
+                <div id="wordScrambled" class="display-4 mb-3">ELPPA</div>
+                <div class="mb-2"><small id="wordHint" data-i18n="hint_red_fruit">Hint: A red fruit</small></div>
+                <div class="input-group mb-3 mx-auto" style="max-width: 300px;">
+                    <input type="text" id="wordAnswer" class="form-control" placeholder="Unscramble the word" data-i18n="unscramble_word;placeholder">
+                    <button class="btn btn-success" onclick="checkWordAnswer()" data-i18n="check2">Check</button>
+                </div>
+                <div id="wordResult"></div>
+            </div>
+        </div>
+        
+        <div id="logicGame" class="game-board">
+            <h4><i class="fas fa-chess-board"></i> <span data-i18n="logic_maze2">Logic Maze</span></h4>
+            <div class="game-controls">
+                <button class="btn btn-primary" onclick="startMazeGame()" data-i18n="start_maze">Start Maze</button>
+                <button class="btn btn-secondary" onclick="hideAllGames()" data-i18n="back_to_games5">Back to Games</button>
+            </div>
+            <div id="mazeBoard" class="text-center">
+                <div id="mazeArea"></div>
+                <div id="mazeControls" class="mt-3">
+                    <button class="btn btn-sm btn-outline-primary me-1" onclick="moveMaze('up')"><i class="fas fa-arrow-up"></i></button>
+                    <br>
+                    <button class="btn btn-sm btn-outline-primary me-1 mt-1" onclick="moveMaze('left')"><i class="fas fa-arrow-left"></i></button>
+                    <button class="btn btn-sm btn-outline-primary mt-1" onclick="moveMaze('right')"><i class="fas fa-arrow-right"></i></button>
+                    <br>
+                    <button class="btn btn-sm btn-outline-primary mt-1" onclick="moveMaze('down')"><i class="fas fa-arrow-down"></i></button>
+                </div>
+                <div id="mazeStatus" class="mt-3"></div>
+            </div>
+        </div>
+        
+        <div id="quizGame" class="game-board">
+            <h4><i class="fas fa-question-circle"></i> <span data-i18n="general_quiz2">General Quiz</span></h4>
+            <div class="game-controls">
+                <button class="btn btn-primary" onclick="getQuizQuestion()" data-i18n="next_question">Next Question</button>
+                <button class="btn btn-secondary" onclick="hideAllGames()" data-i18n="back_to_games6">Back to Games</button>
+            </div>
+            <div id="quizArea" class="text-center">
+                <div id="quizQuestion" class="h5 mb-3" data-i18n="days_in_week">How many days are in a week?</div>
+                <div id="quizOptions" class="mb-3"></div>
+                <div id="quizResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Language Switcher JS -->
+    <script src="../static/js/language-switcher.js"></script>
+    <script>
+        // Game state variables
+        let gameState = {
+            math: { problemId: null, correctAnswer: null },
+            memory: { flippedCards: [], matchedPairs: 0, totalPairs: 0, moves: 0 },
+            word: { questionId: null, correctAnswer: null },
+            maze: { currentPosition: { x: 0, y: 0 }, goalPosition: { x: 4, y: 4 }, gridSize: 5 },
+            quiz: { questionId: null, correctAnswer: null, selectedOption: null }
+        };
+        
+        // API Base URL
+        const API_BASE_URL = 'http://localhost:5001';
+        
+        // Game functions
+        function startGame(gameType) {
+            hideAllGames();
+            document.getElementById(gameType + 'Game').style.display = 'block';
+            
+            // Initialize specific game
+            if (gameType === 'math') {
+                fetchMathProblem();
+            } else if (gameType === 'memory') {
+                startMemoryGame();
+            } else if (gameType === 'puzzle') {
+                startPuzzleGame();
+            } else if (gameType === 'word') {
+                getWordQuestion();
+            } else if (gameType === 'logic') {
+                startMazeGame();
+            } else if (gameType === 'quiz') {
+                getQuizQuestion();
+            }
+        }
+        
+        function hideAllGames() {
+            const games = ['math', 'memory', 'puzzle', 'word', 'logic', 'quiz'];
+            games.forEach(game => {
+                document.getElementById(game + 'Game').style.display = 'none';
+            });
+        }
+        
+        // Math Game with API integration
+        function fetchMathProblem() {
+            fetch(`${API_BASE_URL}/api/games/math/problem`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('mathProblem').textContent = data.problem + ' = ?';
+                    document.getElementById('mathAnswer').dataset.problemId = data.id;
+                    document.getElementById('mathAnswer').value = '';
+                    document.getElementById('mathResult').innerHTML = '';
+                    gameState.math.problemId = data.id;
+                })
+                .catch(error => {
+                    console.error('Error fetching math problem:', error);
+                    // Fallback to local generation
+                    generateMathProblemLocally();
+                });
+        }
+        
+        function generateMathProblemLocally() {
+            // Generate random math problem
+            const operators = ['+', '-', '*'];
+            const operator = operators[Math.floor(Math.random() * operators.length)];
+            
+            let num1, num2, problem, answer;
+            
+            switch(operator) {
+                case '+':
+                    num1 = Math.floor(Math.random() * 20) + 1;
+                    num2 = Math.floor(Math.random() * 20) + 1;
+                    problem = `${num1} + ${num2}`;
+                    answer = num1 + num2;
+                    break;
+                case '-':
+                    num1 = Math.floor(Math.random() * 20) + 1;
+                    num2 = Math.floor(Math.random() * num1) + 1;
+                    problem = `${num1} - ${num2}`;
+                    answer = num1 - num2;
+                    break;
+                case '*':
+                    num1 = Math.floor(Math.random() * 10) + 1;
+                    num2 = Math.floor(Math.random() * 10) + 1;
+                    problem = `${num1} × ${num2}`;
+                    answer = num1 * num2;
+                    break;
+            }
+            
+            document.getElementById('mathProblem').textContent = problem + ' = ?';
+            document.getElementById('mathAnswer').value = '';
+            document.getElementById('mathResult').innerHTML = '';
+            gameState.math.correctAnswer = answer;
+            gameState.math.problemId = null; // Indicates local generation
+        }
+        
+        function checkMathAnswer() {
+            const input = document.getElementById('mathAnswer');
+            const userAnswer = parseInt(input.value);
+            const resultDiv = document.getElementById('mathResult');
+            
+            if (isNaN(userAnswer)) {
+                resultDiv.innerHTML = '<div class="alert alert-warning">Please enter a number!</div>';
+                return;
+            }
+            
+            // If we have a problem ID, use API to check
+            if (gameState.math.problemId) {
+                fetch(`${API_BASE_URL}/api/games/math/check`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        problem_id: gameState.math.problemId,
+                        answer: userAnswer
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.correct) {
+                        resultDiv.innerHTML = '<div class="alert alert-success">' + data.message + ' <i class="fas fa-star"></i></div>';
+                    } else {
+                        resultDiv.innerHTML = '<div class="alert alert-danger">' + data.message + '</div>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error checking math answer:', error);
+                    // Fallback to local checking
+                    checkMathAnswerLocally(userAnswer);
+                });
+            } else {
+                // Local checking
+                checkMathAnswerLocally(userAnswer);
+            }
+        }
+        
+        function checkMathAnswerLocally(userAnswer) {
+            const resultDiv = document.getElementById('mathResult');
+            
+            if (userAnswer === gameState.math.correctAnswer) {
+                resultDiv.innerHTML = '<div class="alert alert-success">Correct! Great job! <i class="fas fa-star"></i></div>';
+            } else {
+                resultDiv.innerHTML = `<div class="alert alert-danger">Oops! The correct answer is ${gameState.math.correctAnswer}. Try again!</div>`;
+            }
+        }
+        
+        // Memory Game
+        function startMemoryGame() {
+            fetch(`${API_BASE_URL}/api/games/memory/cards?difficulty=easy&count=4`)
+                .then(response => response.json())
+                .then(data => {
+                    const grid = document.getElementById('memoryGrid');
+                    const status = document.getElementById('memoryStatus');
+                    const stats = document.getElementById('memoryStats');
+                    
+                    // Reset game state
+                    gameState.memory.flippedCards = [];
+                    gameState.memory.matchedPairs = 0;
+                    gameState.memory.moves = 0;
+                    gameState.memory.totalPairs = data.pairs;
+                    
+                    grid.innerHTML = '';
+                    status.innerHTML = '<p>Find matching pairs of fruits!</p>';
+                    stats.innerHTML = '<p>Moves: 0 | Matches: 0/' + data.pairs + '</p>';
+                    
+                    data.cards.forEach((card, index) => {
+                        const cardElement = document.createElement('div');
+                        cardElement.className = 'game-piece bg-primary text-white';
+                        cardElement.textContent = '?';
+                        cardElement.dataset.symbol = card.symbol;
+                        cardElement.dataset.index = index;
+                        cardElement.dataset.flipped = 'false';
+                        cardElement.dataset.matched = 'false';
+                        cardElement.onclick = () => flipCard(cardElement);
+                        grid.appendChild(cardElement);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching memory cards:', error);
+                    // Fallback to local implementation
+                    startMemoryGameLocally();
+                });
+        }
+        
+        function startMemoryGameLocally() {
+            const grid = document.getElementById('memoryGrid');
+            const status = document.getElementById('memoryStatus');
+            const stats = document.getElementById('memoryStats');
+            
+            // Reset game state
+            gameState.memory.flippedCards = [];
+            gameState.memory.matchedPairs = 0;
+            gameState.memory.moves = 0;
+            gameState.memory.totalPairs = 4;
+            
+            // Simple memory game with 4 pairs
+            const symbols = ['🍎', '🍌', '🍇', '🍓', '🍊', '🍋', '🍉', '🍒'];
+            let cards = [...symbols.slice(0, 4), ...symbols.slice(0, 4)];
+            shuffleArray(cards);
+            
+            grid.innerHTML = '';
+            status.innerHTML = '<p>Find matching pairs of fruits!</p>';
+            stats.innerHTML = '<p>Moves: 0 | Matches: 0/4</p>';
+            
+            cards.forEach((symbol, index) => {
+                const card = document.createElement('div');
+                card.className = 'game-piece bg-primary text-white';
+                card.textContent = '?';
+                card.dataset.symbol = symbol;
+                card.dataset.index = index;
+                card.dataset.flipped = 'false';
+                card.dataset.matched = 'false';
+                card.onclick = () => flipCard(card);
+                grid.appendChild(card);
+            });
+        }
+        
+        function flipCard(card) {
+            // Don't flip if already matched or already flipped
+            if (card.dataset.matched === 'true' || card.dataset.flipped === 'true') {
+                return;
+            }
+            
+            // Don't allow more than 2 cards flipped at once
+            if (gameState.memory.flippedCards.length >= 2) {
+                return;
+            }
+            
+            card.textContent = card.dataset.symbol;
+            card.dataset.flipped = 'true';
+            gameState.memory.flippedCards.push(card);
+            
+            // Check for match when two cards are flipped
+            if (gameState.memory.flippedCards.length === 2) {
+                gameState.memory.moves++;
+                const card1 = gameState.memory.flippedCards[0];
+                const card2 = gameState.memory.flippedCards[1];
+                
+                const status = document.getElementById('memoryStatus');
+                const stats = document.getElementById('memoryStats');
+                
+                if (card1.dataset.symbol === card2.dataset.symbol) {
+                    // Match found
+                    card1.dataset.matched = 'true';
+                    card2.dataset.matched = 'true';
+                    card1.classList.remove('bg-primary');
+                    card2.classList.remove('bg-primary');
+                    card1.classList.add('bg-success');
+                    card2.classList.add('bg-success');
+                    
+                    gameState.memory.matchedPairs++;
+                    status.innerHTML = '<p class="text-success">Match found! Great job!</p>';
+                    
+                    // Check for win
+                    if (gameState.memory.matchedPairs === gameState.memory.totalPairs) {
+                        status.innerHTML = '<p class="text-success"><strong>Congratulations! You won!</strong></p>';
+                    }
+                } else {
+                    // No match
+                    status.innerHTML = '<p class="text-danger">No match. Try again!</p>';
+                    
+                    // Flip cards back after delay
+                    setTimeout(() => {
+                        card1.textContent = '?';
+                        card2.textContent = '?';
+                        card1.dataset.flipped = 'false';
+                        card2.dataset.flipped = 'false';
+                        gameState.memory.flippedCards = [];
+                    }, 1000);
+                }
+                
+                // Update stats
+                stats.innerHTML = `<p>Moves: ${gameState.memory.moves} | Matches: ${gameState.memory.matchedPairs}/${gameState.memory.totalPairs}</p>`;
+                gameState.memory.flippedCards = [];
+            }
+        }
+        
+        // Puzzle Game
+        function startPuzzleGame() {
+            fetch(`${API_BASE_URL}/api/games/puzzle/list`)
+                .then(response => response.json())
+                .then(data => {
+                    const puzzleArea = document.getElementById('puzzleArea');
+                    const status = document.getElementById('puzzleStatus');
+                    
+                    puzzleArea.innerHTML = `
+                        <div class="game-placeholder" style="min-height: 300px;">
+                            <div>
+                                <i class="fas fa-puzzle-piece fa-3x mb-3"></i>
+                                <p>Drag and drop puzzle pieces to complete the picture!</p>
+                                <p>Available puzzles:</p>
+                                <ul class="text-start">
+                                    ${data.map(puzzle => `<li>${puzzle.name} (${puzzle.pieces} pieces)</li>`).join('')}
+                                </ul>
+                                <button class="btn btn-success mt-2" onclick="completePuzzle()">Complete Puzzle</button>
+                            </div>
+                        </div>
+                    `;
+                    status.innerHTML = '<p>Complete the puzzle by arranging all pieces correctly!</p>';
+                })
+                .catch(error => {
+                    console.error('Error fetching puzzles:', error);
+                    // Fallback to local implementation
+                    startPuzzleGameLocally();
+                });
+        }
+        
+        function startPuzzleGameLocally() {
+            const puzzleArea = document.getElementById('puzzleArea');
+            const status = document.getElementById('puzzleStatus');
+            
+            puzzleArea.innerHTML = `
+                <div class="game-placeholder" style="min-height: 300px;">
+                    <div>
+                        <i class="fas fa-puzzle-piece fa-3x mb-3"></i>
+                        <p>Drag and drop puzzle pieces to complete the picture!</p>
+                        <p><strong>Puzzle: Animal Friends (12 pieces)</strong></p>
+                        <button class="btn btn-success mt-2" onclick="completePuzzle()">Complete Puzzle</button>
+                    </div>
+                </div>
+            `;
+            status.innerHTML = '<p>Complete the puzzle by arranging all pieces correctly!</p>';
+        }
+        
+        function completePuzzle() {
+            const status = document.getElementById('puzzleStatus');
+            status.innerHTML = '<div class="alert alert-success"><strong>Congratulations! Puzzle completed!</strong></div>';
+        }
+        
+        // Word Scramble Game
+        function getWordQuestion() {
+            fetch(`${API_BASE_URL}/api/games/word/question`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('wordScrambled').textContent = data.scrambled;
+                    document.getElementById('wordHint').textContent = `Hint: ${data.hint}`;
+                    document.getElementById('wordAnswer').value = '';
+                    document.getElementById('wordResult').innerHTML = '';
+                    
+                    gameState.word.questionId = data.id;
+                })
+                .catch(error => {
+                    console.error('Error fetching word question:', error);
+                    // Fallback to local implementation
+                    getWordQuestionLocally();
+                });
+        }
+        
+        function getWordQuestionLocally() {
+            // Sample word questions
+            const questions = [
+                { id: 1, scrambled: "ELPPA", answer: "APPLE", hint: "A red fruit" },
+                { id: 2, scrambled: "NABANA", answer: "BANANA", hint: "A yellow fruit" },
+                { id: 3, scrambled: "EGARPE", answer: "GRAPE", hint: "A small purple fruit" },
+                { id: 4, scrambled: "RERRYSTAWB", answer: "STRAWBERRY", hint: "A red fruit with seeds" },
+                { id: 5, scrambled: "EMONL", answer: "LEMON", hint: "A sour yellow fruit" }
+            ];
+            
+            const question = questions[Math.floor(Math.random() * questions.length)];
+            
+            document.getElementById('wordScrambled').textContent = question.scrambled;
+            document.getElementById('wordHint').textContent = `Hint: ${question.hint}`;
+            document.getElementById('wordAnswer').value = '';
+            document.getElementById('wordResult').innerHTML = '';
+            
+            gameState.word.questionId = question.id;
+            gameState.word.correctAnswer = question.answer;
+        }
+        
+        function checkWordAnswer() {
+            const input = document.getElementById('wordAnswer');
+            const userAnswer = input.value.toUpperCase().trim();
+            const resultDiv = document.getElementById('wordResult');
+            
+            if (!userAnswer) {
+                resultDiv.innerHTML = '<div class="alert alert-warning">Please enter a word!</div>';
+                return;
+            }
+            
+            // If we have a question ID, use API to check
+            if (gameState.word.questionId) {
+                fetch(`${API_BASE_URL}/api/games/word/check`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        question_id: gameState.word.questionId,
+                        answer: userAnswer
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.correct) {
+                        resultDiv.innerHTML = '<div class="alert alert-success">' + data.message + ' <i class="fas fa-star"></i></div>';
+                    } else {
+                        resultDiv.innerHTML = '<div class="alert alert-danger">' + data.message + '</div>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error checking word answer:', error);
+                    // Fallback to local checking
+                    checkWordAnswerLocally(userAnswer);
+                });
+            } else {
+                // Local checking
+                checkWordAnswerLocally(userAnswer);
+            }
+        }
+        
+        function checkWordAnswerLocally(userAnswer) {
+            const resultDiv = document.getElementById('wordResult');
+            
+            if (userAnswer === gameState.word.correctAnswer) {
+                resultDiv.innerHTML = '<div class="alert alert-success">Correct! Great job! <i class="fas fa-star"></i></div>';
+            } else {
+                resultDiv.innerHTML = `<div class="alert alert-danger">Oops! The correct answer is ${gameState.word.correctAnswer}. Try again!</div>`;
+            }
+        }
+        
+        // Logic Maze Game
+        function startMazeGame() {
+            fetch(`${API_BASE_URL}/api/games/logic/mazes`)
+                .then(response => response.json())
+                .then(data => {
+                    const mazeArea = document.getElementById('mazeArea');
+                    const status = document.getElementById('mazeStatus');
+                    
+                    // Use the first maze for simplicity
+                    const maze = data[0];
+                    
+                    // Reset maze state
+                    gameState.maze.currentPosition = { x: 0, y: 0 };
+                    gameState.maze.goalPosition = { x: 4, y: 4 };
+                    
+                    // Create simple maze visualization
+                    let mazeHTML = '<div style="display: inline-block; text-align: left; font-family: monospace;">';
+                    for (let y = 0; y < 5; y++) {
+                        for (let x = 0; x < 5; x++) {
+                            if (x === gameState.maze.currentPosition.x && y === gameState.maze.currentPosition.y) {
+                                mazeHTML += '<span style="color: blue; font-weight: bold;">●</span> ';
+                            } else if (x === gameState.maze.goalPosition.x && y === gameState.maze.goalPosition.y) {
+                                mazeHTML += '<span style="color: green; font-weight: bold;">★</span> ';
+                            } else {
+                                mazeHTML += '□ ';
+                            }
+                        }
+                        mazeHTML += '<br>';
+                    }
+                    mazeHTML += '</div>';
+                    
+                    mazeArea.innerHTML = mazeHTML;
+                    status.innerHTML = `<p>Navigate to the star (★) using the arrow buttons! Maze: ${maze.name}</p>`;
+                })
+                .catch(error => {
+                    console.error('Error fetching mazes:', error);
+                    // Fallback to local implementation
+                    startMazeGameLocally();
+                });
+        }
+        
+        function startMazeGameLocally() {
+            const mazeArea = document.getElementById('mazeArea');
+            const status = document.getElementById('mazeStatus');
+            
+            // Reset maze state
+            gameState.maze.currentPosition = { x: 0, y: 0 };
+            gameState.maze.goalPosition = { x: 4, y: 4 };
+            
+            // Create simple maze visualization
+            let mazeHTML = '<div style="display: inline-block; text-align: left; font-family: monospace;">';
+            for (let y = 0; y < 5; y++) {
+                for (let x = 0; x < 5; x++) {
+                    if (x === gameState.maze.currentPosition.x && y === gameState.maze.currentPosition.y) {
+                        mazeHTML += '<span style="color: blue; font-weight: bold;">●</span> ';
+                    } else if (x === gameState.maze.goalPosition.x && y === gameState.maze.goalPosition.y) {
+                        mazeHTML += '<span style="color: green; font-weight: bold;">★</span> ';
+                    } else {
+                        mazeHTML += '□ ';
+                    }
+                }
+                mazeHTML += '<br>';
+            }
+            mazeHTML += '</div>';
+            
+            mazeArea.innerHTML = mazeHTML;
+            status.innerHTML = '<p>Navigate to the star (★) using the arrow buttons!</p>';
+        }
+        
+        function moveMaze(direction) {
+            const pos = gameState.maze.currentPosition;
+            const goal = gameState.maze.goalPosition;
+            const status = document.getElementById('mazeStatus');
+            
+            // Move based on direction
+            switch(direction) {
+                case 'up':
+                    if (pos.y > 0) pos.y--;
+                    break;
+                case 'down':
+                    if (pos.y < 4) pos.y++;
+                    break;
+                case 'left':
+                    if (pos.x > 0) pos.x--;
+                    break;
+                case 'right':
+                    if (pos.x < 4) pos.x++;
+                    break;
+            }
+            
+            // Update maze display
+            startMazeGameLocally();
+            
+            // Check for win
+            if (pos.x === goal.x && pos.y === goal.y) {
+                status.innerHTML = '<div class="alert alert-success"><strong>Congratulations! You reached the goal!</strong></div>';
+            }
+        }
+        
+        // Quiz Game
+        function getQuizQuestion() {
+            fetch(`${API_BASE_URL}/api/games/quiz/question`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('quizQuestion').textContent = data.question;
+                    document.getElementById('quizResult').innerHTML = '';
+                    
+                    // Create options
+                    const optionsDiv = document.getElementById('quizOptions');
+                    optionsDiv.innerHTML = '';
+                    
+                    data.options.forEach(option => {
+                        const button = document.createElement('button');
+                        button.className = 'btn btn-outline-primary m-1';
+                        button.textContent = option;
+                        button.onclick = () => selectQuizOption(button, option, data.id);
+                        optionsDiv.appendChild(button);
+                    });
+                    
+                    gameState.quiz.questionId = data.id;
+                })
+                .catch(error => {
+                    console.error('Error fetching quiz question:', error);
+                    // Fallback to local implementation
+                    getQuizQuestionLocally();
+                });
+        }
+        
+        function getQuizQuestionLocally() {
+            // Sample quiz questions
+            const questions = [
+                { 
+                    id: 1, 
+                    question: "How many days are in a week?", 
+                    options: ["5", "6", "7", "8"], 
+                    answer: "7" 
+                },
+                { 
+                    id: 2, 
+                    question: "What color is the sky?", 
+                    options: ["Green", "Blue", "Red", "Yellow"], 
+                    answer: "Blue" 
+                },
+                { 
+                    id: 3, 
+                    question: "How many legs does a spider have?", 
+                    options: ["6", "8", "10", "12"], 
+                    answer: "8" 
+                },
+                { 
+                    id: 4, 
+                    question: "What is 5 + 7?", 
+                    options: ["10", "11", "12", "13"], 
+                    answer: "12" 
+                },
+                { 
+                    id: 5, 
+                    question: "Which animal says 'meow'?", 
+                    options: ["Dog", "Cat", "Cow", "Bird"], 
+                    answer: "Cat" 
+                }
+            ];
+            
+            const question = questions[Math.floor(Math.random() * questions.length)];
+            
+            document.getElementById('quizQuestion').textContent = question.question;
+            document.getElementById('quizResult').innerHTML = '';
+            
+            // Create options
+            const optionsDiv = document.getElementById('quizOptions');
+            optionsDiv.innerHTML = '';
+            
+            question.options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'btn btn-outline-primary m-1';
+                button.textContent = option;
+                button.onclick = () => selectQuizOption(button, option, question.answer);
+                optionsDiv.appendChild(button);
+            });
+            
+            gameState.quiz.questionId = question.id;
+            gameState.quiz.correctAnswer = question.answer;
+            gameState.quiz.selectedOption = null;
+        }
+        
+        function selectQuizOption(button, selectedOption, questionIdOrAnswer) {
+            // Remove previous selections
+            const buttons = document.querySelectorAll('#quizOptions button');
+            buttons.forEach(btn => btn.classList.remove('active', 'btn-primary', 'btn-outline-primary'));
+            
+            // Highlight selected option
+            button.classList.remove('btn-outline-primary');
+            button.classList.add('btn-primary', 'active');
+            
+            gameState.quiz.selectedOption = selectedOption;
+            
+            // Check if we have a question ID (API mode) or answer (local mode)
+            if (typeof questionIdOrAnswer === 'number') {
+                // API mode
+                checkQuizAnswerAPI(questionIdOrAnswer, selectedOption);
+            } else {
+                // Local mode
+                checkQuizAnswerLocally(selectedOption, questionIdOrAnswer);
+            }
+        }
+        
+        function checkQuizAnswerAPI(questionId, userAnswer) {
+            fetch(`${API_BASE_URL}/api/games/quiz/check`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                    },
+                body: JSON.stringify({
+                    question_id: questionId,
+                    answer: userAnswer
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                const resultDiv = document.getElementById('quizResult');
+                if (data.correct) {
+                    resultDiv.innerHTML = '<div class="alert alert-success">' + data.message + ' <i class="fas fa-star"></i></div>';
+                } else {
+                    resultDiv.innerHTML = '<div class="alert alert-danger">' + data.message + '</div>';
+                }
+            })
+            .catch(error => {
+                console.error('Error checking quiz answer:', error);
+                // We don't have the correct answer locally in API mode, so just show generic response
+                const resultDiv = document.getElementById('quizResult');
+                resultDiv.innerHTML = '<div class="alert alert-info">Thanks for your answer!</div>';
+            });
+        }
+        
+        function checkQuizAnswerLocally(userAnswer, correctAnswer) {
+            const resultDiv = document.getElementById('quizResult');
+            if (userAnswer === correctAnswer) {
+                resultDiv.innerHTML = '<div class="alert alert-success">Correct! Great job! <i class="fas fa-star"></i></div>';
+            } else {
+                resultDiv.innerHTML = `<div class="alert alert-danger">Oops! The correct answer is ${correctAnswer}. Try again!</div>`;
+            }
+        }
+        
+        // Utility function
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            hideAllGames();
+        });
+    </script>
+</body>
+</html>

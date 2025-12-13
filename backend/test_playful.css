@@ -1,0 +1,877 @@
+/* Playful & Engaging Styles for MomEase Kids Portal */
+
+:root {
+    --primary-color: #FF6B6B;
+    --secondary-color: #4ECDC4;
+    --accent-color: #FFD166;
+    --light-color: #F7F9FC;
+    --dark-color: #1A535C;
+    --purple-color: #9B5DE5;
+    --pink-color: #F15BB5;
+    --blue-color: #00BBF9;
+    --green-color: #00F5D4;
+    --orange-color: #FF9A00;
+    --red-color: #FF006E;
+}
+
+/* Body & Background */
+body {
+    font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+    color: #333;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animated Background */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 107, 107, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(78, 205, 196, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 30% 70%, rgba(255, 209, 102, 0.1) 0%, transparent 20%);
+    z-index: -1;
+    animation: backgroundMove 20s ease-in-out infinite;
+}
+
+@keyframes backgroundMove {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    25% {
+        transform: translate(10px, 10px);
+    }
+    50% {
+        transform: translate(0, 10px);
+    }
+    75% {
+        transform: translate(-10px, 0);
+    }
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    border-radius: 30px;
+    padding: 3rem 2rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 20px rgba(255, 107, 107, 0);
+    }
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.1)"/></svg>');
+    background-size: contain;
+    transform: rotate(30deg);
+    animation: rotate 20s linear infinite;
+}
+
+.hero-section::after {
+    content: "";
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    width: 150px;
+    height: 150px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,10 90,90 10,90" fill="rgba(255,255,255,0.1)"/></svg>');
+    background-size: contain;
+    transform: rotate(-15deg);
+    animation: rotate 15s linear infinite reverse;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Fun Typography */
+h1, h2, h3, h4, h5 {
+    font-family: 'Fredoka One', 'Comic Sans MS', cursive;
+    letter-spacing: 1px;
+}
+
+.display-4 {
+    font-size: 3.5rem;
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.1);
+    animation: bounce 2s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.lead {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 1.5rem;
+}
+
+/* Card Styles */
+.card {
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+}
+
+/* Gradient Cards */
+.gradient-card-pink::before {
+    background: linear-gradient(90deg, var(--pink-color), var(--primary-color));
+}
+
+.gradient-card-blue::before {
+    background: linear-gradient(90deg, var(--blue-color), var(--secondary-color));
+}
+
+.gradient-card-green::before {
+    background: linear-gradient(90deg, var(--green-color), var(--accent-color));
+}
+
+.gradient-card-purple::before {
+    background: linear-gradient(90deg, var(--purple-color), var(--pink-color));
+}
+
+.gradient-card-orange::before {
+    background: linear-gradient(90deg, var(--orange-color), var(--red-color));
+}
+
+/* Module Cards */
+.module-card {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.module-card::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+    transform: rotate(30deg);
+    pointer-events: none;
+}
+
+.module-card:hover {
+    transform: translateY(-10px) scale(1.03);
+}
+
+.module-card i {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    transition: all 0.5s ease;
+    filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.1));
+    animation: float 3s ease-in-out infinite;
+}
+
+.module-card:hover i {
+    transform: scale(1.3) rotate(10deg);
+    animation: none;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Buttons */
+.btn {
+    border-radius: 50px;
+    padding: 12px 25px;
+    font-weight: bold;
+    font-family: 'Comic Sans MS', cursive;
+    letter-spacing: 1px;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #ff8e8e 100%);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, #7eddd6 100%);
+}
+
+.btn-info {
+    background: linear-gradient(135deg, var(--blue-color) 0%, #33ccff 100%);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, var(--orange-color) 0%, #ffaa33 100%);
+}
+
+.btn-purple {
+    background: linear-gradient(135deg, var(--purple-color) 0%, #b47dfa 100%);
+}
+
+/* Navigation */
+.navbar {
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.navbar-brand {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: var(--primary-color) !important;
+    animation: wiggle 3s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(5deg);
+    }
+    75% {
+        transform: rotate(-5deg);
+    }
+}
+
+.nav-link {
+    font-family: 'Comic Sans MS', cursive;
+    font-weight: bold;
+    color: var(--dark-color) !important;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-link:hover {
+    color: var(--primary-color) !important;
+    transform: translateY(-2px);
+}
+
+/* Animated Cards */
+.animated-card {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Fun Icons */
+.fa-sun {
+    color: #FFD700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    animation: spin 8s linear infinite;
+}
+
+.fa-book {
+    color: #8A2BE2;
+    text-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.fa-graduation-cap {
+    color: #32CD32;
+    text-shadow: 0 0 10px rgba(50, 205, 50, 0.5);
+    animation: bounce 3s ease-in-out infinite;
+}
+
+.fa-heart {
+    color: #FF69B4;
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.fa-users {
+    color: #1E90FF;
+    text-shadow: 0 0 10px rgba(30, 144, 255, 0.5);
+    animation: swing 3s ease-in-out infinite;
+}
+
+.fa-shield-alt {
+    color: #FF8C00;
+    text-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+    animation: flash 2s ease-in-out infinite;
+}
+
+.fa-calendar-alt {
+    color: #FF9A00;
+    text-shadow: 0 0 10px rgba(255, 154, 0, 0.5);
+    animation: spin 6s linear infinite reverse;
+}
+
+.fa-heartbeat {
+    color: #FF006E;
+    text-shadow: 0 0 10px rgba(255, 0, 110, 0.5);
+    animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+.fa-money-bill-wave {
+    color: #00BBF9;
+    text-shadow: 0 0 10px rgba(0, 187, 249, 0.5);
+    animation: wave 2s ease-in-out infinite;
+}
+
+.fa-sticky-note {
+    color: #9B5DE5;
+    text-shadow: 0 0 10px rgba(155, 93, 229, 0.5);
+    animation: pulse 1.8s ease-in-out infinite;
+}
+
+.fa-chalkboard-teacher {
+    color: #00F5D4;
+    text-shadow: 0 0 10px rgba(0, 245, 212, 0.5);
+    animation: bounce 2.5s ease-in-out infinite;
+}
+
+.fa-envelope {
+    color: #F15BB5;
+    text-shadow: 0 0 10px rgba(241, 91, 181, 0.5);
+    animation: pulse 2.2s ease-in-out infinite;
+}
+
+.fa-book-open {
+    color: #4ECDC4;
+    text-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
+    animation: spin 7s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.1);
+    }
+    75% {
+        transform: scale(0.9);
+    }
+}
+
+@keyframes swing {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(10deg);
+    }
+    75% {
+        transform: rotate(-10deg);
+    }
+}
+
+@keyframes flash {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes wave {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(5deg);
+    }
+    75% {
+        transform: rotate(-5deg);
+    }
+}
+
+/* Progress Bars */
+.progress {
+    border-radius: 10px;
+    height: 15px;
+    background-color: rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.progress-bar {
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+}
+
+.progress-bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: translateX(-100%);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Fun Elements */
+.fun-element {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.7;
+    z-index: -1;
+    animation: floatElement 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes floatElement {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-30px) rotate(15deg);
+    }
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+.fun-element.star {
+    content: "★";
+    color: #FFD700;
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.fun-element.heart {
+    content: "❤";
+    color: #FF6B6B;
+    top: 40%;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+.fun-element.moon {
+    content: "🌙";
+    color: #4ECDC4;
+    bottom: 30%;
+    left: 20%;
+    animation-delay: 2s;
+}
+
+.fun-element.cloud {
+    content: "☁";
+    color: #FFFFFF;
+    top: 15%;
+    right: 25%;
+    animation-delay: 3s;
+}
+
+.fun-element.rainbow {
+    content: "🌈";
+    color: #9B5DE5;
+    top: 60%;
+    left: 30%;
+    animation-delay: 4s;
+}
+
+.fun-element.unicorn {
+    content: "🦄";
+    color: #F15BB5;
+    bottom: 20%;
+    right: 20%;
+    animation-delay: 5s;
+}
+
+/* Sparkle Effects */
+.sparkle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #ffd166;
+    border-radius: 50%;
+    animation: sparkle 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes sparkle {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    position: relative;
+}
+
+/* Task Items */
+.task-item {
+    border-left-width: 5px !important;
+    border-radius: 15px !important;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.task-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+}
+
+.task-item:hover::before {
+    transform: translateX(100%);
+}
+
+.task-item:hover {
+    transform: translateX(5px);
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, var(--dark-color) 0%, #2a6f7c 100%);
+    color: white;
+    border-radius: 30px 30px 0 0;
+    margin-top: 3rem;
+    padding: 3rem 0 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 20%);
+    pointer-events: none;
+}
+
+footer h5 {
+    color: var(--accent-color);
+    position: relative;
+    display: inline-block;
+}
+
+footer h5::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent-color);
+    border-radius: 3px;
+}
+
+footer a {
+    color: #e0e0e0;
+    transition: all 0.3s ease;
+    position: relative;
+    text-decoration: none;
+}
+
+footer a::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-color);
+    transition: width 0.3s ease;
+}
+
+footer a:hover::after {
+    width: 100%;
+}
+
+footer a:hover {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+/* Special Effects */
+.rainbow-text {
+    background: linear-gradient(90deg, #ff6b6b, #ffd166, #06d6a0, #118ab2, #073b4c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 300% 300%;
+    animation: rainbow 3s ease infinite;
+}
+
+@keyframes rainbow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Glowing Effects */
+.glow {
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px var(--primary-color), 0 0 20px var(--primary-color);
+    }
+    to {
+        text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px var(--secondary-color), 0 0 40px var(--secondary-color);
+    }
+}
+
+/* Bouncing Icons */
+.bounce-icon {
+    animation: bounceIcon 2s infinite;
+}
+
+@keyframes bounceIcon {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-15px);
+    }
+    60% {
+        transform: translateY(-7px);
+    }
+}
+
+/* Spinning Icons */
+.spin-icon {
+    animation: spinIcon 4s linear infinite;
+}
+
+@keyframes spinIcon {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Pulsing Icons */
+.pulse-icon {
+    animation: pulseIcon 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseIcon {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .display-4 {
+        font-size: 2.5rem;
+    }
+    
+    .lead {
+        font-size: 1.2rem;
+    }
+    
+    .module-card {
+        min-height: 250px;
+        padding: 2rem 1rem;
+    }
+    
+    .module-card i {
+        font-size: 3rem;
+    }
+    
+    .hero-section {
+        border-radius: 20px;
+        padding: 2rem 1rem;
+    }
+    
+    footer {
+        border-radius: 20px 20px 0 0;
+        padding: 2rem 0 1rem;
+    }
+    
+    .fun-element {
+        font-size: 1.5rem;
+    }
+}
+
+/* Celebration Effects */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #f00;
+    opacity: 0.8;
+}

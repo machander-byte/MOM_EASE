@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+
+{% block title %}Complete Demo - MomEase{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center fade-in">
+    <h1><i class="fas fa-rocket"></i> Complete MomEase Demo</h1>
+    <p class="lead">Experience all features in one place</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-star"></i> All Features Overview</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center p-3 bg-light rounded h-100">
+                            <div class="feature-icon text-primary mb-2">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <h6>Multilingual</h6>
+                            <p class="small text-muted">EN, HI, TE</p>
+                            <button class="btn btn-sm btn-outline-primary" onclick="switchLanguage('hi')">Try Hindi</button>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center p-3 bg-light rounded h-100">
+                            <div class="feature-icon text-success mb-2">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h6>AI Features</h6>
+                            <p class="small text-muted">Smart assistance</p>
+                            <button class="btn btn-sm btn-outline-success" onclick="window.location.href='ai_demo.html'">Demo</button>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center p-3 bg-light rounded h-100">
+                            <div class="feature-icon text-warning mb-2">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <h6>Voice Control</h6>
+                            <p class="small text-muted">Hands-free</p>
+                            <button class="btn btn-sm btn-outline-warning" onclick="activateVoiceCommand()">Try</button>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center p-3 bg-light rounded h-100">
+                            <div class="feature-icon text-danger mb-2">
+                                <i class="fas fa-child"></i>
+                            </div>
+                            <h6>Kids Interface</h6>
+                            <p class="small text-muted">Playful design</p>
+                            <button class="btn btn-sm btn-outline-danger" onclick="window.location.href='kids_demo.html'">View</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="kids-section">
+            <h3 class="kids-heading">Kids Daily Routine</h3>
+            <p>Track your child's daily activities with our fun interface</p>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="kids-task">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5><i class="fas fa-sun text-warning"></i> Morning Routine</h5>
+                                <p class="mb-0">Brush teeth, get dressed</p>
+                            </div>
+                            <button class="btn btn-kids btn-kids-yellow btn-sm">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="kids-task">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5><i class="fas fa-book text-info"></i> Homework</h5>
+                                <p class="mb-0">Math and reading</p>
+                            </div>
+                            <button class="btn btn-kids btn-kids-blue btn-sm">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="kids-task completed">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5><i class="fas fa-utensils text-success"></i> Lunch</h5>
+                                <p class="mb-0">Healthy meal</p>
+                            </div>
+                            <button class="btn btn-kids btn-kids-green btn-sm">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="kids-task">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5><i class="fas fa-futbol text-purple"></i> Play Time</h5>
+                                <p class="mb-0">Outdoor activities</p>
+                            </div>
+                            <button class="btn btn-kids btn-kids-purple btn-sm">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-book"></i> AI-Generated Content</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Generate a story for your child:</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Enter child's name and preferences">
+                        <button class="btn btn-primary" type="button">
+                            <i class="fas fa-magic"></i> Generate
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="border rounded p-3 bg-light">
+                    <h6>Sample Story: "The Kind Elephant"</h6>
+                    <p class="small">Once upon a time, in a lush green forest, there lived a kind elephant named Ellie who loved to help others...</p>
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <span class="badge bg-primary">Moral Story</span>
+                            <span class="badge bg-success">5-7 years</span>
+                        </div>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary me-1">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-success">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card shadow-soft mb-4">
+            <div class="card-header">
+                <h5><i class="fas fa-heart"></i> Parenting Assistant</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <textarea class="form-control" rows="3" placeholder="Ask for parenting advice..."></textarea>
+                </div>
+                <button class="btn btn-primary w-100">
+                    <i class="fas fa-paper-plane"></i> Ask AI
+                </button>
+                
+                <div class="mt-3">
+                    <h6>Recent Questions:</h6>
+                    <div class="border-start border-3 border-primary ps-3 py-2 small">
+                        <p class="mb-1"><strong>Q:</strong> How to deal with picky eaters?</p>
+                        <p class="mb-0 text-muted">Try making meals colorful and fun...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-users"></i> Family Dashboard</h5>
+                <span class="badge bg-success">4 Members</span>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary">
+                        <i class="fas fa-shopping-cart"></i> Grocery List
+                    </button>
+                    <button class="btn btn-outline-success">
+                        <i class="fas fa-wallet"></i> Budget Tracker
+                    </button>
+                    <button class="btn btn-outline-info">
+                        <i class="fas fa-utensils"></i> Meal Planner
+                    </button>
+                    <button class="btn btn-outline-warning">
+                        <i class="fas fa-calendar-alt"></i> Event Planner
+                    </button>
+                    <button class="btn btn-outline-danger">
+                        <i class="fas fa-shield-alt"></i> Safety Contacts
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-trophy"></i> Kids Rewards System</h5>
+            </div>
+            <div class="card-body">
+                <div class="text-center">
+                    <div class="display-4 text-warning mb-3">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <h4>Sarah has earned 3.5 stars today!</h4>
+                    <p class="lead">2 more tasks to earn a full star!</p>
+                    <div class="progress mb-3" style="height: 20px;">
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: 70%;">70%</div>
+                    </div>
+                    <button class="btn btn-lg btn-warning">
+                        <i class="fas fa-gift"></i> Claim Reward
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.text-purple {
+    color: #9B5DE5;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,705 @@
+<!-- Extends base template -->
+<!-- In Flask, we would include this differently, but for now we'll make it a standalone page -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MomEase</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts for Telugu -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu&display=swap" rel="stylesheet">
+    <!-- Playful CSS -->
+    <link href="static/css/playful.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffd166;
+            --light-color: #f7f9fc;
+            --dark-color: #1a1a2e;
+        }
+    
+        /* Theme variables */
+        :root, body.theme-pink {
+            --theme-primary: #ff6b6b;
+            --theme-secondary: #ff8e8e;
+        }
+    
+        body.theme-purple {
+            --theme-primary: #9b5de5;
+            --theme-secondary: #b17df0;
+        }
+    
+        body.theme-blue {
+            --theme-primary: #00bbf9;
+            --theme-secondary: #4cc9f0;
+        }
+    
+        body.theme-yellow {
+            --theme-primary: #ffd166;
+            --theme-secondary: #ffe082;
+        }
+    
+        body.theme-green {
+            --theme-primary: #06d6a0;
+            --theme-secondary: #4de0b9;
+        }
+    
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', Noto Sans Telugu, sans-serif;
+            background-color: var(--light-color);
+            color: #333;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+    
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+    
+        .hero-section {
+            background: linear-gradient(135deg, var(--theme-primary, var(--primary-color)) 0%, var(--theme-secondary, var(--secondary-color)) 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+    
+        .profile-card {
+            background: linear-gradient(135deg, var(--theme-primary, var(--primary-color)) 0%, var(--theme-secondary, var(--secondary-color)) 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+    
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1rem;
+            backdrop-filter: blur(5px);
+        }
+    
+        .module-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            height: 100%;
+            border: 2px solid rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+    
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+    
+        .module-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--theme-primary, var(--primary-color));
+        }
+    
+        .activity-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            color: var(--theme-primary, var(--primary-color));
+            transition: all 0.3s ease;
+        }
+    
+        .task-item {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+    
+        .progress-bar-custom {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+    
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--theme-primary, var(--primary-color)) 0%, var(--theme-secondary, var(--secondary-color)) 100%);
+            border-radius: 5px;
+        }
+    
+        .sticker {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border: 2px solid rgba(0,0,0,0.05);
+        }
+    
+        .notification-item {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+    
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px 30px 0 0;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+    
+        /* Theme switcher styles */
+        .theme-switcher {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+    
+        .theme-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+    
+        .theme-option:hover {
+            transform: scale(1.2);
+        }
+    
+        .theme-pink-option { background: linear-gradient(135deg, #FF9AA2 0%, #FFB7B2 100%); }
+        .theme-purple-option { background: linear-gradient(135deg, #CDB4DB 0%, #B8B5FF 100%); }
+        .theme-blue-option { background: linear-gradient(135deg, #A2D5F2 0%, #89C2D9 100%); }
+        .theme-yellow-option { background: linear-gradient(135deg, #FFD166 0%, #FFDE7D 100%); }
+        .theme-green-option { background: linear-gradient(135deg, #A7C957 0%, #6A994E 100%); }
+    
+        /* Decorative elements */
+        .corner-decoration, .side-decoration, .visible-decoration {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.7;
+            font-size: 2rem;
+            pointer-events: none;
+            user-select: none;
+        }
+    
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    
+        @media (max-width: 768px) {
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+        
+            .activity-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative elements placed only in empty spaces on screen -->
+    <!-- Top corners -->
+    <div class="corner-decoration cloud" style="top: 20px; left: 20px;">☁️</div>
+    <div class="corner-decoration star" style="top: 30px; right: 30px;">⭐</div>
+    
+    <!-- Bottom corners -->
+    <div class="corner-decoration balloon" style="bottom: 100px; left: 40px;">🎈</div>
+    <div class="corner-decoration toy" style="bottom: 50px; right: 50px;">🧸</div>
+    
+    <!-- Sides -->
+    <div class="side-decoration character" style="top: 20%; left: 2%;">🐻</div>
+    <div class="side-decoration shape" style="top: 60%; right: 2%;">🔺</div>
+    <div class="side-decoration star" style="top: 40%; left: 3%;">⭐</div>
+    <div class="side-decoration balloon" style="top: 70%; right: 3%;">🎈</div>
+    
+    <!-- Additional visible decorations in empty screen areas -->
+    <div class="visible-decoration cloud" style="top: 15%; right: 15%;">☁️</div>
+    <div class="visible-decoration toy" style="bottom: 30%; left: 15%;">🎮</div>
+    <div class="visible-decoration character" style="top: 30%; left: 10%;">🐰</div>
+    <div class="visible-decoration shape" style="bottom: 20%; right: 10%;">⭕</div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="home_standalone.html">
+                <i class="fas fa-home-heart"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="dashboard_standalone.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="templates/routine.html">
+                            <i class="fas fa-calendar-alt"></i> Daily Routine
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="templates/poems_stories.html">
+                            <i class="fas fa-book-open"></i> Poems & Stories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="templates/learning.html">
+                            <i class="fas fa-graduation-cap"></i> Learning Corner
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="templates/parenting_standalone.html">
+                            <i class="fas fa-user-friends"></i> Parenting Zone
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="templates/kids_games.html">
+                            <i class="fas fa-gamepad"></i> Kids Games
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="templates/family.html">
+                            <i class="fas fa-users"></i> Family Management
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-tools"></i> Tools
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="templates/quick_tools.html">Quick Tools Hub</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <!-- Language Switcher -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-language"></i> <span id="languageText">English</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="hi">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="te">తెలుగు</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> User
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="hero-section text-center">
+                    <h1><i class="fas fa-tachometer-alt"></i> <span data-i18n="dashboard_title">MomEase Dashboard</span></h1>
+                    <p class="lead" data-i18n="dashboard_description">Your smart parenting companion for managing kids' routines, learning, and family life</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4 text-center">
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card module-card" onclick="window.location.href='templates/routine.html'">
+                    <i class="fas fa-sun"></i>
+                    <h5 data-i18n="dashboard_routine">Daily Routine</h5>
+                    <p data-i18n="dashboard_routine_desc">Morning routines, homework, water intake, exercise, and sleep schedules.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card module-card" onclick="window.location.href='templates/poems_stories.html'">
+                    <i class="fas fa-book"></i>
+                    <h5 data-i18n="dashboard_poems">Poems & Stories</h5>
+                    <p data-i18n="generate_poems">AI-generated fun poems, moral stories, and regional tales.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card module-card" onclick="window.location.href='templates/learning.html'">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h5 data-i18n="dashboard_learning">Learning Corner</h5>
+                    <p data-i18n="alphabets_numbers">Alphabets, numbers, shapes, Indian culture, and festivals.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card module-card" onclick="window.location.href='templates/parenting_standalone.html'">
+                    <i class="fas fa-heart"></i>
+                    <h5 data-i18n="dashboard_parenting">Parenting Zone</h5>
+                    <p data-i18n="health_tips">Health tips, nutrition advice, vaccination reminders, and growth tracking.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card module-card" onclick="window.location.href='templates/kids_games.html'">
+                    <i class="fas fa-gamepad"></i>
+                    <h5 data-i18n="nav_games">Kids Games</h5>
+                    <p data-i18n="kids_games_desc">Brain teasers, puzzles, and mind games for kids.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card module-card" onclick="window.location.href='templates/family.html'">
+                    <i class="fas fa-users"></i>
+                    <h5 data-i18n="dashboard_family">Family Management</h5>
+                    <p data-i18n="family_management">Grocery lists, budget tracker, meal planner, and event organizer.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card module-card" onclick="window.location.href='#'">
+                    <i class="fas fa-shield-alt"></i>
+                    <h5 data-i18n="dashboard_safety">Safety & SOS</h5>
+                    <p data-i18n="emergency_contacts">Emergency contacts, doctor directory, and hospital locator.</p>
+                </div>
+            </div>
+            
+        </div>
+        
+        <div class="row">
+            <!-- Profile Card -->
+            <div class="col-lg-4 mb-4">
+                <div class="profile-card">
+                    <div class="profile-avatar">🧸</div>
+                    <h3 class="profile-name" data-i18n="little_explorer">Little Explorer</h3>
+                    <div class="text-center mb-3">
+                        <span class="badge bg-warning" data-i18n="level_5_explorer">Level 5 Explorer</span>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-cog"></i> <span data-i18n="edit_profile">Edit Profile</span>
+                        </button>
+                        <button class="btn btn-outline-secondary">
+                            <i class="fas fa-trophy"></i> <span data-i18n="achievements">Achievements</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Stickers Collection -->
+                <div class="stickers-collection mt-4">
+                    <h5 class="mb-3"><i class="fas fa-star"></i> <span data-i18n="my_stickers">My Stickers</span></h5>
+                    <div class="d-flex flex-wrap justify-content-center">
+                        <div class="sticker">⭐</div>
+                        <div class="sticker">🏆</div>
+                        <div class="sticker">🎨</div>
+                        <div class="sticker">📚</div>
+                        <div class="sticker">🚀</div>
+                        <div class="sticker">🎸</div>
+                        <div class="sticker">⚽</div>
+                        <div class="sticker">🎭</div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <button class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-plus"></i> <span data-i18n="more_stickers">More Stickers</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Notifications -->
+                <div class="notifications mt-4">
+                    <h5 class="mb-3"><i class="fas fa-bell"></i> <span data-i18n="notifications">Notifications</span></h5>
+                    <div class="notification-item">
+                        <p class="mb-1"><strong data-i18n="new_badge_unlocked">New Badge Unlocked!</strong></p>
+                        <p class="text-muted mb-0" data-i18n="reading_master_badge">You earned the Reading Master badge!</p>
+                    </div>
+                    <div class="notification-item">
+                        <p class="mb-1"><strong data-i18n="reminder">Reminder</strong></p>
+                        <p class="text-muted mb-0" data-i18n="math_practice_reminder">Don't forget your math practice today!</p>
+                    </div>
+                    <div class="notification-item">
+                        <p class="mb-1"><strong data-i18n="new_content">New Content</strong></p>
+                        <p class="text-muted mb-0" data-i18n="brave_little_penguin">Check out the new story: "The Brave Little Penguin"</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="col-lg-8 mb-4">
+                <!-- Daily Tasks -->
+                <div class="daily-tasks mb-4">
+                    <h5 class="mb-3"><i class="fas fa-tasks"></i> <span data-i18n="todays_tasks">Today's Tasks</span></h5>
+                    <div class="task-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1" data-i18n="read_a_story">Read a Story</h6>
+                                <p class="text-muted mb-0" data-i18n="three_little_pigs">Read "The Three Little Pigs"</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-sm btn-success">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="task-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1" data-i18n="math_practice">Math Practice</h6>
+                                <p class="text-muted mb-0" data-i18n="addition_problems">Complete 10 addition problems</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="task-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1" data-i18n="drawing_time">Drawing Time</h6>
+                                <p class="text-muted mb-0" data-i18n="favorite_animal">Draw your favorite animal</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="task-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1" data-i18n="morning_exercise">Morning Exercise</h6>
+                                <p class="text-muted mb-0" data-i18n="daily_stretches">Complete your daily stretches</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-sm btn-secondary" disabled>
+                                    <i class="fas fa-check"></i> <span data-i18n="done">Done</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Learning Progress -->
+                <div class="progress-section mb-4">
+                    <h5 class="mb-3"><i class="fas fa-chart-line"></i> <span data-i18n="learning_progress">Learning Progress</span></h5>
+                    <div class="progress-item">
+                        <div class="d-flex justify-content-between">
+                            <span class="progress-title" data-i18n="reading_skills">Reading Skills</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress-bar-custom">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="d-flex justify-content-between">
+                            <span class="progress-title" data-i18n="math_skills">Math Skills</span>
+                            <span>72%</span>
+                        </div>
+                        <div class="progress-bar-custom">
+                            <div class="progress-fill" style="width: 72%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="d-flex justify-content-between">
+                            <span class="progress-title" data-i18n="social_skills">Social Skills</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress-bar-custom">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="d-flex justify-content-between">
+                            <span class="progress-title" data-i18n="creativity">Creativity</span>
+                            <span>78%</span>
+                        </div>
+                        <div class="progress-bar-custom">
+                            <div class="progress-fill" style="width: 78%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activity Icons -->
+                <div class="activity-icons">
+                    <h5 class="mb-3"><i class="fas fa-icons"></i> <span data-i18n="quick_activities">Quick Activities</span></h5>
+                    <div class="row text-center">
+                        <div class="col-4 col-md-2 mb-3">
+                            <div class="activity-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="activity-label" data-i18n="stories">Stories</div>
+                        </div>
+                        <div class="col-4 col-md-2 mb-3">
+                            <div class="activity-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <div class="activity-label" data-i18n="math">Math</div>
+                        </div>
+                        <div class="col-4 col-md-2 mb-3">
+                            <div class="activity-icon">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <div class="activity-label" data-i18n="art">Art</div>
+                        </div>
+                        <div class="col-4 col-md-2 mb-3">
+                            <div class="activity-icon">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            <div class="activity-label" data-i18n="music">Music</div>
+                        </div>
+                        <div class="col-4 col-md-2 mb-3">
+                            <div class="activity-icon">
+                                <i class="fas fa-dumbbell"></i>
+                            </div>
+                            <div class="activity-label" data-i18n="exercise">Exercise</div>
+                        </div>
+                        <div class="col-4 col-md-2 mb-3">
+                            <div class="activity-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="activity-label" data-i18n="cooking">Cooking</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center py-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 MomEase - Smart Kids & Home Management Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js for charts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+    <!-- Language Switcher JS -->
+    <script src="./static/js/language-switcher.js"></script>
+    
+    <script>
+        // Theme switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize language switching
+            if (typeof updatePageLanguage === 'function') {
+                updatePageLanguage();
+            }
+            
+            // Set up language switching event listeners if not already set up
+            if (typeof switchLanguage === 'function') {
+                const languageItems = document.querySelectorAll('[data-lang]');
+                languageItems.forEach(item => {
+                    // Check if event listener is already attached
+                    if (!item.dataset.listenerAttached) {
+                        item.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            const lang = this.getAttribute('data-lang');
+                            switchLanguage(lang);
+                        });
+                        item.dataset.listenerAttached = 'true';
+                    }
+                });
+            }
+            
+            // Apply saved theme
+            const savedTheme = localStorage.getItem('selectedTheme');
+            if (savedTheme) {
+                document.body.classList.add(`theme-${savedTheme}`);
+            }
+            
+            // Add hover effects to module cards
+            const moduleCards = document.querySelectorAll('.module-card');
+            moduleCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.animation = 'bounce 0.6s ease';
+                });
+                
+                card.addEventListener('animationend', function() {
+                    this.style.animation = '';
+                });
+            });
+            
+            // Add hover effects to activity icons
+            const activityIcons = document.querySelectorAll('.activity-icon');
+            activityIcons.forEach(icon => {
+                icon.addEventListener('mouseenter', function() {
+                    this.style.animation = 'bounce 0.6s ease';
+                });
+                
+                icon.addEventListener('animationend', function() {
+                    this.style.animation = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

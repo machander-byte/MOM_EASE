@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Tracker - MomEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../static/css/playful.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../home_standalone.html">
+                <i class="fas fa-home-heart text-primary"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../home_standalone.html">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard_standalone.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="routine.html">
+                            <i class="fas fa-calendar-alt"></i> Daily Routine
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="poems_stories.html">
+                            <i class="fas fa-book-open"></i> Poems & Stories
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-tools"></i> Tools
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="calendar_tool.html">Calendar</a></li>
+                            <li><a class="dropdown-item" href="health_tool.html">Health Tracker</a></li>
+                            <li><a class="dropdown-item" href="budget_tool.html">Budget Tracker</a></li>
+                            <li><a class="dropdown-item" href="notes_tool.html">Notes & Reminders</a></li>
+                            <li><a class="dropdown-item" href="sessions_tool.html">Learning Sessions</a></li>
+                            <li><a class="dropdown-item" href="inbox_tool.html">Messages</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="quick_tools.html">Quick Tools Hub</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-language"></i> <span id="languageText">English</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="hi">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="te">తెలుగు</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> <span id="usernameDisplay">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <div class="hero-section text-center fade-in">
+            <h1><i class="fas fa-heartbeat"></i> Health Tracker</h1>
+            <p class="lead">Monitor your family's health and wellness</p>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card text-center gradient-card-blue shadow-soft">
+                    <div class="card-body">
+                        <i class="fas fa-weight fa-2x mb-3"></i>
+                        <h5>Weight</h5>
+                        <h3>42<span class="small">kg</span></h3>
+                        <p class="mb-0 text-muted">Sarah (8 yrs)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center gradient-card-green shadow-soft">
+                    <div class="card-body">
+                        <i class="fas fa-ruler-vertical fa-2x mb-3"></i>
+                        <h5>Height</h5>
+                        <h3>132<span class="small">cm</span></h3>
+                        <p class="mb-0 text-muted">Sarah (8 yrs)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center gradient-card-purple shadow-soft">
+                    <div class="card-body">
+                        <i class="fas fa-temperature-high fa-2x mb-3"></i>
+                        <h5>Temperature</h5>
+                        <h3>98.6<span class="small">°F</span></h3>
+                        <p class="mb-0 text-muted">Today's reading</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow-soft">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-chart-line"></i> Health Progress</h5>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary me-1">
+                                <i class="fas fa-sync"></i> Refresh
+                            </button>
+                            <button class="btn btn-sm btn-primary">
+                                <i class="fas fa-plus"></i> Add Record
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="healthChart" height="300"></canvas>
+                    </div>
+                </div>
+                
+                <div class="card shadow-soft mt-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-prescription-bottle"></i> Vaccination Schedule</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Vaccine</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Next Due</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>MMR</td>
+                                        <td>Jan 15, 2025</td>
+                                        <td><span class="badge bg-success">Completed</span></td>
+                                        <td>-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>DTaP</td>
+                                        <td>-</td>
+                                        <td><span class="badge bg-warning">Pending</span></td>
+                                        <td>Dec 20, 2025</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Polio</td>
+                                        <td>Mar 10, 2025</td>
+                                        <td><span class="badge bg-success">Completed</span></td>
+                                        <td>-</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Flu Shot</td>
+                                        <td>-</td>
+                                        <td><span class="badge bg-warning">Pending</span></td>
+                                        <td>Jan 15, 2026</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card shadow-soft mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5><i class="fas fa-plus-circle"></i> Add Health Record</h5>
+                    </div>
+                    <div class="card-body">
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label">Child Name</label>
+                                <select class="form-select">
+                                    <option>Sarah Patel</option>
+                                    <option>Rohan Patel</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Metric Type</label>
+                                <select class="form-select">
+                                    <option>Weight</option>
+                                    <option>Height</option>
+                                    <option>Temperature</option>
+                                    <option>Blood Pressure</option>
+                                    <option>Vaccination</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Value</label>
+                                <input type="text" class="form-control" placeholder="e.g., 42 kg, 132 cm">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Date</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Notes</label>
+                                <textarea class="form-control" rows="3" placeholder="Additional information"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="fas fa-save"></i> Save Record
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card shadow-soft">
+                    <div class="card-header bg-info text-white">
+                        <h5><i class="fas fa-bell"></i> Health Reminders</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="reminder-item mb-3 p-3 border rounded">
+                            <div class="d-flex justify-content-between">
+                                <h6><i class="fas fa-syringe text-info"></i> DTaP Vaccine</h6>
+                                <span class="badge bg-info">Dec 20</span>
+                            </div>
+                            <p class="mb-0 small text-muted">Scheduled for Sarah Patel</p>
+                        </div>
+                        
+                        <div class="reminder-item mb-3 p-3 border rounded">
+                            <div class="d-flex justify-content-between">
+                                <h6><i class="fas fa-weight-scale text-success"></i> Monthly Weight Check</h6>
+                                <span class="badge bg-success">Dec 15</span>
+                            </div>
+                            <p class="mb-0 small text-muted">Check both children's weight</p>
+                        </div>
+                        
+                        <div class="reminder-item p-3 border rounded">
+                            <div class="d-flex justify-content-between">
+                                <h6><i class="fas fa-tooth text-warning"></i> Dental Checkup</h6>
+                                <span class="badge bg-warning">Jan 5</span>
+                            </div>
+                            <p class="mb-0 small text-muted">Annual dental appointment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js for graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Language Switcher JS -->
+    <script src="../static/js/language-switcher.js"></script>
+    
+    <script>
+        // Initialize health chart
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize language switching
+            if (typeof updatePageLanguage === 'function') {
+                updatePageLanguage();
+            }
+            
+            // Set up language switching event listeners if not already set up
+            if (typeof switchLanguage === 'function') {
+                const languageItems = document.querySelectorAll('[data-lang]');
+                languageItems.forEach(item => {
+                    // Check if event listener is already attached
+                    if (!item.dataset.listenerAttached) {
+                        item.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            const lang = this.getAttribute('data-lang');
+                            switchLanguage(lang);
+                        });
+                        item.dataset.listenerAttached = 'true';
+                    }
+                });
+            }
+            
+            // Apply saved theme
+            const savedTheme = localStorage.getItem('selectedTheme');
+            if (savedTheme) {
+                document.body.classList.add(`theme-${savedTheme}`);
+            }
+            
+            // Handle logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('user');
+                    window.location.href = '../home_standalone.html';
+                });
+            }
+            
+            // Display user information
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && user.username) {
+                const usernameDisplay = document.getElementById('usernameDisplay');
+                if (usernameDisplay) {
+                    usernameDisplay.textContent = user.username;
+                }
+            }
+            
+            // Initialize health chart
+            const ctx = document.getElementById('healthChart').getContext('2d');
+            const healthChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Weight (kg)',
+                        data: [35, 36, 37, 37.5, 38, 39, 40, 40.5, 41, 41.5, 42, 42],
+                        borderColor: '#FF6B6B',
+                        backgroundColor: 'rgba(255, 107, 107, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: 'Height (cm)',
+                        data: [110, 112, 115, 117, 119, 122, 124, 126, 128, 130, 131, 132],
+                        borderColor: '#4ECDC4',
+                        backgroundColor: 'rgba(78, 205, 196, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

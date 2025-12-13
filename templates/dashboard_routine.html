@@ -1,0 +1,302 @@
+{% extends 'base.html' %}
+
+{% block title %}Daily Routine - MomEase{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4"><i class="fas fa-calendar-alt"></i> Kids Daily Routine</h1>
+        <p class="lead">Manage your child's daily schedule and track their progress</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="fas fa-coffee fa-2x text-warning mb-3"></i>
+                <h5>Morning Routine</h5>
+                <p class="card-text">Start the day right</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="fas fa-book-open fa-2x text-primary mb-3"></i>
+                <h5>Study Time</h5>
+                <p class="card-text">Homework & learning</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="fas fa-tint fa-2x text-info mb-3"></i>
+                <h5>Water Intake</h5>
+                <p class="card-text">Stay hydrated</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="fas fa-bed fa-2x text-secondary mb-3"></i>
+                <h5>Sleep Schedule</h5>
+                <p class="card-text">Rest & recharge</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-tasks"></i> Today's Tasks</h5>
+                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addTaskModal">
+                    <i class="fas fa-plus"></i> Add Task
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="task-item border-start border-4 border-primary p-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1"><i class="fas fa-tooth text-warning"></i> Brush Teeth</h6>
+                            <p class="mb-0 text-muted">Morning routine</p>
+                        </div>
+                        <div>
+                            <span class="badge bg-primary me-2">7:00 AM</span>
+                            <button class="btn btn-sm btn-outline-success task-toggle">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task-item border-start border-4 border-success p-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1"><i class="fas fa-utensils text-info"></i> Healthy Breakfast</h6>
+                            <p class="mb-0 text-muted">Nutritious start</p>
+                        </div>
+                        <div>
+                            <span class="badge bg-success me-2">7:30 AM</span>
+                            <button class="btn btn-sm btn-outline-success task-toggle">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task-item border-start border-4 border-info p-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1"><i class="fas fa-book text-success"></i> Reading Practice</h6>
+                            <p class="mb-0 text-muted">30 minutes</p>
+                        </div>
+                        <div>
+                            <span class="badge bg-info me-2">4:00 PM</span>
+                            <button class="btn btn-sm btn-outline-success task-toggle">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task-item border-start border-4 border-danger p-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1"><i class="fas fa-dumbbell text-danger"></i> Exercise/Yoga</h6>
+                            <p class="mb-0 text-muted">Physical activity</p>
+                        </div>
+                        <div>
+                            <span class="badge bg-danger me-2">5:30 PM</span>
+                            <button class="btn btn-sm btn-outline-success task-toggle">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task-item border-start border-4 border-primary p-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1"><i class="fas fa-tint text-primary"></i> Drink Water</h6>
+                            <p class="mb-0 text-muted">8 glasses daily</p>
+                        </div>
+                        <div>
+                            <span class="badge bg-primary me-2">Throughout Day</span>
+                            <button class="btn btn-sm btn-outline-success task-toggle">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task-item border-start border-4 border-secondary p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1"><i class="fas fa-moon text-secondary"></i> Bed Time Routine</h6>
+                            <p class="mb-0 text-muted">Prepare for sleep</p>
+                        </div>
+                        <div>
+                            <span class="badge bg-secondary me-2">8:00 PM</span>
+                            <button class="btn btn-sm btn-outline-success task-toggle">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card mb-4">
+            <div class="card-header bg-warning text-dark">
+                <h5><i class="fas fa-star"></i> Rewards & Stars</h5>
+            </div>
+            <div class="card-body text-center">
+                <div class="display-4 text-warning mb-3">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <i class="far fa-star"></i>
+                </div>
+                <p class="mb-3">Your child has earned 3.5 stars today!</p>
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-warning" role="progressbar" style="width: 70%"></div>
+                </div>
+                <p class="text-muted">2 more tasks to earn a full star!</p>
+                <button class="btn btn-warning w-100 mt-2 reward-button">
+                    <i class="fas fa-trophy me-2"></i>Reward Child
+                </button>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5><i class="fas fa-chart-bar"></i> Weekly Progress</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="progressChart" height="200"></canvas>
+                <div class="mt-3 text-center">
+                    <button class="btn btn-success progress-report-btn">
+                        <i class="fas fa-download me-2"></i>Download Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5><i class="fas fa-bell"></i> Reminders & Notifications</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Don't forget to update your child's vaccination record by tomorrow.
+                </div>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Reading practice time is approaching in 30 minutes.
+                </div>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#addReminderModal">
+                        <i class="fas fa-plus-circle me-2"></i>Add New Reminder
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Add interactivity to task checkboxes
+    document.addEventListener('DOMContentLoaded', function() {
+        // Task toggle functionality
+        const taskButtons = document.querySelectorAll('.task-toggle');
+        taskButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const taskElement = this.closest('.task-item');
+                taskElement.classList.toggle('completed');
+                if (taskElement.classList.contains('completed')) {
+                    this.innerHTML = '<i class="fas fa-undo"></i>';
+                    this.classList.remove('btn-outline-success');
+                    this.classList.add('btn-success');
+                } else {
+                    this.innerHTML = '<i class="fas fa-check"></i>';
+                    this.classList.remove('btn-success');
+                    this.classList.add('btn-outline-success');
+                }
+            });
+        });
+        
+        // Reward button animation
+        const rewardButton = document.querySelector('.reward-button');
+        if (rewardButton) {
+            rewardButton.addEventListener('click', function() {
+                this.innerHTML = '<i class="fas fa-trophy me-2"></i>Rewarded!';
+                this.classList.remove('btn-warning');
+                this.classList.add('btn-success');
+                
+                // Reset after 2 seconds
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fas fa-trophy me-2"></i>Reward Child';
+                    this.classList.remove('btn-success');
+                    this.classList.add('btn-warning');
+                }, 2000);
+            });
+        }
+        
+        // Initialize the progress chart
+        var ctx = document.getElementById('progressChart').getContext('2d');
+        var progressChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Tasks Completed',
+                    data: [5, 6, 4, 7, 6, 3, 4],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 206, 86, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(153, 102, 255, 0.7)',
+                        'rgba(255, 159, 64, 0.7)',
+                        'rgba(199, 199, 199, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)',
+                        'rgba(255, 159, 64, 1)',
+                        'rgba(199, 199, 199, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 10
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

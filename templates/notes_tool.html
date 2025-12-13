@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes & Reminders - MomEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../static/css/playful.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../home_standalone.html">
+                <i class="fas fa-home-heart text-primary"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../home_standalone.html">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard_standalone.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="routine.html">
+                            <i class="fas fa-calendar-alt"></i> Daily Routine
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="poems_stories.html">
+                            <i class="fas fa-book-open"></i> Poems & Stories
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-tools"></i> Tools
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="calendar_tool.html">Calendar</a></li>
+                            <li><a class="dropdown-item" href="health_tool.html">Health Tracker</a></li>
+                            <li><a class="dropdown-item" href="budget_tool.html">Budget Tracker</a></li>
+                            <li><a class="dropdown-item" href="notes_tool.html">Notes & Reminders</a></li>
+                            <li><a class="dropdown-item" href="sessions_tool.html">Learning Sessions</a></li>
+                            <li><a class="dropdown-item" href="inbox_tool.html">Messages</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="quick_tools.html">Quick Tools Hub</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-language"></i> <span id="languageText">English</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="hi">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="te">తెలుగు</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> <span id="usernameDisplay">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <div class="hero-section text-center fade-in">
+            <h1><i class="fas fa-sticky-note"></i> Notes & Reminders</h1>
+            <p class="lead">Keep track of important information and set reminders</p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow-soft">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-list"></i> My Notes</h5>
+                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addNoteModal">
+                            <i class="fas fa-plus"></i> Add Note
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="note-item mb-3 p-3 border rounded">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="mb-1">Grocery List</h5>
+                                    <ul class="mb-2">
+                                        <li>Milk</li>
+                                        <li>Bread</li>
+                                        <li>Fruits</li>
+                                        <li>Vegetables</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <span class="badge bg-warning">High Priority</span>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Created: Dec 10, 2025</small>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="note-item mb-3 p-3 border rounded">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="mb-1">Parent-Teacher Meeting</h5>
+                                    <p class="mb-2">Discuss Sarah's progress in math and reading. Bring her artwork to show.</p>
+                                </div>
+                                <div>
+                                    <span class="badge bg-info">Medium Priority</span>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Created: Dec 8, 2025</small>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="note-item p-3 border rounded">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="mb-1">Weekend Plans</h5>
+                                    <p class="mb-2">Visit grandparents, park outing, movie night</p>
+                                </div>
+                                <div>
+                                    <span class="badge bg-success">Low Priority</span>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Created: Dec 5, 2025</small>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card shadow-soft mb-4">
+                    <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-bell"></i> Upcoming Reminders</h5>
+                        <button class="btn btn-sm btn-light" id="addReminderBtn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div id="remindersContainer">
+                            <!-- Reminders will be dynamically loaded here -->
+                            <div class="text-center text-muted py-3">
+                                <i class="fas fa-bell-slash fa-2x mb-2"></i>
+                                <p>No upcoming reminders</p>
+                                <button class="btn btn-sm btn-outline-primary" id="addFirstReminder">
+                                    <i class="fas fa-plus"></i> Add your first reminder
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sound Settings Card -->
+                <div class="card shadow-soft mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5><i class="fas fa-volume-up"></i> Sound Settings</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="reminderSoundToggle" checked>
+                            <label class="form-check-label" for="reminderSoundToggle">
+                                Enable Reminder Sounds
+                            </label>
+                        </div>
+                        <small class="form-text text-muted">
+                            Toggle to enable or disable audio notifications for reminders
+                        </small>
+                        <div class="mt-3">
+                            <button class="btn btn-sm btn-outline-primary" id="testSoundBtn">
+                                <i class="fas fa-play"></i> Test Sound
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card shadow-soft">
+                    <div class="card-header bg-success text-white">
+                        <h5><i class="fas fa-lightbulb"></i> Quick Tips</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <div class="d-flex">
+                                    <i class="fas fa-lightbulb text-warning me-2 mt-1"></i>
+                                    <small>Set reminders for important dates and appointments</small>
+                                </div>
+                            </li>
+                            <li class="mb-2">
+                                <div class="d-flex">
+                                    <i class="fas fa-lightbulb text-warning me-2 mt-1"></i>
+                                    <small>Use priority levels to organize your notes effectively</small>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="d-flex">
+                                    <i class="fas fa-lightbulb text-warning me-2 mt-1"></i>
+                                    <small>Review and update notes regularly to keep information current</small>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Note Modal -->
+    <div class="modal fade" id="addNoteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-plus-circle"></i> Add New Note</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Title</label>
+                            <input type="text" class="form-control" placeholder="Note title">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Content</label>
+                            <textarea class="form-control" rows="4" placeholder="Note content"></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Priority</label>
+                            <select class="form-select">
+                                <option>Low Priority</option>
+                                <option>Medium Priority</option>
+                                <option>High Priority</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Reminder Date (Optional)</label>
+                            <input type="datetime-local" class="form-control">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Save Note</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Reminder Modal -->
+    <div class="modal fade" id="addReminderModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-bell"></i> <span id="reminderModalTitle">Add New Reminder</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="reminderForm">
+                        <input type="hidden" id="reminderIndex">
+                        <div class="mb-3">
+                            <label class="form-label">Title *</label>
+                            <input type="text" class="form-control" id="reminderTitle" placeholder="Reminder title" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="reminderDescription" rows="3" placeholder="Reminder details"></textarea>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date & Time *</label>
+                                <input type="datetime-local" class="form-control" id="reminderDatetime" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Priority</label>
+                                <select class="form-select" id="reminderPriority">
+                                    <option value="Low">Low</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="High">High</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select" id="reminderCategory">
+                                <option value="General">General</option>
+                                <option value="Health">Health</option>
+                                <option value="Family">Family</option>
+                                <option value="Work">Work</option>
+                                <option value="Personal">Personal</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="saveReminderBtn">Save Reminder</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Language Switcher JS -->
+    <script src="../static/js/language-switcher.js"></script>
+    
+    <!-- Reminders JS -->
+    <script src="../static/js/reminders.js"></script>
+    
+    <script>
+        // Initialize notes functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize language switching
+            if (typeof updatePageLanguage === 'function') {
+                updatePageLanguage();
+            }
+            
+            // Set up language switching event listeners if not already set up
+            if (typeof switchLanguage === 'function') {
+                const languageItems = document.querySelectorAll('[data-lang]');
+                languageItems.forEach(item => {
+                    // Check if event listener is already attached
+                    if (!item.dataset.listenerAttached) {
+                        item.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            const lang = this.getAttribute('data-lang');
+                            switchLanguage(lang);
+                        });
+                        item.dataset.listenerAttached = 'true';
+                    }
+                });
+            }
+            
+            // Apply saved theme
+            const savedTheme = localStorage.getItem('selectedTheme');
+            if (savedTheme) {
+                document.body.classList.add(`theme-${savedTheme}`);
+            }
+            
+            // Handle logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('user');
+                    window.location.href = '../home_standalone.html';
+                });
+            }
+            
+            // Display user information
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && user.username) {
+                const usernameDisplay = document.getElementById('usernameDisplay');
+                if (usernameDisplay) {
+                    usernameDisplay.textContent = user.username;
+                }
+            }
+            
+            // Handle "Add First Reminder" button
+            const addFirstReminderBtn = document.getElementById('addFirstReminder');
+            if (addFirstReminderBtn) {
+                addFirstReminderBtn.addEventListener('click', function() {
+                    const addReminderBtn = document.getElementById('addReminderBtn');
+                    if (addReminderBtn) {
+                        addReminderBtn.click();
+                    }
+                });
+            }
+            
+            // Handle sound toggle
+            const soundToggle = document.getElementById('reminderSoundToggle');
+            if (soundToggle) {
+                // Set initial state from localStorage
+                const soundEnabled = localStorage.getItem('reminderSoundEnabled') !== 'false';
+                soundToggle.checked = soundEnabled;
+                
+                soundToggle.addEventListener('change', function() {
+                    localStorage.setItem('reminderSoundEnabled', this.checked);
+                    console.log('Sound toggle changed, enabled:', this.checked);
+                    // Play a test sound to confirm the setting change
+                    if (typeof playNotificationSound === 'function') {
+                        console.log('Playing notification sound for toggle confirmation');
+                        playNotificationSound();
+                    } else {
+                        console.log('playNotificationSound function not available');
+                    }
+                });
+            }
+            
+            // Handle test sound button
+            const testSoundBtn = document.getElementById('testSoundBtn');
+            if (testSoundBtn) {
+                testSoundBtn.addEventListener('click', function() {
+                    console.log('Test sound button clicked');
+                    // Play test sound
+                    if (typeof playReminderSound === 'function') {
+                        console.log('Playing reminder sound');
+                        playReminderSound();
+                    } else {
+                        console.log('playReminderSound function not available');
+                    }
+                });
+            }
+            
+            // Initialize audio context on first user interaction
+            // This ensures audio works on browsers that require user interaction
+            function initializeAudioOnInteraction() {
+                console.log('Initializing audio on user interaction');
+                if (typeof initAudioContext === 'function') {
+                    initAudioContext();
+                }
+            }
+            
+            // Attach to multiple events to ensure initialization
+            document.body.addEventListener('click', initializeAudioOnInteraction, { once: true });
+            document.body.addEventListener('touchstart', initializeAudioOnInteraction, { once: true });
+            document.body.addEventListener('keydown', initializeAudioOnInteraction, { once: true });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MomEase - Smart Kids & Home Management Portal</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts for Telugu -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu&display=swap" rel="stylesheet">
+    <!-- Playful CSS -->
+    <link href="static/css/playful.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffd166;
+            --light-color: #f7f9fc;
+            --dark-color: #1a1a2e;
+        }
+        
+        /* Theme variables */
+        :root, body.theme-pink {
+            --theme-primary: #ff6b6b;
+            --theme-secondary: #ff8e8e;
+        }
+        
+        body.theme-purple {
+            --theme-primary: #9b5de5;
+            --theme-secondary: #b17df0;
+        }
+        
+        body.theme-blue {
+            --theme-primary: #00bbf9;
+            --theme-secondary: #4cc9f0;
+        }
+        
+        body.theme-yellow {
+            --theme-primary: #ffd166;
+            --theme-secondary: #ffe082;
+        }
+        
+        body.theme-green {
+            --theme-primary: #06d6a0;
+            --theme-secondary: #4de0b9;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', Noto Sans Telugu, sans-serif;
+            background-color: var(--light-color);
+            color: #333;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--theme-primary, var(--primary-color)) 0%, var(--theme-secondary, var(--secondary-color)) 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .hero-character {
+            font-size: 8rem;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            height: 100%;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--theme-primary, var(--primary-color));
+        }
+        
+        .theme-switcher {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .theme-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .theme-option:hover {
+            transform: scale(1.2);
+        }
+        
+        .theme-pink-option { background: linear-gradient(135deg, #FF9AA2 0%, #FFB7B2 100%); }
+        .theme-purple-option { background: linear-gradient(135deg, #CDB4DB 0%, #B8B5FF 100%); }
+        .theme-blue-option { background: linear-gradient(135deg, #A2D5F2 0%, #89C2D9 100%); }
+        .theme-yellow-option { background: linear-gradient(135deg, #FFD166 0%, #FFDE7D 100%); }
+        .theme-green-option { background: linear-gradient(135deg, #A7C957 0%, #6A994E 100%); }
+        
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px 30px 0 0;
+            padding: 2rem 0;
+            margin-top: 2rem;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Decorative elements */
+        .corner-decoration, .side-decoration, .visible-decoration {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.7;
+            font-size: 2rem;
+            pointer-events: none;
+            user-select: none;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-character {
+                font-size: 5rem;
+            }
+            
+            .feature-card {
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative elements placed only in empty spaces on screen -->
+    <!-- Top corners -->
+    <div class="corner-decoration cloud" style="top: 20px; left: 20px;">☁️</div>
+    <div class="corner-decoration star" style="top: 30px; right: 30px;">⭐</div>
+    
+    <!-- Bottom corners -->
+    <div class="corner-decoration balloon" style="bottom: 100px; left: 40px;">🎈</div>
+    <div class="corner-decoration toy" style="bottom: 50px; right: 50px;">🧸</div>
+    
+    <!-- Sides -->
+    <div class="side-decoration character" style="top: 20%; left: 2%;">🐻</div>
+    <div class="side-decoration shape" style="top: 60%; right: 2%;">🔺</div>
+    <div class="side-decoration star" style="top: 40%; left: 3%;">⭐</div>
+    <div class="side-decoration balloon" style="top: 70%; right: 3%;">🎈</div>
+    
+    <!-- Additional visible decorations in empty screen areas -->
+    <div class="visible-decoration cloud" style="top: 15%; right: 15%;">☁️</div>
+    <div class="visible-decoration toy" style="bottom: 30%; left: 15%;">🎮</div>
+    <div class="visible-decoration character" style="top: 30%; left: 10%;">🐰</div>
+    <div class="visible-decoration shape" style="bottom: 20%; right: 10%;">⭕</div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-home-heart"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard_standalone.html">Enter Portal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="templates/parenting_standalone.html">Parenting Zone</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="templates/kids_games.html">Kids Games</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#languages">Languages</a>
+                    </li>
+                    <!-- Language Switcher -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-language"></i> <span id="languageText">English</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="hi">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="te">తెలుగు</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container">
+        <div class="hero-section text-center">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h1 class="display-4 fw-bold mb-3" data-i18n="welcome_to_momease">Welcome to MomEase</h1>
+                    <p class="lead mb-4" data-i18n="smart_kids_portal">Your Smart Kids & Home Management Portal</p>
+                    <p class="mb-4" data-i18n="designed_for_moms">Designed especially for moms to manage kids' schedules, learning, and family life in English, Hindi and Telugu.</p>
+                    <a href="register.html" class="btn btn-light btn-lg">
+                        <i class="fas fa-arrow-right"></i> <span data-i18n="get_started">Get Started</span>
+                    </a>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <div class="hero-character">🧸</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section id="features" class="py-5">
+            <h2 class="text-center mb-5" data-i18n="why_choose_momease">Why Choose MomEase?</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h5 data-i18n="kids_daily_routine">Kids Daily Routine</h5>
+                        <p class="text-muted" data-i18n="manage_routines">Manage morning routines, homework, water intake, exercise, and sleep schedules.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h5 data-i18n="ai_poems_stories">AI Poems & Stories</h5>
+                        <p class="text-muted" data-i18n="generate_poems">Generate fun poems, moral stories, and regional tales in multiple languages.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h5 data-i18n="learning_corner">Learning Corner</h5>
+                        <p class="text-muted" data-i18n="alphabets_numbers">Alphabets, numbers, shapes, Indian culture, festivals, and moral values.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h5 data-i18n="parenting_zone">Parenting Zone</h5>
+                        <p class="text-muted" data-i18n="health_tips">Health tips, nutrition advice, vaccination reminders, and growth tracking.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h5 data-i18n="family_management">Family Management</h5>
+                        <p class="text-muted" data-i18n="grocery_lists">Grocery lists, budget tracker, meal planner, and event organizer.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5 data-i18n="safety_sos">Safety & SOS</h5>
+                        <p class="text-muted" data-i18n="emergency_contacts">Emergency contacts, doctor directory, and hospital locator.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Languages Section -->
+        <section id="languages" class="py-5 bg-light rounded-3 p-4 mb-5">
+            <h2 class="text-center mb-4" data-i18n="multilingual_support">Multilingual Support</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <p class="lead" data-i18n="supports_three_languages">MomEase supports three languages for better accessibility:</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-4 mt-4">
+                        <div class="text-center">
+                            <div class="display-4 mb-2">🇺🇸</div>
+                            <h5>English</h5>
+                            <p class="text-muted" data-i18n="global_communication">Global communication</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="display-4 mb-2">🇮🇳</div>
+                            <h5>हिंदी</h5>
+                            <p class="text-muted" data-i18n="indias_most_spoken">India's most spoken language</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="display-4 mb-2">🇮🇳</div>
+                            <h5>తెలుగు</h5>
+                            <p class="text-muted" data-i18n="south_india_prominent">South India's prominent language</p>
+                        </div>
+                    </div>
+                    <p class="mt-4" data-i18n="switch_with_one_click">Switch between languages with one click for a personalized experience.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-home-heart"></i> MomEase</h5>
+                    <p data-i18n="smart_portal_description">A smart portal designed for modern moms to manage kids' routines, learning, and family activities with ease.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5 data-i18n="quick_links">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-decoration-none" data-i18n="nav_home">Home</a></li>
+                        <li><a href="#features" class="text-decoration-none" data-i18n="why_choose_momease">Features</a></li>
+                        <li><a href="#languages" class="text-decoration-none" data-i18n="multilingual_support">Languages</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 data-i18n="connect">Connect</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none"><i class="fab fa-facebook me-2"></i>Facebook</a></li>
+                        <li><a href="#" class="text-decoration-none"><i class="fab fa-instagram me-2"></i>Instagram</a></li>
+                        <li><a href="#" class="text-decoration-none"><i class="fab fa-twitter me-2"></i>Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2025 MomEase - <span data-i18n="smart_kids_home_portal">Smart Kids & Home Management Portal</span>. <span data-i18n="all_rights_reserved">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Ensure Bootstrap components are properly initialized
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Bootstrap tooltips and popovers if any
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+            
+            // Manually initialize dropdowns if needed
+            var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'));
+            dropdownElementList.map(function (dropdownToggleEl) {
+                return new bootstrap.Dropdown(dropdownToggleEl);
+            });
+        });
+    </script>
+    <!-- Language Switcher JS -->
+    <script src="./static/js/language-switcher.js"></script>
+    
+    <script>
+        // Theme switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Language switching is handled by language-switcher.js
+            // No additional setup needed here
+            
+            // Apply saved theme
+            const savedTheme = localStorage.getItem('selectedTheme');
+            if (savedTheme) {
+                document.body.classList.add(`theme-${savedTheme}`);
+            }
+            
+            // Add hover effects to feature cards
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.animation = 'bounce 0.6s ease';
+                });
+                
+                card.addEventListener('animationend', function() {
+                    this.style.animation = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

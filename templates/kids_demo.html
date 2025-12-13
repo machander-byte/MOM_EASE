@@ -1,0 +1,290 @@
+{% extends 'base.html' %}
+
+{% block title %}Kids Design Demo - MomEase{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center fade-in">
+    <h1><i class="fas fa-child"></i> Kids Design Demo</h1>
+    <p class="lead">Playful and engaging interface for children</p>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="kids-section">
+            <h2 class="kids-heading">Kids Daily Routine</h2>
+            <p class="lead">Fun and engaging way for kids to track their daily activities</p>
+            
+            <div class="row mt-4">
+                <div class="col-md-4 mb-4">
+                    <div class="kids-card kids-card-blue">
+                        <div class="text-center">
+                            <div class="kids-icon kids-icon-blue float">
+                                <i class="fas fa-tooth"></i>
+                            </div>
+                            <h5>Brush Teeth</h5>
+                            <p>Morning routine</p>
+                            <button class="btn btn-kids btn-kids-blue">
+                                <i class="fas fa-check"></i> Complete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="kids-card kids-card-green">
+                        <div class="text-center">
+                            <div class="kids-icon kids-icon-green bounce">
+                                <i class="fas fa-apple-alt"></i>
+                            </div>
+                            <h5>Healthy Breakfast</h5>
+                            <p>Nutritious start</p>
+                            <button class="btn btn-kids btn-kids-green">
+                                <i class="fas fa-check"></i> Complete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="kids-card kids-card-purple">
+                        <div class="text-center">
+                            <div class="kids-icon kids-icon-purple spin">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h5>Reading Time</h5>
+                            <p>30 minutes</p>
+                            <button class="btn btn-kids btn-kids-purple">
+                                <i class="fas fa-check"></i> Complete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6">
+        <div class="kids-section">
+            <h3 class="kids-heading">Progress Tracking</h3>
+            <p>Visual progress indicators make learning fun</p>
+            
+            <div class="mb-4">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Reading Skills</span>
+                    <span>85%</span>
+                </div>
+                <div class="kids-progress">
+                    <div class="kids-progress-bar" style="width: 85%; background: linear-gradient(90deg, #06D6A0, #118AB2);">85%</div>
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Math Skills</span>
+                    <span>72%</span>
+                </div>
+                <div class="kids-progress">
+                    <div class="kids-progress-bar" style="width: 72%; background: linear-gradient(90deg, #FF8E53, #FF6B6B);">72%</div>
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Creativity</span>
+                    <span>90%</span>
+                </div>
+                <div class="kids-progress">
+                    <div class="kids-progress-bar" style="width: 90%; background: linear-gradient(90deg, #9B5DE5, #F15BB5);">90%</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="kids-section">
+            <h3 class="kids-heading">Rewards System</h3>
+            <p>Earn stars for completing tasks!</p>
+            
+            <div class="kids-reward">
+                <h4>Today's Stars</h4>
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <i class="far fa-star"></i>
+                </div>
+                <p>You've earned 3.5 stars today!</p>
+                <p>Complete 2 more tasks to earn a full star!</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="kids-section">
+            <h3 class="kids-heading">Learning Activities</h3>
+            <p>Interactive educational content</p>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="kids-learning-card">
+                        <div class="card-header text-center">
+                            <i class="fas fa-font"></i> Alphabets
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="display-4 text-primary">A</div>
+                            <p class="mb-2">Apple</p>
+                            <button class="btn btn-kids btn-kids-blue btn-sm">
+                                <i class="fas fa-volume-up"></i> Listen
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <div class="kids-learning-card">
+                        <div class="card-header text-center">
+                            <i class="fas fa-sort-numeric-up"></i> Numbers
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="display-4 text-success">1</div>
+                            <p class="mb-2">One</p>
+                            <button class="btn btn-kids btn-kids-green btn-sm">
+                                <i class="fas fa-volume-up"></i> Listen
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <div class="kids-learning-card">
+                        <div class="card-header text-center">
+                            <i class="fas fa-shapes"></i> Shapes
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="display-4 text-warning">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <p class="mb-2">Circle</p>
+                            <button class="btn btn-kids btn-kids-yellow btn-sm">
+                                <i class="fas fa-volume-up"></i> Listen
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <div class="kids-learning-card">
+                        <div class="card-header text-center">
+                            <i class="fas fa-palette"></i> Colors
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="display-4 text-danger">
+                                <i class="fas fa-square" style="color: #FF6B6B;"></i>
+                            </div>
+                            <p class="mb-2">Red</p>
+                            <button class="btn btn-kids btn-kids-red btn-sm">
+                                <i class="fas fa-volume-up"></i> Listen
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="kids-section">
+            <h3 class="kids-heading">Stories & Poems</h3>
+            <p>Engaging content for bedtime and learning</p>
+            
+            <div class="kids-story">
+                <h5><i class="fas fa-book-open"></i> The Kind Elephant</h5>
+                <p>Once upon a time, in a lush green forest, there lived a kind elephant named Ellie...</p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge badge-kids badge-kids-blue">Moral Story</span>
+                        <span class="badge badge-kids badge-kids-green">5-7 years</span>
+                    </div>
+                    <div>
+                        <button class="btn btn-kids btn-kids-purple btn-sm me-2">
+                            <i class="fas fa-volume-up"></i> Listen
+                        </button>
+                        <button class="btn btn-kids btn-kids-pink btn-sm">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="kids-section text-center">
+            <h3 class="kids-heading">Kids Task List</h3>
+            <p>Simple and fun way to track daily activities</p>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="kids-task">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5><i class="fas fa-sun text-warning"></i> Morning Routine</h5>
+                                <p class="mb-0">Brush teeth, get dressed, eat breakfast</p>
+                            </div>
+                            <button class="btn btn-kids btn-kids-yellow">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="kids-task">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5><i class="fas fa-book text-info"></i> Homework Time</h5>
+                                <p class="mb-0">Math exercises and reading practice</p>
+                            </div>
+                            <button class="btn btn-kids btn-kids-blue">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="kids-task completed">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5><i class="fas fa-utensils text-success"></i> Dinner Time</h5>
+                                <p class="mb-0">Family dinner and conversation</p>
+                            </div>
+                            <button class="btn btn-kids btn-kids-green">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="kids-task">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5><i class="fas fa-moon text-purple"></i> Bed Time</h5>
+                                <p class="mb-0">Story time and lights out</p>
+                            </div>
+                            <button class="btn btn-kids btn-kids-purple">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/kids.css' %}">
+<style>
+.text-purple {
+    color: #9B5DE5;
+}
+</style>
+{% endblock %}

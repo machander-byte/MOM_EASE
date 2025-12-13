@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - MomEase{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center fade-in">
+    <h1>Welcome to MomEase</h1>
+    <p class="lead">Your Smart Kids & Home Management Portal</p>
+    <p class="mt-4">Designed especially for moms to manage kids' schedules, learning, and family life in English, Hindi, and Telugu.</p>
+    {% if not user.is_authenticated %}
+    <div class="mt-4">
+        <a href="dashboard.html" class="btn btn-light btn-lg me-3">
+            <i class="fas fa-user-plus"></i> Get Started
+        </a>
+        <a href="dashboard.html" class="btn btn-outline-light btn-lg">
+            <i class="fas fa-sign-in-alt"></i> Login
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<div class="row dashboard-grid">
+    <!-- Kids Daily Routine -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card module-card gradient-card-pink shadow-soft">
+            <i class="fas fa-sun"></i>
+            <h5>Kids Daily Routine</h5>
+            <p>Manage morning routines, homework, water intake, exercise, and sleep schedules.</p>
+        </div>
+    </div>
+    
+    <!-- AI Poems & Stories -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card module-card gradient-card-blue shadow-soft">
+            <i class="fas fa-book"></i>
+            <h5>AI Poems & Stories</h5>
+            <p>Generate fun poems, moral stories, and regional tales in multiple languages.</p>
+        </div>
+    </div>
+    
+    <!-- Learning Corner -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card module-card gradient-card-green shadow-soft">
+            <i class="fas fa-graduation-cap"></i>
+            <h5>Learning Corner</h5>
+            <p>Alphabets, numbers, shapes, Indian culture, festivals, and moral values.</p>
+        </div>
+    </div>
+    
+    <!-- Parenting Zone -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card module-card gradient-card-purple shadow-soft">
+            <i class="fas fa-heart"></i>
+            <h5>Parenting Zone</h5>
+            <p>Health tips, nutrition advice, vaccination reminders, and growth tracking.</p>
+        </div>
+    </div>
+    
+    <!-- Family Management -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card module-card gradient-card-blue shadow-soft">
+            <i class="fas fa-users"></i>
+            <h5>Family Management</h5>
+            <p>Grocery lists, budget tracker, meal planner, and event organizer.</p>
+        </div>
+    </div>
+    
+    <!-- Safety & SOS -->
+    <div class="col-md-6 col-lg-4">
+        <div class="card module-card gradient-card-pink shadow-soft">
+            <i class="fas fa-shield-alt"></i>
+            <h5>Safety & SOS</h5>
+            <p>Emergency contacts, doctor directory, and hospital locator.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-lg-6">
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-language"></i> Multilingual Support</h5>
+            </div>
+            <div class="card-body">
+                <p>MomEase supports three languages for better accessibility:</p>
+                <ul>
+                    <li><strong>English</strong> - Global communication</li>
+                    <li><strong>हिंदी (Hindi)</strong> - India's most spoken language</li>
+                    <li><strong>తెలుగు (Telugu)</strong> - South India's prominent language</li>
+                </ul>
+                <p>Switch between languages with one click for a personalized experience.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-robot"></i> AI-Powered Features</h5>
+            </div>
+            <div class="card-body">
+                <p>MomEase leverages AI to make parenting easier:</p>
+                <ul>
+                    <li>AI Parenting Assistant for personalized advice</li>
+                    <li>Behavior & Growth Tracking with insights</li>
+                    <li>Emotional Support with daily affirmations</li>
+                    <li>Voice-first experience for hands-free operation</li>
+                </ul>
+                <p>Get intelligent suggestions tailored to your child's needs.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

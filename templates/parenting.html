@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+
+{% block title %}Parenting Zone - MomEase{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="hero-section text-center fade-in">
+            <h1><i class="fas fa-heart"></i> Parenting Zone</h1>
+            <p class="lead">Expert tips, health advice, and growth tracking for modern moms</p>
+            <!-- Animated decorative elements in hero section -->
+            <div class="position-relative" style="height: 60px;">
+                <i class="fas fa-lightbulb float-animation" style="position: absolute; top: 10px; left: 20%; font-size: 1.5rem; color: #FFD700;"></i>
+                <i class="fas fa-heartbeat float-animation" style="position: absolute; top: 20px; left: 40%; font-size: 1.5rem; color: #FF6B6B;"></i>
+                <i class="fas fa-star float-animation" style="position: absolute; top: 5px; left: 60%; font-size: 1.5rem; color: #FFD700;"></i>
+                <i class="fas fa-chart-line float-animation" style="position: absolute; top: 15px; left: 80%; font-size: 1.5rem; color: #4ECDC4;"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-pink shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-lightbulb fa-2x mb-3 float-animation"></i>
+                <h5>Parenting Tips</h5>
+                <p class="mb-0">Expert advice</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-blue shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-heartbeat fa-2x mb-3 float-animation"></i>
+                <h5>Health & Nutrition</h5>
+                <p class="mb-0">Wellness guide</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-green shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-calendar-check fa-2x mb-3 float-animation"></i>
+                <h5>Vaccination</h5>
+                <p class="mb-0">Reminders</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-purple shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-chart-line fa-2x mb-3 float-animation"></i>
+                <h5>Growth Tracking</h5>
+                <p class="mb-0">Charts & insights</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-soft">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-robot"></i> AI Parenting Assistant</h5>
+                <button class="btn btn-sm btn-primary sparkle">
+                    <i class="fas fa-comment"></i> Ask Question
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Ask for parenting advice:</label>
+                    <textarea class="form-control" rows="3" placeholder="e.g., 'My child is not eating properly, what to do?' or 'Give weekly food plan for a 5-year-old.'"></textarea>
+                </div>
+                <button class="btn btn-primary sparkle">
+                    <i class="fas fa-paper-plane"></i> Get Advice
+                </button>
+                
+                <div class="mt-4">
+                    <h6>Recent Questions:</h6>
+                    <div class="border-start border-3 border-primary ps-3 py-2 mb-3">
+                        <p class="mb-1"><strong>Q:</strong> How to deal with picky eaters?</p>
+                        <p class="mb-0 text-muted">Try making meals colorful and fun. Include your child in meal preparation...</p>
+                    </div>
+                    <div class="border-start border-3 border-success ps-3 py-2">
+                        <p class="mb-1"><strong>Q:</strong> Best bedtime routine for toddlers?</p>
+                        <p class="mb-0 text-muted">Establish consistent bedtime 30 minutes before sleep. Include bath, story, and quiet time...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft mt-4">
+            <div class="card-header">
+                <h5><i class="fas fa-utensils"></i> Kid-Friendly Recipes</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6><i class="fas fa-cookie text-warning float-animation"></i> Healthy Banana Pancakes</h6>
+                                <p class="small text-muted">No added sugar, packed with nutrients</p>
+                                <button class="btn btn-sm btn-outline-primary sparkle">View Recipe</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6><i class="fas fa-apple-alt text-success float-animation"></i> Fruit Parfait</h6>
+                                <p class="small text-muted">Layered yogurt with fresh fruits</p>
+                                <button class="btn btn-sm btn-outline-success sparkle">View Recipe</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6><i class="fas fa-carrot text-orange float-animation"></i> Veggie Pasta</h6>
+                                <p class="small text-muted">Hidden vegetables in favorite pasta</p>
+                                <button class="btn btn-sm btn-outline-warning sparkle">View Recipe</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6><i class="fas fa-mortar-pestle text-info float-animation"></i> Homemade Energy Balls</h6>
+                                <p class="small text-muted">No-bake healthy snacks</p>
+                                <button class="btn btn-sm btn-outline-info sparkle">View Recipe</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card shadow-soft mb-4">
+            <div class="card-header">
+                <h5><i class="fas fa-heartbeat"></i> Health & Nutrition</h5>
+            </div>
+            <div class="card-body">
+                <div class="kids-section p-3 mb-3">
+                    <h6><i class="fas fa-apple-alt text-success float-animation"></i> Daily Nutrition Goals</h6>
+                    <ul class="small mb-0">
+                        <li>Fruits: 2 servings</li>
+                        <li>Vegetables: 3 servings</li>
+                        <li>Protein: 1 serving</li>
+                        <li>Dairy: 2 servings</li>
+                        <li>Grains: 6 servings</li>
+                    </ul>
+                </div>
+                
+                <div class="kids-section p-3">
+                    <h6><i class="fas fa-prescription-bottle-alt text-info float-animation"></i> Home Remedies</h6>
+                    <ul class="small mb-0">
+                        <li>Honey for cough (1+ years)</li>
+                        <li>Ginger tea for cold</li>
+                        <li>Turmeric milk for immunity</li>
+                        <li>Steam inhalation for congestion</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-calendar-check float-animation"></i> Vaccination Tracker</h5>
+                <span class="badge bg-success">Up to Date</span>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Next Due:</span>
+                    <span class="fw-bold">15 Dec 2025</span>
+                </div>
+                <div class="progress mb-3">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: 85%"></div>
+                </div>
+                <p class="small text-muted">DPT Booster dose for 5-year-old</p>
+                <button class="btn btn-sm btn-outline-primary w-100 sparkle">View Full Schedule</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-6">
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-bar float-animation"></i> Growth Tracking Charts</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Height Tracking</label>
+                    <div class="progress">
+                        <div class="progress-bar bg-info" role="progressbar" style="width: 75%">110cm</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Weight Tracking</label>
+                    <div class="progress">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 60%">18kg</div>
+                    </div>
+                </div>
+                <button class="btn btn-sm btn-outline-primary sparkle">
+                    <i class="fas fa-plus"></i> Add Measurement
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-users float-animation"></i> Mom Community Groups</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary sparkle">
+                        <i class="fas fa-comments"></i> Local Moms Group
+                    </button>
+                    <button class="btn btn-outline-success sparkle">
+                        <i class="fas fa-seedling"></i> Eco-Friendly Parenting
+                    </button>
+                    <button class="btn btn-outline-info sparkle">
+                        <i class="fas fa-book"></i> Homeschooling Support
+                    </button>
+                    <button class="btn btn-outline-warning sparkle">
+                        <i class="fas fa-hands-helping"></i> Working Moms Network
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

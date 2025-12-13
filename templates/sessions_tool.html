@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Sessions - MomEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../static/css/playful.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../home_standalone.html">
+                <i class="fas fa-home-heart text-primary"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../home_standalone.html">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard_standalone.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="routine.html">
+                            <i class="fas fa-calendar-alt"></i> Daily Routine
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="poems_stories.html">
+                            <i class="fas fa-book-open"></i> Poems & Stories
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-tools"></i> Tools
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="calendar_tool.html">Calendar</a></li>
+                            <li><a class="dropdown-item" href="health_tool.html">Health Tracker</a></li>
+                            <li><a class="dropdown-item" href="budget_tool.html">Budget Tracker</a></li>
+                            <li><a class="dropdown-item" href="notes_tool.html">Notes & Reminders</a></li>
+                            <li><a class="dropdown-item" href="sessions_tool.html">Learning Sessions</a></li>
+                            <li><a class="dropdown-item" href="inbox_tool.html">Messages</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="quick_tools.html">Quick Tools Hub</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-language"></i> <span id="languageText">English</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="hi">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="te">తెలుగు</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> <span id="usernameDisplay">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <div class="hero-section text-center fade-in">
+            <h1><i class="fas fa-chalkboard-teacher"></i> Learning Sessions</h1>
+            <p class="lead">Track your children's learning activities and progress</p>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center gradient-card-blue shadow-soft">
+                    <div class="card-body">
+                        <i class="fas fa-book-open fa-2x mb-3"></i>
+                        <h5>Total Sessions</h5>
+                        <h3>42</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center gradient-card-green shadow-soft">
+                    <div class="card-body">
+                        <i class="fas fa-check-circle fa-2x mb-3"></i>
+                        <h5>Completed</h5>
+                        <h3>38</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center gradient-card-orange shadow-soft">
+                    <div class="card-body">
+                        <i class="fas fa-clock fa-2x mb-3"></i>
+                        <h5>In Progress</h5>
+                        <h3>2</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center gradient-card-purple shadow-soft">
+                    <div class="card-body">
+                        <i class="fas fa-award fa-2x mb-3"></i>
+                        <h5>Avg. Score</h5>
+                        <h3>87%</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow-soft">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-calendar-alt"></i> Upcoming Sessions</h5>
+                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#addSessionModal">
+                            <i class="fas fa-plus"></i> Schedule Session
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="session-item mb-3 p-3 border rounded">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="mb-1">Mathematics - Multiplication Tables</h5>
+                                    <p class="mb-2 text-muted">Sarah Patel (Age 8)</p>
+                                    <p class="mb-2">Focus on tables 6-9 with practice exercises</p>
+                                </div>
+                                <span class="badge bg-primary">Dec 15, 4:00 PM</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Duration: 45 minutes</small>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-success me-1">
+                                        <i class="fas fa-play"></i> Start
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="session-item mb-3 p-3 border rounded">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="mb-1">English - Reading Comprehension</h5>
+                                    <p class="mb-2 text-muted">Rohan Patel (Age 7)</p>
+                                    <p class="mb-2">Short stories with Q&A exercises</p>
+                                </div>
+                                <span class="badge bg-info">Dec 16, 3:30 PM</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Duration: 30 minutes</small>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-success me-1">
+                                        <i class="fas fa-play"></i> Start
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="session-item p-3 border rounded">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="mb-1">Science - Animal Kingdom</h5>
+                                    <p class="mb-2 text-muted">Both Children</p>
+                                    <p class="mb-2">Introduction to mammals, birds, and reptiles</p>
+                                </div>
+                                <span class="badge bg-success">Dec 18, 2:00 PM</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Duration: 60 minutes</small>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-success me-1">
+                                        <i class="fas fa-play"></i> Start
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card shadow-soft mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h5><i class="fas fa-chart-bar"></i> Progress Overview</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="progress-item mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Mathematics</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-item mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>English</span>
+                                <span>92%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-item mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Science</span>
+                                <span>78%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-info" role="progressbar" style="width: 78%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-item">
+                            <div class="d-flex justify-content-between">
+                                <span>Social Studies</span>
+                                <span>81%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-warning" role="progressbar" style="width: 81%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card shadow-soft">
+                    <div class="card-header bg-success text-white">
+                        <h5><i class="fas fa-lightbulb"></i> Learning Tips</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <div class="d-flex">
+                                    <i class="fas fa-lightbulb text-warning me-2 mt-1"></i>
+                                    <small>Keep sessions short and focused for better retention</small>
+                                </div>
+                            </li>
+                            <li class="mb-2">
+                                <div class="d-flex">
+                                    <i class="fas fa-lightbulb text-warning me-2 mt-1"></i>
+                                    <small>Use visual aids and interactive activities</small>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="d-flex">
+                                    <i class="fas fa-lightbulb text-warning me-2 mt-1"></i>
+                                    <small>Track progress regularly and adjust methods as needed</small>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Session Modal -->
+    <div class="modal fade" id="addSessionModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-plus-circle"></i> Schedule Learning Session</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Session Title</label>
+                            <input type="text" class="form-control" placeholder="e.g., Mathematics - Fractions">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Child(ren)</label>
+                            <select class="form-select">
+                                <option>Sarah Patel</option>
+                                <option>Rohan Patel</option>
+                                <option>Both Children</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Subject</label>
+                            <select class="form-select">
+                                <option>Mathematics</option>
+                                <option>English</option>
+                                <option>Science</option>
+                                <option>Social Studies</option>
+                                <option>Art & Creativity</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date</label>
+                                <input type="date" class="form-control">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Time</label>
+                                <input type="time" class="form-control">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Duration (minutes)</label>
+                            <input type="number" class="form-control" placeholder="e.g., 30">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Description/Goals</label>
+                            <textarea class="form-control" rows="3" placeholder="Learning objectives and activities"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Schedule Session</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Language Switcher JS -->
+    <script src="../static/js/language-switcher.js"></script>
+    
+    <script>
+        // Initialize sessions functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize language switching
+            if (typeof updatePageLanguage === 'function') {
+                updatePageLanguage();
+            }
+            
+            // Set up language switching event listeners if not already set up
+            if (typeof switchLanguage === 'function') {
+                const languageItems = document.querySelectorAll('[data-lang]');
+                languageItems.forEach(item => {
+                    // Check if event listener is already attached
+                    if (!item.dataset.listenerAttached) {
+                        item.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            const lang = this.getAttribute('data-lang');
+                            switchLanguage(lang);
+                        });
+                        item.dataset.listenerAttached = 'true';
+                    }
+                });
+            }
+            
+            // Apply saved theme
+            const savedTheme = localStorage.getItem('selectedTheme');
+            if (savedTheme) {
+                document.body.classList.add(`theme-${savedTheme}`);
+            }
+            
+            // Handle logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('user');
+                    window.location.href = '../home_standalone.html';
+                });
+            }
+            
+            // Display user information
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && user.username) {
+                const usernameDisplay = document.getElementById('usernameDisplay');
+                if (usernameDisplay) {
+                    usernameDisplay.textContent = user.username;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

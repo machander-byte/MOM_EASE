@@ -1,0 +1,361 @@
+{% extends 'base.html' %}
+
+{% block title %}Family Calendar - MomEase{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center fade-in">
+    <h1><i class="fas fa-calendar-alt"></i> Family Calendar</h1>
+    <p class="lead">Manage your family's schedule and important events</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-pink shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-birthday-cake fa-2x mb-3"></i>
+                <h5>Birthdays</h5>
+                <p class="mb-0">3 this month</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-blue shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-graduation-cap fa-2x mb-3"></i>
+                <h5>School Events</h5>
+                <p class="mb-0">7 upcoming</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-green shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-utensils fa-2x mb-3"></i>
+                <h5>Meals</h5>
+                <p class="mb-0">Weekly plan</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-purple shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-heart fa-2x mb-3"></i>
+                <h5>Family Time</h5>
+                <p class="mb-0">Scheduled</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-soft">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-calendar"></i> December 2025</h5>
+                <div>
+                    <button class="btn btn-sm btn-outline-primary me-2">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered text-center">
+                        <thead>
+                            <tr>
+                                <th>Sun</th>
+                                <th>Mon</th>
+                                <th>Tue</th>
+                                <th>Wed</th>
+                                <th>Thu</th>
+                                <th>Fri</th>
+                                <th>Sat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-3">
+                                    <div class="date-number">30</div>
+                                    <small class="text-muted">Nov</small>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">1</div>
+                                    <div class="event-indicator bg-primary rounded-circle"></div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">2</div>
+                                    <div class="event-indicator bg-warning rounded-circle"></div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">3</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">4</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">5</div>
+                                    <div class="event-indicator bg-success rounded-circle"></div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">6</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-3">
+                                    <div class="date-number">7</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">8</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">9</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">10</div>
+                                    <div class="event-indicator bg-danger rounded-circle"></div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">11</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">12</div>
+                                    <div class="event-indicator bg-info rounded-circle"></div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">13</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-3">
+                                    <div class="date-number">14</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">15</div>
+                                    <div class="event-indicator bg-primary rounded-circle"></div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">16</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">17</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">18</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">19</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">20</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-3">
+                                    <div class="date-number">21</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">22</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">23</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">24</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">25</div>
+                                    <div class="event-indicator bg-warning rounded-circle"></div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">26</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">27</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-3">
+                                    <div class="date-number">28</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">29</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">30</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">31</div>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">1</div>
+                                    <small class="text-muted">Jan</small>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">2</div>
+                                    <small class="text-muted">Jan</small>
+                                </td>
+                                <td class="p-3">
+                                    <div class="date-number">3</div>
+                                    <small class="text-muted">Jan</small>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft mt-4">
+            <div class="card-header">
+                <h5><i class="fas fa-list"></i> Upcoming Events</h5>
+            </div>
+            <div class="card-body">
+                <div class="event-item mb-3 p-3 border-start border-4 border-primary rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6><i class="fas fa-graduation-cap text-primary"></i> Parent-Teacher Meeting</h6>
+                            <p class="mb-1">Sarah Patel • Grade 2</p>
+                            <small class="text-muted">Dec 2, 2025 • 2:00 PM</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-primary">Confirmed</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="event-item mb-3 p-3 border-start border-4 border-warning rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6><i class="fas fa-calendar-check text-warning"></i> Vaccination Appointment</h6>
+                            <p class="mb-1">Rohan Patel</p>
+                            <small class="text-muted">Dec 5, 2025 • 10:30 AM</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-warning">Scheduled</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="event-item mb-3 p-3 border-start border-4 border-danger rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6><i class="fas fa-exclamation-triangle text-danger"></i> School Fee Payment Due</h6>
+                            <p class="mb-1">Both Children</p>
+                            <small class="text-muted">Dec 10, 2025</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-danger">Important</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="event-item p-3 border-start border-4 border-info rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6><i class="fas fa-users text-info"></i> Family Get-together</h6>
+                            <p class="mb-1">Grandparents' House</p>
+                            <small class="text-muted">Dec 15, 2025 • 6:00 PM</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-info">Planned</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card shadow-soft">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-plus-circle"></i> Add Event</h5>
+                <button class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-sync"></i>
+                </button>
+            </div>
+            <div class="card-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Event Title</label>
+                        <input type="text" class="form-control" placeholder="Event title">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Date & Time</label>
+                        <input type="datetime-local" class="form-control">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-select">
+                            <option>Family</option>
+                            <option>School</option>
+                            <option>Health</option>
+                            <option>Personal</option>
+                            <option>Work</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Participants</label>
+                        <select class="form-select" multiple>
+                            <option>Sarah Patel</option>
+                            <option>Rohan Patel</option>
+                            <option>Rajesh Patel</option>
+                            <option>Me</option>
+                            <option>All Family</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Notes</label>
+                        <textarea class="form-control" rows="3" placeholder="Additional details"></textarea>
+                    </div>
+                    
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="reminder">
+                        <label class="form-check-label" for="reminder">
+                            Set reminder
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-calendar-plus"></i> Add Event
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft mt-4">
+            <div class="card-header">
+                <h5><i class="fas fa-bell"></i> Reminders</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Parent-Teacher meeting in 2 days
+                </div>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    School fee payment due in 1 week
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="emailReminders" checked>
+                    <label class="form-check-label" for="emailReminders">
+                        Email reminders
+                    </label>
+                </div>
+                <div class="form-check form-switch mt-2">
+                    <input class="form-check-input" type="checkbox" id="smsReminders" checked>
+                    <label class="form-check-label" for="smsReminders">
+                        SMS reminders
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,138 @@
+/* Image Styling for MomEase Portal */
+
+/* Hero Images */
+.hero-image {
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+
+.hero-image:hover {
+    transform: scale(1.02);
+}
+
+/* Module Icons */
+.module-icon {
+    border-radius: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.module-icon:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Card Images */
+.card-img-top {
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    height: 150px;
+    object-fit: cover;
+}
+
+/* Progress Images */
+.progress-image {
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Avatar Images */
+.avatar-image {
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Thumbnail Images */
+.thumbnail-image {
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.thumbnail-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Decorative Patterns */
+.pattern-bg {
+    background-image: url('../images/pattern-bg.png');
+    background-repeat: repeat;
+    background-size: 100px;
+}
+
+/* Image Containers */
+.image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.image-container img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Responsive Images */
+@media (max-width: 768px) {
+    .hero-image {
+        max-height: 200px;
+    }
+    
+    .module-icon {
+        max-height: 60px;
+    }
+    
+    .card-img-top {
+        height: 120px;
+    }
+}
+
+/* Animation for Images */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.floating-image {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Image Borders */
+.image-border-primary {
+    border: 3px solid #ff6b6b;
+}
+
+.image-border-secondary {
+    border: 3px solid #4ecdc4;
+}
+
+.image-border-accent {
+    border: 3px solid #ffd166;
+}
+
+/* Image Shadows */
+.image-shadow-soft {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.image-shadow-medium {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.image-shadow-strong {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}

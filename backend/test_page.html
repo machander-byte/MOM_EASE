@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Poems & Stories - MomEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/css/playful.css" rel="stylesheet">
+    <style>
+        /* Colorful poem and story cards */
+        .content-card {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            margin-bottom: 25px;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .content-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+        }
+        
+        /* Gradient headers for different content types */
+        .poem-card::before {
+            background: linear-gradient(90deg, #FF6B6B, #FF8E8E);
+        }
+        
+        .story-card::before {
+            background: linear-gradient(90deg, #4ECDC4, #7EDDD6);
+        }
+        
+        .favorite-card::before {
+            background: linear-gradient(90deg, #9B5DE5, #B47DFA);
+        }
+        
+        /* Colorful badges */
+        .badge-poem {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E) !important;
+        }
+        
+        .badge-story {
+            background: linear-gradient(135deg, #4ECDC4, #7EDDD6) !important;
+        }
+        
+        .badge-favorite {
+            background: linear-gradient(135deg, #9B5DE5, #B47DFA) !important;
+        }
+        
+        /* Icon backgrounds */
+        .icon-bg {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .icon-poem {
+            background: linear-gradient(135deg, #FFD166, #FF9A00);
+        }
+        
+        .icon-story {
+            background: linear-gradient(135deg, #06D6A0, #00BBF9);
+        }
+        
+        .icon-favorite {
+            background: linear-gradient(135deg, #EF476F, #FF9A00);
+        }
+        
+        /* Stats cards */
+        .stats-card {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Form styling */
+        .generator-form {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Button styling */
+        .btn-generate {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-generate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        /* Content item styling */
+        .content-item {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #4ECDC4;
+        }
+        
+        .content-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .poem-item {
+            border-left-color: #FF6B6B;
+        }
+        
+        .story-item {
+            border-left-color: #4ECDC4;
+        }
+        
+        .favorite-item {
+            border-left-color: #9B5DE5;
+        }
+        
+        /* Hero section enhancements */
+        .hero-section {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            color: white;
+            border-radius: 30px;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Decorative elements */
+        .decoration {
+            position: absolute;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .decoration-star {
+            font-size: 3rem;
+            top: 20px;
+            right: 30px;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .decoration-heart {
+            font-size: 2.5rem;
+            bottom: 30px;
+            left: 40px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .decoration-cloud {
+            font-size: 4rem;
+            top: 40%;
+            left: 10%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Audio player styling */
+        .audio-player {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+            border-radius: 15px;
+            padding: 15px;
+            color: white;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .audio-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .audio-btn {
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FF6B6B;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .audio-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .audio-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* Tab styling */
+        .nav-tabs .nav-link {
+            border: none;
+            border-bottom: 3px solid transparent;
+            font-weight: bold;
+            color: #6c757d;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: #FF6B6B;
+            border-bottom-color: #FF6B6B;
+            background: transparent;
+        }
+        
+        .tab-content {
+            padding: 20px 0;
+        }
+        
+        /* Modal styling */
+        .modal-content {
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+            color: white;
+            border: none;
+        }
+        
+        .modal-body {
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        
+        /* Welcome message styling */
+        .welcome-message {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-home-heart text-primary"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/routine">
+                            <i class="fas fa-calendar-alt"></i> Daily Routine
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/poems_stories">
+                            <i class="fas fa-book-open"></i> Poems & Stories
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-tools"></i> Tools
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/calendar">Calendar</a></li>
+                            <li><a class="dropdown-item" href="/health">Health Tracker</a></li>
+                            <li><a class="dropdown-item" href="/budget">Budget Tracker</a></li>
+                            <li><a class="dropdown-item" href="/notes">Notes & Reminders</a></li>
+                            <li><a class="dropdown-item" href="/sessions">Learning Sessions</a></li>
+                            <li><a class="dropdown-item" href="/inbox">Messages</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/quick_tools">Quick Tools Hub</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-language"></i> English
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" onclick="switchLanguage('en')">English</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchLanguage('hi')">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchLanguage('te')">తెలుగు</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> User
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="/profile">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <div class="hero-section text-center fade-in">
+            <div class="decoration decoration-star">★</div>
+            <div class="decoration decoration-heart">❤</div>
+            <div class="decoration decoration-cloud">☁</div>
+            <h1><i class="fas fa-book-open"></i> AI Poems & Stories</h1>
+            <p class="lead">Generate personalized poems and stories for your children</p>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="stats-card text-center gradient-card-pink shadow-soft h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <div class="icon-bg icon-poem mx-auto">
+                            <i class="fas fa-feather-alt fa-2x text-white"></i>
+                        </div>
+                        <h5>Poems</h5>
+                        <h3 class="mb-0">15</h3>
+                        <p class="mb-0 text-muted">generated</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stats-card text-center gradient-card-blue shadow-soft h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <div class="icon-bg icon-story mx-auto">
+                            <i class="fas fa-book fa-2x text-white"></i>
+                        </div>
+                        <h5>Stories</h5>
+                        <h3 class="mb-0">12</h3>
+                        <p class="mb-0 text-muted">created</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stats-card text-center gradient-card-green shadow-soft h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <div class="icon-bg icon-favorite mx-auto">
+                            <i class="fas fa-heart fa-2x text-white"></i>
+                        </div>
+                        <h5>Favorites</h5>
+                        <h3 class="mb-0">8</h3>
+                        <p class="mb-0 text-muted">saved</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stats-card text-center gradient-card-purple shadow-soft h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <div class="icon-bg mx-auto" style="background: linear-gradient(135deg, #118AB2, #073B4C);">
+                            <i class="fas fa-history fa-2x text-white"></i>
+                        </div>
+                        <h5>History</h5>
+                        <h3 class="mb-0">27</h3>
+                        <p class="mb-0 text-muted">view all</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <!-- Generator Forms with Tabs -->
+                <div class="generator-form">
+                    <h5 class="mb-4"><i class="fas fa-robot"></i> AI Content Generator</h5>
+                    
+                    <!-- Tabs for Poem and Story Generation -->
+                    <ul class="nav nav-tabs mb-4" id="generatorTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="poem-tab" data-bs-toggle="tab" data-bs-target="#poem-generator" type="button" role="tab">
+                                <i class="fas fa-feather-alt me-2"></i>Poem Generator
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="story-tab" data-bs-toggle="tab" data-bs-target="#story-generator" type="button" role="tab">
+                                <i class="fas fa-book me-2"></i>Story Generator
+                            </button>
+                        </li>
+                    </ul>
+                    
+                    <div class="tab-content" id="generatorTabContent">
+                        <!-- Poem Generator Form -->
+                        <div class="tab-pane fade show active" id="poem-generator" role="tabpanel">
+                            <form id="poemForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Child's Name</label>
+                                    <input type="text" class="form-control" name="childName" placeholder="Enter child's name">
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Age</label>
+                                        <select class="form-select" name="age">
+                                            <option value="2">2-4 years</option>
+                                            <option value="5" selected>5-7 years</option>
+                                            <option value="8">8-10 years</option>
+                                            <option value="11">11-12 years</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Language</label>
+                                        <select class="form-select" name="language">
+                                            <option selected>English</option>
+                                            <option>Hindi</option>
+                                            <option>Telugu</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Theme/Topic</label>
+                                    <input type="text" class="form-control" name="theme" placeholder="e.g., animals, friendship, adventure">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Special Instructions (Optional)</label>
+                                    <textarea class="form-control" name="instructions" rows="3" placeholder="Any specific requirements or preferences"></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-generate w-100">
+                                    <i class="fas fa-paper-plane"></i> Generate Poem
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- Story Generator Form -->
+                        <div class="tab-pane fade" id="story-generator" role="tabpanel">
+                            <form id="storyForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Child's Name</label>
+                                    <input type="text" class="form-control" name="childName" placeholder="Enter child's name">
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Age</label>
+                                        <select class="form-select" name="age">
+                                            <option value="2">2-4 years</option>
+                                            <option value="5" selected>5-7 years</option>
+                                            <option value="8">8-10 years</option>
+                                            <option value="11">11-12 years</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Language</label>
+                                        <select class="form-select" name="language">
+                                            <option selected>English</option>
+                                            <option>Hindi</option>
+                                            <option>Telugu</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Theme/Topic</label>
+                                    <input type="text" class="form-control" name="theme" placeholder="e.g., animals, friendship, adventure">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Special Instructions (Optional)</label>
+                                    <textarea class="form-control" name="instructions" rows="3" placeholder="Any specific requirements or preferences"></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-generate w-100">
+                                    <i class="fas fa-book"></i> Generate Story
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Audio Player for Poems -->
+                <div class="audio-player" id="audioPlayer">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-0">Now Playing:</h6>
+                            <p class="mb-0" id="currentPoem">Select a poem to play</p>
+                        </div>
+                        <div class="audio-controls">
+                            <button class="audio-btn" id="playButton" disabled>
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button class="audio-btn" id="pauseButton" disabled>
+                                <i class="fas fa-pause"></i>
+                            </button>
+                            <button class="audio-btn" id="stopButton" disabled>
+                                <i class="fas fa-stop"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tabs for Content Display -->
+                <div class="card shadow-soft mt-4">
+                    <div class="card-header">
+                        <ul class="nav nav-tabs card-header-tabs" id="contentTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="poems-tab" data-bs-toggle="tab" data-bs-target="#poems" type="button" role="tab">
+                                    <i class="fas fa-feather-alt me-2"></i>Poems
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="stories-tab" data-bs-toggle="tab" data-bs-target="#stories" type="button" role="tab">
+                                    <i class="fas fa-book me-2"></i>Stories
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="favorites-tab" data-bs-toggle="tab" data-bs-target="#favorites" type="button" role="tab">
+                                    <i class="fas fa-heart me-2"></i>Favorites
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content" id="contentTabContent">
+                            <!-- Poems Tab -->
+                            <div class="tab-pane fade show active" id="poems" role="tabpanel">
+                                <div id="poemsList">
+                                    <!-- Content will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            
+                            <!-- Stories Tab -->
+                            <div class="tab-pane fade" id="stories" role="tabpanel">
+                                <div id="storiesList">
+                                    <!-- Content will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            
+                            <!-- Favorites Tab -->
+                            <div class="tab-pane fade" id="favorites" role="tabpanel">
+                                <div id="favoritesList">
+                                    <p class="text-muted">No favorites yet. Generate content and mark your favorites!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card shadow-soft mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-star"></i> Favorites</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="sidebarFavorites">
+                            <p class="text-muted">No favorites yet.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card shadow-soft">
+                    <div class="card-header">
+                        <h5><i class="fas fa-lightbulb"></i> Inspiration</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <div class="d-flex">
+                                    <i class="fas fa-lightbulb text-warning me-2 mt-1"></i>
+                                    <div>
+                                        <h6>Personalized Content</h6>
+                                        <p class="small mb-0">Include your child's name and interests for more engaging stories</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="mb-3">
+                                <div class="d-flex">
+                                    <i class="fas fa-lightbulb text-success me-2 mt-1"></i>
+                                    <div>
+                                        <h6>Educational Value</h6>
+                                        <p class="small mb-0">Add moral lessons and educational themes to each story</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="d-flex">
+                                    <i class="fas fa-lightbulb text-info me-2 mt-1"></i>
+                                    <div>
+                                        <h6>Cultural Relevance</h6>
+                                        <p class="small mb-0">Create content that reflects your family's cultural values</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Poem Modal -->
+    <div class="modal fade" id="poemModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="poemModalLabel">Poem</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="modalPoemContent"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Modal -->
+    <div class="modal fade" id="storyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="storyModalLabel">Story</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="modalStoryContent"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Language Switcher JS -->
+    <script src="/static/js/language-switcher.js"></script>
+    
+    <!-- Poems & Stories JS -->
+    <script src="/static/js/poems-stories.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+{% extends 'base.html' %}
+
+{% block title %}Family Health Tracker - MomEase{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center fade-in">
+    <h1><i class="fas fa-heartbeat"></i> Family Health Tracker</h1>
+    <p class="lead">Monitor your family's health and wellness metrics</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-pink shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-weight fa-2x mb-3"></i>
+                <h5>Weight</h5>
+                <p class="mb-0">Track progress</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-blue shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-utensils fa-2x mb-3"></i>
+                <h5>Nutrition</h5>
+                <p class="mb-0">Meal tracking</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-green shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-running fa-2x mb-3"></i>
+                <h5>Activity</h5>
+                <p class="mb-0">Steps & exercise</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-purple shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-capsules fa-2x mb-3"></i>
+                <h5>Medication</h5>
+                <p class="mb-0">Reminders</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-soft">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-weight"></i> Weight Tracking</h5>
+                <div>
+                    <button class="btn btn-sm btn-outline-primary me-2">
+                        <i class="fas fa-chart-line"></i> View Chart
+                    </button>
+                    <button class="btn btn-sm btn-primary">
+                        <i class="fas fa-plus"></i> Add Entry
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Family Member</th>
+                                <th>Date</th>
+                                <th>Weight (kg)</th>
+                                <th>Change</th>
+                                <th>BMI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sarah Patel</td>
+                                <td>Nov 26, 2025</td>
+                                <td>25.5</td>
+                                <td><span class="text-success"><i class="fas fa-arrow-down"></i> 0.3</span></td>
+                                <td>16.8</td>
+                            </tr>
+                            <tr>
+                                <td>Rohan Patel</td>
+                                <td>Nov 26, 2025</td>
+                                <td>20.1</td>
+                                <td><span class="text-danger"><i class="fas fa-arrow-up"></i> 0.2</span></td>
+                                <td>15.2</td>
+                            </tr>
+                            <tr>
+                                <td>Pallavi Patel</td>
+                                <td>Nov 25, 2025</td>
+                                <td>62.4</td>
+                                <td><span class="text-success"><i class="fas fa-arrow-down"></i> 0.5</span></td>
+                                <td>23.1</td>
+                            </tr>
+                            <tr>
+                                <td>Rajesh Patel</td>
+                                <td>Nov 24, 2025</td>
+                                <td>78.2</td>
+                                <td><span class="text-muted">-</span></td>
+                                <td>24.8</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft mt-4">
+            <div class="card-header">
+                <h5><i class="fas fa-running"></i> Daily Activity</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">12,450</h5>
+                                <p class="card-text text-muted">Steps Today</p>
+                                <div class="progress">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">4.2</h5>
+                                <p class="card-text text-muted">Km Walked</p>
+                                <div class="progress">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: 70%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">32</h5>
+                                <p class="card-text text-muted">Active Min</p>
+                                <div class="progress">
+                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 53%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">245</h5>
+                                <p class="card-text text-muted">Calories</p>
+                                <div class="progress">
+                                    <div class="progress-bar bg-info" role="progressbar" style="width: 98%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h6><i class="fas fa-chart-bar"></i> Weekly Activity Overview</h6>
+                <canvas id="activityChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card shadow-soft">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-capsules"></i> Medication Reminders</h5>
+                <button class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="reminder-item mb-3 p-3 border-start border-4 border-primary rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6><i class="fas fa-pills text-primary"></i> Vitamin D</h6>
+                            <p class="mb-1">Sarah Patel</p>
+                            <small class="text-muted">Morning • 8:00 AM</small>
+                        </div>
+                        <div class="text-end">
+                            <button class="btn btn-sm btn-outline-success">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reminder-item mb-3 p-3 border-start border-4 border-success rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6><i class="fas fa-capsules text-success"></i> Iron Supplement</h6>
+                            <p class="mb-1">Rohan Patel</p>
+                            <small class="text-muted">Afternoon • 1:00 PM</small>
+                        </div>
+                        <div class="text-end">
+                            <button class="btn btn-sm btn-outline-success">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reminder-item mb-3 p-3 border-start border-4 border-warning rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6><i class="fas fa-prescription-bottle text-warning"></i> Blood Pressure</h6>
+                            <p class="mb-1">Rajesh Patel</p>
+                            <small class="text-muted">Evening • 7:00 PM</small>
+                        </div>
+                        <div class="text-end">
+                            <button class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reminder-item p-3 border-start border-4 border-info rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6><i class="fas fa-vial text-info"></i> Multivitamin</h6>
+                            <p class="mb-1">Pallavi Patel</p>
+                            <small class="text-muted">Night • 9:00 PM</small>
+                        </div>
+                        <div class="text-end">
+                            <button class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft mt-4">
+            <div class="card-header">
+                <h5><i class="fas fa-utensils"></i> Nutrition Tracker</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6>Today's Nutrition Goals</h6>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Protein</span>
+                        <span>45/60g</span>
+                    </div>
+                    <div class="progress mb-2">
+                        <div class="progress-bar bg-primary" role="progressbar" style="width: 75%"></div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Carbs</span>
+                        <span>180/200g</span>
+                    </div>
+                    <div class="progress mb-2">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 90%"></div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Fat</span>
+                        <span>40/50g</span>
+                    </div>
+                    <div class="progress mb-2">
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: 80%"></div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Water</span>
+                        <span>6/8 glasses</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-info" role="progressbar" style="width: 75%"></div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-outline-primary w-100">
+                    <i class="fas fa-plus"></i> Log Meal
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Simple chart for activity data
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('activityChart').getContext('2d');
+    const activityChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+                label: 'Steps',
+                data: [8500, 10200, 7800, 12500, 9300, 15600, 12450],
+                backgroundColor: 'rgba(13, 110, 253, 0.7)',
+                borderColor: 'rgba(13, 110, 253, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

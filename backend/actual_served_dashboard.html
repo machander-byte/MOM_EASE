@@ -1,0 +1,474 @@
+<!-- Extends base template -->
+<!-- In Flask, we would include this differently, but for now we'll make it a standalone page -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MomEase</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffd166;
+            --light-color: #f7f9fc;
+            --dark-color: #1a1a2e;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--light-color) 0%, #e0f7fa 100%);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: 15px;
+            margin: 1rem 0;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .gradient-card-pink {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            border: none;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .gradient-card-blue {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            border: none;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .gradient-card-green {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            border: none;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .gradient-card-purple {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            border: none;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .gradient-card-orange {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            border: none;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .shadow-soft {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .module-card {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .module-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .module-card h5 {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .kids-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .floating-element {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        
+        .float-1 {
+            top: 10%;
+            left: 5%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .float-2 {
+            top: 20%;
+            right: 10%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .float-3 {
+            bottom: 15%;
+            left: 10%;
+            animation: float 7s ease-in-out infinite;
+        }
+        
+        .float-4 {
+            bottom: 25%;
+            right: 15%;
+            animation: float 9s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating animated elements -->
+    <div class="floating-element float-1">
+        <i class="fas fa-star fa-2x text-warning"></i>
+    </div>
+    <div class="floating-element float-2">
+        <i class="fas fa-heart fa-2x text-danger"></i>
+    </div>
+    <div class="floating-element float-3">
+        <i class="fas fa-cloud fa-2x text-primary"></i>
+    </div>
+    <div class="floating-element float-4">
+        <i class="fas fa-moon fa-2x text-secondary"></i>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-home-heart"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/dashboard">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/routine">
+                            <i class="fas fa-calendar-alt"></i> Daily Routine
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/poems_stories">
+                            <i class="fas fa-book-open"></i> Poems & Stories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/learning">
+                            <i class="fas fa-graduation-cap"></i> Learning Corner
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/parenting">
+                            <i class="fas fa-user-friends"></i> Parenting Zone
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/family">
+                            <i class="fas fa-users"></i> Family Management
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-tools"></i> Tools
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/calendar">Calendar</a></li>
+                            <li><a class="dropdown-item" href="/health">Health Tracker</a></li>
+                            <li><a class="dropdown-item" href="/budget">Budget Tracker</a></li>
+                            <li><a class="dropdown-item" href="/notes">Notes & Reminders</a></li>
+                            <li><a class="dropdown-item" href="/sessions">Learning Sessions</a></li>
+                            <li><a class="dropdown-item" href="/inbox">Messages</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/quick_tools">Quick Tools Hub</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <!-- Language Switcher -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-language"></i> English
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" onclick="switchLanguage('en')">English</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchLanguage('hi')">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchLanguage('te')">తెలుగు</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> User
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="/profile">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+<div class="row">
+    <div class="col-12">
+        <div class="hero-section text-center fade-in">
+            <h1><i class="fas fa-tachometer-alt"></i> MomEase Dashboard</h1>
+            <p class="lead">Your smart parenting companion for managing kids' routines, learning, and family life</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4 text-center">
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card module-card gradient-card-pink shadow-soft" onclick="window.location.href='/routine'">
+            <i class="fas fa-sun"></i>
+            <h5>Daily Routine</h5>
+            <p>Morning routines, homework, water intake, exercise, and sleep schedules.</p>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card module-card gradient-card-blue shadow-soft" onclick="window.location.href='/poems_stories'">
+            <i class="fas fa-book"></i>
+            <h5>Poems & Stories</h5>
+            <p>AI-generated fun poems, moral stories, and regional tales.</p>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card module-card gradient-card-green shadow-soft" onclick="window.location.href='/learning'">
+            <i class="fas fa-graduation-cap"></i>
+            <h5>Learning Corner</h5>
+            <p>Alphabets, numbers, shapes, Indian culture, and festivals.</p>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card module-card gradient-card-purple shadow-soft" onclick="window.location.href='/parenting'">
+            <i class="fas fa-heart"></i>
+            <h5>Parenting Zone</h5>
+            <p>Health tips, nutrition advice, vaccination reminders, and growth tracking.</p>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card module-card gradient-card-orange shadow-soft" onclick="window.location.href='/family'">
+            <i class="fas fa-users"></i>
+            <h5>Family Management</h5>
+            <p>Grocery lists, budget tracker, meal planner, and event organizer.</p>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card module-card gradient-card-pink shadow-soft" onclick="window.location.href='#'">
+            <i class="fas fa-shield-alt"></i>
+            <h5>Safety & SOS</h5>
+            <p>Emergency contacts, doctor directory, and hospital locator.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mb-4">
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-calendar-alt"></i> Today's Schedule</h5>
+            </div>
+            <div class="card-body">
+                <div class="task-item mb-3 p-3 border-start border-4 border-primary rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6><i class="fas fa-sun text-warning"></i> Morning Routine</h6>
+                            <p class="mb-1">Brush teeth, bath, dress up, breakfast</p>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-primary">7:00 AM</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task-item mb-3 p-3 border-start border-4 border-success rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6><i class="fas fa-book text-info"></i> Homework Time</h6>
+                            <p class="mb-1">Math exercises and reading practice</p>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-success">4:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task-item p-3 border-start border-4 border-warning rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6><i class="fas fa-utensils text-success"></i> Dinner Time</h6>
+                            <p class="mb-1">Family dinner and conversation</p>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-warning">7:30 PM</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <a href="/routine" class="btn btn-outline-primary">
+                        <i class="fas fa-plus"></i> View Full Routine
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4 mb-4">
+        <div class="card shadow-soft mb-4">
+            <div class="card-header">
+                <h5><i class="fas fa-star text-warning"></i> Kids' Progress</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <span>Reading Skills</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 85%"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <span>Math Skills</span>
+                        <span>72%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-info" role="progressbar" style="width: 72%"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <span>Social Skills</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: 90%"></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="d-flex justify-content-between">
+                        <span>Creativity</span>
+                        <span>78%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-primary" role="progressbar" style="width: 78%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-lightbulb text-primary"></i> Daily Tip</h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-0">
+                    <i class="fas fa-quote-left me-2"></i>
+                    Encourage your child's curiosity by asking open-ended questions about their day. This helps develop critical thinking skills!
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center py-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 MomEase - Smart Kids & Home Management Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js for charts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Simple language switching function
+        function switchLanguage(lang) {
+            const languageNames = {
+                'en': 'English',
+                'hi': 'हिंदी',
+                'te': 'తెలుగు'
+            };
+            
+            // Update the language dropdown text
+            document.querySelector('#languageDropdown').innerHTML = 
+                '<i class="fas fa-language"></i> ' + languageNames[lang];
+            
+            // In a real app, you would load the translated content here
+            alert('Language switched to: ' + languageNames[lang]);
+        }
+    </script>
+</body>
+</html>

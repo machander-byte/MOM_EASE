@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Management - MomEase</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- Playful CSS -->
+    <link href="../static/css/playful.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffd166;
+            --light-color: #f7f9fc;
+            --dark-color: #1a1a2e;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--light-color) 0%, #e0f7fa 100%);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: 15px;
+            margin: 1rem 0;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .gradient-card-pink {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            border: none;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .gradient-card-blue {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            border: none;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .gradient-card-green {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            border: none;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .gradient-card-purple {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            border: none;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .shadow-soft {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .kids-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .floating-element {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        
+        .float-1 {
+            top: 10%;
+            left: 5%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .float-2 {
+            top: 20%;
+            right: 10%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .float-3 {
+            bottom: 15%;
+            left: 10%;
+            animation: float 7s ease-in-out infinite;
+        }
+        
+        .float-4 {
+            bottom: 25%;
+            right: 15%;
+            animation: float 9s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Add staggered animation delays */
+        .floating-element:nth-child(1) { animation-delay: 0s; }
+        .floating-element:nth-child(2) { animation-delay: 0.5s; }
+        .floating-element:nth-child(3) { animation-delay: 1s; }
+        .floating-element:nth-child(4) { animation-delay: 1.5s; }
+    </style>
+</head>
+<body>
+    <!-- Floating animated elements -->
+    <div class="floating-element float-1">
+        <i class="fas fa-star fa-2x text-warning"></i>
+    </div>
+    <div class="floating-element float-2">
+        <i class="fas fa-heart fa-2x text-danger"></i>
+    </div>
+    <div class="floating-element float-3">
+        <i class="fas fa-cloud fa-2x text-primary"></i>
+    </div>
+    <div class="floating-element float-4">
+        <i class="fas fa-moon fa-2x text-secondary"></i>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="../home_standalone.html">
+                <i class="fas fa-home-heart"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="routine.html">
+                            <i class="fas fa-calendar-alt"></i> Daily Routine
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="poems_stories.html">
+                            <i class="fas fa-book-open"></i> Poems & Stories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="learning.html">
+                            <i class="fas fa-graduation-cap"></i> Learning Corner
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="parenting_standalone.html">
+                            <i class="fas fa-user-friends"></i> Parenting Zone
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="family.html">
+                            <i class="fas fa-users"></i> Family Management
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-tools"></i> Tools
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="../quick_tools.html">Quick Tools Hub</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <!-- Language Switcher -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-language"></i> <span id="languageText">English</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="hi">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="te">తెలుగు</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> User
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="../profile.html">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+<div class="row">
+    <div class="col-12">
+        <div class="hero-section text-center fade-in">
+            <h1><i class="fas fa-users"></i> <span data-i18n="family_management">Family Management</span></h1>
+            <p class="lead" data-i18n="organize_family">Organize grocery lists, budgets, meals, and events for your family</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-pink shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-shopping-cart fa-2x mb-3"></i>
+                <h5 data-i18n="grocery_list">Grocery List</h5>
+                <p class="mb-0" data-i18n="shopping_made_easy">Shopping made easy</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-blue shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-wallet fa-2x mb-3"></i>
+                <h5 data-i18n="budget_tracker">Budget Tracker</h5>
+                <p class="mb-0" data-i18n="financial_planning">Financial planning</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-green shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-utensils fa-2x mb-3"></i>
+                <h5 data-i18n="meal_planner">Meal Planner</h5>
+                <p class="mb-0" data-i18n="weekly_menus">Weekly menus</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-purple shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-calendar-alt fa-2x mb-3"></i>
+                <h5 data-i18n="event_planner">Event Planner</h5>
+                <p class="mb-0" data-i18n="birthdays_more">Birthdays & more</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-soft">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-shopping-cart"></i> <span data-i18n="grocery_list2">Grocery List</span></h5>
+                <button class="btn btn-sm btn-primary" id="addGroceryItem">
+                    <i class="fas fa-plus"></i> <span data-i18n="add_item">Add Item</span>
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Add new grocery item..." data-i18n="add_grocery_item;placeholder">
+                        <button class="btn btn-outline-primary" type="button">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <ul class="list-group">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <input class="form-check-input me-2" type="checkbox" id="item1">
+                            <label class="form-check-label" for="item1" data-i18n="milk">Milk</label>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <input class="form-check-input me-2" type="checkbox" id="item2" checked>
+                            <label class="form-check-label" for="item2" style="text-decoration: line-through;" data-i18n="bread">
+                                Bread
+                            </label>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <input class="form-check-input me-2" type="checkbox" id="item3">
+                            <label class="form-check-label" for="item3" data-i18n="bananas">Bananas</label>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <input class="form-check-input me-2" type="checkbox" id="item4">
+                            <label class="form-check-label" for="item4" data-i18n="chicken_breast">Chicken Breast</label>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <input class="form-check-input me-2" type="checkbox" id="item5">
+                            <label class="form-check-label" for="item5" data-i18n="tomatoes">Tomatoes</label>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft mt-4">
+            <div class="card-header">
+                <h5><i class="fas fa-calendar-alt"></i> <span data-i18n="upcoming_events">Upcoming Events</span></h5>
+            </div>
+            <div class="card-body">
+                <div class="kids-section p-3 mb-3">
+                    <div class="d-flex justify-content-between">
+                        <h6><i class="fas fa-birthday-cake text-warning"></i> <span data-i18n="sarah_birthday">Sarah's Birthday</span></h6>
+                        <span class="badge bg-warning" data-i18n="dec_18_2025">Dec 18, 2025</span>
+                    </div>
+                    <p class="small text-muted mb-0" data-i18n="party_home">Party at home, 15 guests expected</p>
+                </div>
+                
+                <div class="kids-section p-3 mb-3">
+                    <div class="d-flex justify-content-between">
+                        <h6><i class="fas fa-school text-info"></i> <span data-i18n="parent_teacher_meeting">Parent-Teacher Meeting</span></h6>
+                        <span class="badge bg-info" data-i18n="dec_22_2025">Dec 22, 2025</span>
+                    </div>
+                    <p class="small text-muted mb-0" data-i18n="school_conference">School conference room, 2:00 PM</p>
+                </div>
+                
+                <div class="kids-section p-3">
+                    <div class="d-flex justify-content-between">
+                        <h6><i class="fas fa-festival text-success"></i> <span data-i18n="christmas_celebration">Christmas Celebration</span></h6>
+                        <span class="badge bg-success" data-i18n="dec_25_2025">Dec 25, 2025</span>
+                    </div>
+                    <p class="small text-muted mb-0" data-i18n="family_gathering">Family gathering at grandparents' house</p>
+                </div>
+                
+                <button class="btn btn-sm btn-outline-primary w-100 mt-3" id="addNewEvent">
+                    <i class="fas fa-plus"></i> <span data-i18n="add_new_event">Add New Event</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card shadow-soft mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-wallet"></i> <span data-i18n="budget_tracker2">Budget Tracker</span></h5>
+                <span class="badge bg-success" data-i18n="remaining_amount">₹45,000 remaining</span>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <span data-i18n="monthly_budget">Monthly Budget:</span>
+                        <span class="fw-bold">₹50,000</span>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between">
+                        <span data-i18n="spent">Spent:</span>
+                        <span class="fw-bold">₹5,000</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-primary" role="progressbar" style="width: 10%"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-2">
+                    <h6 data-i18n="expense_categories">Expense Categories:</h6>
+                    <ul class="list-unstyled small">
+                        <li class="d-flex justify-content-between mb-1">
+                            <span data-i18n="groceries">Groceries</span>
+                            <span>₹2,500</span>
+                        </li>
+                        <li class="d-flex justify-content-between mb-1">
+                            <span data-i18n="utilities">Utilities</span>
+                            <span>₹1,200</span>
+                        </li>
+                        <li class="d-flex justify-content-between mb-1">
+                            <span data-i18n="entertainment">Entertainment</span>
+                            <span>₹800</span>
+                        </li>
+                        <li class="d-flex justify-content-between">
+                            <span data-i18n="other">Other</span>
+                            <span>₹500</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <button class="btn btn-sm btn-outline-primary w-100">
+                    <i class="fas fa-plus"></i> <span data-i18n="add_expense">Add Expense</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-utensils"></i> <span data-i18n="weekly_meal_planner">Weekly Meal Planner</span></h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label" data-i18n="this_week">This Week: Dec 1-7, 2025</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Add meal plan..." data-i18n="add_meal_plan;placeholder">
+                        <button class="btn btn-outline-primary" type="button">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="kids-section p-3 mb-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1" data-i18n="monday">Monday</h6>
+                            <p class="small text-muted mb-0" data-i18n="monday_meals">Breakfast: Oatmeal<br>Lunch: Veggie Wrap<br>Dinner: Pasta</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="kids-section p-3 mb-2">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1" data-i18n="tuesday">Tuesday</h6>
+                            <p class="small text-muted mb-0" data-i18n="tuesday_meals">Breakfast: Pancakes<br>Lunch: Soup & Sandwich<br>Dinner: Stir Fry</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="kids-section p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1" data-i18n="wednesday">Wednesday</h6>
+                            <p class="small text-muted mb-0" data-i18n="wednesday_meals">Breakfast: Smoothie<br>Lunch: Salad<br>Dinner: Pizza Night</p>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-6">
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-sticky-note"></i> Notes & To-Do Lists</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Add new note or task...">
+                        <button class="btn btn-outline-primary" type="button">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <ul class="list-group">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <input class="form-check-input me-2" type="checkbox" id="note1">
+                            <label class="form-check-label" for="note1">Buy school supplies for kids</label>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <input class="form-check-input me-2" type="checkbox" id="note2" checked>
+                            <label class="form-check-label" for="note2" style="text-decoration: line-through;">
+                                Schedule dentist appointment
+                            </label>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <input class="form-check-input me-2" type="checkbox" id="note3">
+                            <label class="form-check-label" for="note3">Plan weekend family outing</label>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="card shadow-soft">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-user-friends"></i> Family Members</h5>
+                <button class="btn btn-sm btn-primary" id="addFamilyMember">
+                    <i class="fas fa-plus"></i> Add Member
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="kids-section p-3 mb-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                            <i class="fas fa-child text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">Sarah Johnson</h6>
+                            <p class="small text-muted mb-0">Age: 8 | Birthday: June 15</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="kids-section p-3 mb-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-success rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                            <i class="fas fa-child text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">Michael Johnson</h6>
+                            <p class="small text-muted mb-0">Age: 5 | Birthday: March 8</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="kids-section p-3">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-info rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">Emma Johnson</h6>
+                            <p class="small text-muted mb-0">Parent | Birthday: Nov 22</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    </main>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Language Switcher JS -->
+    <script src="../static/js/language-switcher.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize floating animations
+            const floatingElements = document.querySelectorAll('.floating-element');
+            floatingElements.forEach((element, index) => {
+                // Add delay to create staggered effect
+                element.style.animationDelay = `${index * 0.5}s`;
+            });
+            
+            // Initialize language switching
+            if (typeof updatePageLanguage === 'function') {
+                updatePageLanguage();
+            }
+            
+            // Set up language switching event listeners if not already set up
+            if (typeof switchLanguage === 'function') {
+                const languageItems = document.querySelectorAll('[data-lang]');
+                languageItems.forEach(item => {
+                    // Check if event listener is already attached
+                    if (!item.dataset.listenerAttached) {
+                        item.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            const lang = this.getAttribute('data-lang');
+                            switchLanguage(lang);
+                        });
+                        item.dataset.listenerAttached = 'true';
+                    }
+                });
+            }
+            
+            // Apply saved theme
+            const savedTheme = localStorage.getItem('selectedTheme');
+            if (savedTheme) {
+                document.body.classList.add(`theme-${savedTheme}`);
+            }
+            
+            // Handle logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('user');
+                    window.location.href = '../home_standalone.html';
+                });
+            }
+            
+            // Grocery list functionality
+            const groceryInput = document.querySelector('.input-group input[placeholder="Add new grocery item..."]');
+            if (groceryInput) {
+                const groceryButton = groceryInput.nextElementSibling;
+                
+                groceryButton.addEventListener('click', function() {
+                    const itemText = groceryInput.value.trim();
+                    if (itemText) {
+                        // In a real app, you would add this to the database
+                        alert('Added to grocery list: ' + itemText);
+                        groceryInput.value = '';
+                    }
+                });
+                
+                // Allow Enter key to add items
+                groceryInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        groceryButton.click();
+                    }
+                });
+            }
+            
+            // Add item functionality for meal planner
+            const mealInput = document.querySelector('.input-group input[placeholder="Add meal plan..."]');
+            if (mealInput) {
+                const mealButton = mealInput.nextElementSibling;
+                
+                mealButton.addEventListener('click', function() {
+                    const itemText = mealInput.value.trim();
+                    if (itemText) {
+                        // In a real app, you would add this to the database
+                        alert('Added to meal plan: ' + itemText);
+                        mealInput.value = '';
+                    }
+                });
+                
+                // Allow Enter key to add items
+                mealInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        mealButton.click();
+                    }
+                });
+            }
+            
+            // Add item functionality for notes
+            const noteInput = document.querySelector('.input-group input[placeholder="Add new note or task..."]');
+            if (noteInput) {
+                const noteButton = noteInput.nextElementSibling;
+                
+                noteButton.addEventListener('click', function() {
+                    const itemText = noteInput.value.trim();
+                    if (itemText) {
+                        // In a real app, you would add this to the database
+                        alert('Added to notes: ' + itemText);
+                        noteInput.value = '';
+                    }
+                });
+                
+                // Allow Enter key to add items
+                noteInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        noteButton.click();
+                    }
+                });
+            }
+            
+            // Add expense functionality
+            const addExpenseButtons = document.querySelectorAll('button.btn-sm.btn-outline-primary.w-100');
+            addExpenseButtons.forEach(button => {
+                if (button.textContent.includes('Add Expense') || button.innerText.includes('Add Expense')) {
+                    button.addEventListener('click', function() {
+                        alert('Expense added successfully!');
+                    });
+                }
+            });
+            
+            // Add item functionality for grocery list header button
+            const addGroceryItemButton = document.getElementById('addGroceryItem');
+            if (addGroceryItemButton) {
+                addGroceryItemButton.addEventListener('click', function() {
+                    const groceryInput = document.querySelector('.input-group input[placeholder="Add new grocery item..."]');
+                    if (groceryInput) {
+                        const itemText = groceryInput.value.trim();
+                        if (itemText) {
+                            alert('Added to grocery list: ' + itemText);
+                            groceryInput.value = '';
+                        } else {
+                            alert('Please enter an item name');
+                        }
+                    }
+                });
+            }
+            
+            // Add event functionality
+            const addEventButton = document.getElementById('addNewEvent');
+            if (addEventButton) {
+                addEventButton.addEventListener('click', function() {
+                    alert('Event added successfully!');
+                });
+            }
+            
+            // Add member functionality
+            const addMemberButton = document.getElementById('addFamilyMember');
+            if (addMemberButton) {
+                addMemberButton.addEventListener('click', function() {
+                    alert('Family member added successfully!');
+                });
+            }
+            
+            // Delete functionality for all items
+            const deleteButtons = document.querySelectorAll('.btn.btn-sm.btn-outline-danger');
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (confirm('Are you sure you want to delete this item?')) {
+                        const listItem = this.closest('li') || this.closest('.kids-section');
+                        if (listItem) {
+                            listItem.remove();
+                            alert('Item deleted successfully!');
+                        }
+                    }
+                });
+            });
+            
+            // Checkbox functionality
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const label = this.nextElementSibling;
+                    if (this.checked) {
+                        label.style.textDecoration = 'line-through';
+                    } else {
+                        label.style.textDecoration = 'none';
+                    }
+                });
+            });
+            
+            // Display user information
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && user.username) {
+                const usernameElements = document.querySelectorAll('.navbar-brand, .nav-link.dropdown-toggle');
+                usernameElements.forEach(el => {
+                    if (el.innerHTML.includes('User')) {
+                        el.innerHTML = el.innerHTML.replace('User', user.username);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

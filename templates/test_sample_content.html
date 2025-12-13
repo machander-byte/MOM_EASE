@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Sample Content - MomEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Test Sample Content for Poems & Stories</h1>
+        <p>This page will populate sample content in localStorage and redirect to the poems and stories page.</p>
+        
+        <button id="populateBtn" class="btn btn-primary">Populate Sample Content</button>
+        <button id="clearBtn" class="btn btn-danger ms-2">Clear Content</button>
+        <a href="/poems_stories" class="btn btn-success ms-2">Go to Poems & Stories</a>
+    </div>
+
+    <script>
+        document.getElementById('populateBtn').addEventListener('click', function() {
+            // Sample poems
+            const poems = [
+                {
+                    id: 1,
+                    title: "The Brave Little Tiger",
+                    content: "There once was a tiger named Sam,\nSo brave and strong, just like a ram.\nHe helped his friends each day,\nIn his own special way,\nAnd became everyone's hero, Amen!",
+                    theme: "courage",
+                    age: "preschoolers",
+                    language: "English",
+                    childName: "Sam",
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 2,
+                    title: "Counting with Monkeys",
+                    content: "One little monkey jumping on the bed,\nTwo little monkeys jumping on the bed,\nThree little monkeys jumping on the bed,\nFour little monkeys jumping on the bed,\nFive little monkeys jumping on the bed!",
+                    theme: "numbers",
+                    age: "preschoolers",
+                    language: "English",
+                    childName: "Emma",
+                    createdAt: new Date(Date.now() - 86400000).toISOString() // Yesterday
+                }
+            ];
+            
+            // Sample stories
+            const stories = [
+                {
+                    id: 1,
+                    title: "The Magic Paintbrush",
+                    content: "Once upon a time, there was a little girl named Lily who found a magic paintbrush. Everything she painted with it came to life! She painted a beautiful butterfly that fluttered around her room, and a friendly dragon that became her best friend. Together, they went on many adventures and learned that kindness and creativity can make the world a more wonderful place.",
+                    theme: "imagination",
+                    age: "school_age",
+                    language: "English",
+                    childName: "Lily",
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: 2,
+                    title: "Friendship Garden",
+                    content: "In a small town, there lived two friends, Mia and Zoe, who decided to plant a garden together. They worked hard every day, watering the plants and pulling weeds. When the garden bloomed with beautiful flowers, they shared their joy with the whole neighborhood. The garden became a symbol of their friendship and brought the community together.",
+                    theme: "friendship",
+                    age: "school_age",
+                    language: "English",
+                    childName: "Mia and Zoe",
+                    createdAt: new Date(Date.now() - 172800000).toISOString() // Two days ago
+                }
+            ];
+            
+            // Sample favorites
+            const favorites = [
+                { id: 1, type: "poem" },
+                { id: 1, type: "story" }
+            ];
+            
+            // Store in localStorage
+            localStorage.setItem('poems', JSON.stringify(poems));
+            localStorage.setItem('stories', JSON.stringify(stories));
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            
+            alert('Sample content populated! Now go to the Poems & Stories page to see it.');
+        });
+        
+        document.getElementById('clearBtn').addEventListener('click', function() {
+            localStorage.removeItem('poems');
+            localStorage.removeItem('stories');
+            localStorage.removeItem('favorites');
+            alert('Content cleared!');
+        });
+    </script>
+</body>
+</html>

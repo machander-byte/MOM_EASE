@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+
+{% block title %}Learning Sessions - MomEase{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center fade-in">
+    <h1><i class="fas fa-graduation-cap"></i> Learning Sessions</h1>
+    <p class="lead">Track and manage your children's learning activities</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-pink shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-book fa-2x mb-3"></i>
+                <h5>Reading</h5>
+                <p class="mb-0">12 sessions</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-blue shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-calculator fa-2x mb-3"></i>
+                <h5>Math</h5>
+                <p class="mb-0">8 sessions</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-green shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-paint-brush fa-2x mb-3"></i>
+                <h5>Art</h5>
+                <p class="mb-0">5 sessions</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-purple shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-music fa-2x mb-3"></i>
+                <h5>Music</h5>
+                <p class="mb-0">7 sessions</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-soft">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-list"></i> Upcoming Sessions</h5>
+                <button class="btn btn-sm btn-primary">
+                    <i class="fas fa-plus"></i> Schedule Session
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="session-item mb-3 p-3 border-start border-4 border-primary rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6><i class="fas fa-book text-primary"></i> Reading Time</h6>
+                            <p class="mb-1">Sarah Patel • Grade 2</p>
+                            <small class="text-muted">Focus: Comprehension skills</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-primary">Tomorrow</span>
+                            <p class="mb-0 mt-2">4:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="session-item mb-3 p-3 border-start border-4 border-success rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6><i class="fas fa-calculator text-success"></i> Math Practice</h6>
+                            <p class="mb-1">Rohan Patel • Grade 1</p>
+                            <small class="text-muted">Focus: Addition and subtraction</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-success">Tomorrow</span>
+                            <p class="mb-0 mt-2">5:30 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="session-item mb-3 p-3 border-start border-4 border-warning rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6><i class="fas fa-paint-brush text-warning"></i> Art & Craft</h6>
+                            <p class="mb-1">Sarah & Rohan Patel</p>
+                            <small class="text-muted">Focus: Creative expression</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-warning">Saturday</span>
+                            <p class="mb-0 mt-2">10:00 AM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="session-item p-3 border-start border-4 border-info rounded">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h6><i class="fas fa-music text-info"></i> Music Class</h6>
+                            <p class="mb-1">Sarah Patel</p>
+                            <small class="text-muted">Focus: Instrumental basics</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-info">Next Week</span>
+                            <p class="mb-0 mt-2">3:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft mt-4">
+            <div class="card-header">
+                <h5><i class="fas fa-history"></i> Recent Sessions</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Session</th>
+                                <th>Child</th>
+                                <th>Date</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Reading Comprehension</td>
+                                <td>Sarah Patel</td>
+                                <td>Nov 25, 2025</td>
+                                <td>30 min</td>
+                                <td><span class="badge bg-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Math Basics</td>
+                                <td>Rohan Patel</td>
+                                <td>Nov 24, 2025</td>
+                                <td>25 min</td>
+                                <td><span class="badge bg-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Art & Drawing</td>
+                                <td>Sarah & Rohan</td>
+                                <td>Nov 23, 2025</td>
+                                <td>45 min</td>
+                                <td><span class="badge bg-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Science Exploration</td>
+                                <td>Sarah Patel</td>
+                                <td>Nov 22, 2025</td>
+                                <td>40 min</td>
+                                <td><span class="badge bg-warning">In Progress</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card shadow-soft mb-4">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-bar"></i> Progress Overview</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Reading Skills</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-primary" role="progressbar" style="width: 85%"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Math Skills</span>
+                        <span>72%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 72%"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Creativity</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: 90%"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span>Focus & Attention</span>
+                        <span>78%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar bg-info" role="progressbar" style="width: 78%"></div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-outline-primary w-100">
+                    <i class="fas fa-external-link-alt"></i> View Detailed Reports
+                </button>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-bell"></i> Session Reminders</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Reading session with Sarah in 2 hours
+                </div>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Math session with Rohan tomorrow at 5:30 PM
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="emailReminders" checked>
+                    <label class="form-check-label" for="emailReminders">
+                        Email reminders
+                    </label>
+                </div>
+                <div class="form-check form-switch mt-2">
+                    <input class="form-check-input" type="checkbox" id="smsReminders" checked>
+                    <label class="form-check-label" for="smsReminders">
+                        SMS reminders
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

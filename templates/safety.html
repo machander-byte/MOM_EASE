@@ -1,0 +1,283 @@
+{% extends 'base.html' %}
+
+{% block title %}Safety & SOS - MomEase{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="hero-section text-center fade-in">
+            <h1><i class="fas fa-shield-alt"></i> Safety & SOS</h1>
+            <p class="lead">Emergency contacts, doctor directory, and safety guidelines for your family</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 col-lg-4">
+        <div class="card text-center gradient-card-pink shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-phone-alt fa-2x mb-3"></i>
+                <h5>Emergency Contacts</h5>
+                <p class="mb-0">Quick dial numbers</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card text-center gradient-card-blue shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-user-md fa-2x mb-3"></i>
+                <h5>Doctor Directory</h5>
+                <p class="mb-0">Find healthcare providers</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card text-center gradient-card-green shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-hospital fa-2x mb-3"></i>
+                <h5>Hospital Locator</h5>
+                <p class="mb-0">Nearby medical facilities</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-soft">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-phone-alt"></i> Emergency SOS Buttons</h5>
+                <span class="badge bg-danger">Tap in Emergency</span>
+            </div>
+            <div class="card-body text-center">
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <button class="btn btn-danger btn-lg w-100 pulse-animation">
+                            <i class="fas fa-ambulance fa-2x mb-2"></i>
+                            <div>Ambulance</div>
+                            <div class="small">102</div>
+                        </button>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <button class="btn btn-warning btn-lg w-100 pulse-animation">
+                            <i class="fas fa-fire-extinguisher fa-2x mb-2"></i>
+                            <div>Fire</div>
+                            <div class="small">101</div>
+                        </button>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <button class="btn btn-info btn-lg w-100 pulse-animation">
+                            <i class="fas fa-car-crash fa-2x mb-2"></i>
+                            <div>Police</div>
+                            <div class="small">100</div>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="alert alert-warning mt-4">
+                    <h6><i class="fas fa-exclamation-triangle"></i> Important Safety Tips</h6>
+                    <ul class="text-start small mb-0">
+                        <li>Teach children their full name, address, and parents' phone numbers</li>
+                        <li>Establish a family meeting point in case of separation</li>
+                        <li>Keep emergency contacts easily accessible</li>
+                        <li>Regularly review and practice emergency procedures</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft mt-4">
+            <div class="card-header">
+                <h5><i class="fas fa-user-friends"></i> Family Emergency Contacts</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Relationship</th>
+                                <th>Phone</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Rajesh Patel</td>
+                                <td>Father</td>
+                                <td>+91 98765 43210</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Priya Patel</td>
+                                <td>Mother</td>
+                                <td>+91 98765 43211</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Anil Kumar</td>
+                                <td>Grandfather</td>
+                                <td>+91 98765 43212</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Dr. Sharma</td>
+                                <td>Family Doctor</td>
+                                <td>+91 98765 43213</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <button class="btn btn-outline-primary w-100">
+                    <i class="fas fa-plus"></i> Add Emergency Contact
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card shadow-soft mb-4">
+            <div class="card-header">
+                <h5><i class="fas fa-user-md"></i> Doctor Directory</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search doctors...">
+                        <button class="btn btn-outline-primary">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="kids-section p-3 mb-3">
+                    <h6><i class="fas fa-stethoscope text-primary"></i> Dr. Priya Sharma</h6>
+                    <p class="small text-muted mb-1">Pediatrician</p>
+                    <p class="small mb-2">Apollo Hospitals, Jubilee Hills</p>
+                    <div class="d-flex justify-content-between">
+                        <span class="badge bg-success">Available</span>
+                        <span>⭐ 4.8 (120 reviews)</span>
+                    </div>
+                    <button class="btn btn-sm btn-primary w-100 mt-2">Book Appointment</button>
+                </div>
+                
+                <div class="kids-section p-3">
+                    <h6><i class="fas fa-stethoscope text-info"></i> Dr. Ramesh Gupta</h6>
+                    <p class="small text-muted mb-1">General Physician</p>
+                    <p class="small mb-2">KIMS Hospital, Secunderabad</p>
+                    <div class="d-flex justify-content-between">
+                        <span class="badge bg-warning">Busy</span>
+                        <span>⭐ 4.6 (98 reviews)</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline-primary w-100 mt-2">Book Appointment</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-hospital"></i> Nearby Hospitals</h5>
+            </div>
+            <div class="card-body">
+                <div class="kids-section p-3 mb-3">
+                    <h6><i class="fas fa-hospital text-danger"></i> Apollo Hospitals</h6>
+                    <p class="small text-muted mb-1">Jubilee Hills, Hyderabad</p>
+                    <p class="small mb-2">24/7 Emergency Services</p>
+                    <div class="d-flex justify-content-between">
+                        <span>📍 2.5 km away</span>
+                        <span>📞 040 2360 8888</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline-danger w-100 mt-2">Get Directions</button>
+                </div>
+                
+                <div class="kids-section p-3">
+                    <h6><i class="fas fa-hospital text-warning"></i> KIMS Hospital</h6>
+                    <p class="small text-muted mb-1">Secunderabad, Hyderabad</p>
+                    <p class="small mb-2">Pediatric Wing</p>
+                    <div class="d-flex justify-content-between">
+                        <span>📍 4.2 km away</span>
+                        <span>📞 040 2767 8888</span>
+                    </div>
+                    <button class="btn btn-sm btn-outline-warning w-100 mt-2">Get Directions</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow-soft">
+            <div class="card-header">
+                <h5><i class="fas fa-book"></i> Safety Guidelines</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <h6><i class="fas fa-home text-primary"></i> Home Safety</h6>
+                        <ul class="small">
+                            <li>Secure all cabinets with hazardous materials</li>
+                            <li>Install safety gates at the top and bottom of stairs</li>
+                            <li>Use outlet covers and corner guards</li>
+                            <li>Keep medicines and cleaning supplies locked away</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6><i class="fas fa-car text-info"></i> Road Safety</h6>
+                        <ul class="small">
+                            <li>Always use appropriate car seats</li>
+                            <li>Hold children's hands when crossing streets</li>
+                            <li>Teach children to look both ways before crossing</li>
+                            <li>Wear helmets when riding bicycles</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6><i class="fas fa-swimmer text-success"></i> Water Safety</h6>
+                        <ul class="small">
+                            <li>Never leave children unattended near water</li>
+                            <li>Enroll children in swimming lessons</li>
+                            <li>Keep flotation devices accessible</li>
+                            <li>Teach children basic water safety rules</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6><i class="fas fa-laptop text-warning"></i> Internet Safety</h6>
+                        <ul class="small">
+                            <li>Use parental controls on devices</li>
+                            <li>Educate children about online predators</li>
+                            <li>Monitor social media usage</li>
+                            <li>Teach children not to share personal information online</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.pulse-animation {
+    animation: pulse 2s infinite;
+}
+</style>
+{% endblock %}

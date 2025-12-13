@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Test - MomEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Playful CSS -->
+    <link href="../static/css/playful.css" rel="stylesheet">
+    <style>
+        body {
+            padding: 20px;
+        }
+        .theme-test-card {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Theme Test Page</h1>
+        <p>This page tests if the theme settings are working correctly.</p>
+        
+        <div class="theme-test-card">
+            <h3>Current Theme Test</h3>
+            <p>Selected theme: <span id="currentTheme">None</span></p>
+            <button id="checkTheme" class="btn btn-primary">Check Current Theme</button>
+            <button id="applyPink" class="btn btn-secondary">Apply Pink Theme</button>
+            <button id="resetTheme" class="btn btn-outline-secondary">Reset Theme</button>
+        </div>
+        
+        <div class="theme-test-card">
+            <h3>Theme Persistence Test</h3>
+            <p>Refresh this page after applying a theme to see if it persists.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check current theme
+            document.getElementById('checkTheme').addEventListener('click', function() {
+                const savedTheme = localStorage.getItem('selectedTheme');
+                document.getElementById('currentTheme').textContent = savedTheme || 'None (default)';
+            });
+            
+            // Apply pink theme
+            document.getElementById('applyPink').addEventListener('click', function() {
+                // Apply theme class
+                document.body.classList.remove('theme-pink', 'theme-purple', 'theme-blue', 'theme-yellow', 'theme-green');
+                document.body.classList.add('theme-pink');
+                
+                // Save to localStorage
+                localStorage.setItem('selectedTheme', 'pink');
+                
+                // Update display
+                document.getElementById('currentTheme').textContent = 'pink';
+                
+                alert('Pink theme applied and saved!');
+            });
+            
+            // Reset theme
+            document.getElementById('resetTheme').addEventListener('click', function() {
+                // Remove all theme classes
+                document.body.classList.remove('theme-pink', 'theme-purple', 'theme-blue', 'theme-yellow', 'theme-green');
+                
+                // Clear saved theme
+                localStorage.removeItem('selectedTheme');
+                
+                // Update display
+                document.getElementById('currentTheme').textContent = 'None (default)';
+                
+                alert('Theme reset to default!');
+            });
+            
+            // Show current theme on page load
+            const savedTheme = localStorage.getItem('selectedTheme');
+            document.getElementById('currentTheme').textContent = savedTheme || 'None (default)';
+        });
+    </script>
+</body>
+</html>

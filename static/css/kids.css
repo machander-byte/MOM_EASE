@@ -1,0 +1,620 @@
+/* Kids Section Styling for MomEase */
+
+/* Playful Color Palette */
+:root {
+    --kids-red: #FF6B6B;
+    --kids-orange: #FF8E53;
+    --kids-yellow: #FFD166;
+    --kids-green: #06D6A0;
+    --kids-blue: #118AB2;
+    --kids-purple: #9B5DE5;
+    --kids-pink: #F15BB5;
+    --kids-teal: #00BBF9;
+    --kids-lime: #B9FBC0;
+    --kids-soft-blue: #90E0EF;
+    --kids-soft-pink: #FFB5A7;
+    --kids-soft-yellow: #FEE440;
+}
+
+/* Kids Section Container */
+.kids-section {
+    background: linear-gradient(135deg, #fff8f0 0%, #f0f8ff 100%);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 2px dashed #FFD166;
+    position: relative;
+    overflow: hidden;
+}
+
+.kids-section::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: radial-gradient(circle, rgba(255,209,102,0.1) 0%, transparent 70%);
+    z-index: -1;
+}
+
+/* Kids Card Styling */
+.kids-card {
+    background-color: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--kids-blue);
+    transition: all 0.3s ease;
+}
+
+.kids-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+/* Color-coded Cards */
+.kids-card-red {
+    border-left-color: var(--kids-red);
+}
+
+.kids-card-orange {
+    border-left-color: var(--kids-orange);
+}
+
+.kids-card-yellow {
+    border-left-color: var(--kids-yellow);
+}
+
+.kids-card-green {
+    border-left-color: var(--kids-green);
+}
+
+.kids-card-blue {
+    border-left-color: var(--kids-blue);
+}
+
+.kids-card-purple {
+    border-left-color: var(--kids-purple);
+}
+
+.kids-card-pink {
+    border-left-color: var(--kids-pink);
+}
+
+/* Kids Buttons */
+.btn-kids {
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-kids::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.btn-kids:hover::after {
+    transform: translateX(100%);
+}
+
+.btn-kids-red {
+    background: linear-gradient(135deg, var(--kids-red) 0%, #ff5252 100%);
+    color: white;
+}
+
+.btn-kids-orange {
+    background: linear-gradient(135deg, var(--kids-orange) 0%, #ff7a38 100%);
+    color: white;
+}
+
+.btn-kids-yellow {
+    background: linear-gradient(135deg, var(--kids-yellow) 0%, #ffc44d 100%);
+    color: #333;
+}
+
+.btn-kids-green {
+    background: linear-gradient(135deg, var(--kids-green) 0%, #05c499 100%);
+    color: white;
+}
+
+.btn-kids-blue {
+    background: linear-gradient(135deg, var(--kids-blue) 0%, #0f7a9d 100%);
+    color: white;
+}
+
+.btn-kids-purple {
+    background: linear-gradient(135deg, var(--kids-purple) 0%, #8a4bd4 100%);
+    color: white;
+}
+
+.btn-kids-pink {
+    background: linear-gradient(135deg, var(--kids-pink) 0%, #e04a9e 100%);
+    color: white;
+}
+
+/* Kids Progress Bars */
+.kids-progress {
+    height: 20px;
+    border-radius: 10px;
+    background-color: #e9ecef;
+    overflow: hidden;
+    position: relative;
+}
+
+.kids-progress-bar {
+    border-radius: 10px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: bold;
+    position: relative;
+    overflow: hidden;
+}
+
+.kids-progress-bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.2), rgba(255,255,255,0.4), rgba(255,255,255,0.2));
+    animation: shine 2s infinite;
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Kids Badges */
+.badge-kids {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.badge-kids-red {
+    background-color: var(--kids-red);
+    color: white;
+}
+
+.badge-kids-orange {
+    background-color: var(--kids-orange);
+    color: white;
+}
+
+.badge-kids-yellow {
+    background-color: var(--kids-yellow);
+    color: #333;
+}
+
+.badge-kids-green {
+    background-color: var(--kids-green);
+    color: white;
+}
+
+.badge-kids-blue {
+    background-color: var(--kids-blue);
+    color: white;
+}
+
+.badge-kids-purple {
+    background-color: var(--kids-purple);
+    color: white;
+}
+
+.badge-kids-pink {
+    background-color: var(--kids-pink);
+    color: white;
+}
+
+/* Kids Icons */
+.kids-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.kids-icon-red {
+    background: linear-gradient(135deg, var(--kids-red) 0%, #ff5252 100%);
+}
+
+.kids-icon-orange {
+    background: linear-gradient(135deg, var(--kids-orange) 0%, #ff7a38 100%);
+}
+
+.kids-icon-yellow {
+    background: linear-gradient(135deg, var(--kids-yellow) 0%, #ffc44d 100%);
+}
+
+.kids-icon-green {
+    background: linear-gradient(135deg, var(--kids-green) 0%, #05c499 100%);
+}
+
+.kids-icon-blue {
+    background: linear-gradient(135deg, var(--kids-blue) 0%, #0f7a9d 100%);
+}
+
+.kids-icon-purple {
+    background: linear-gradient(135deg, var(--kids-purple) 0%, #8a4bd4 100%);
+}
+
+.kids-icon-pink {
+    background: linear-gradient(135deg, var(--kids-pink) 0%, #e04a9e 100%);
+}
+
+/* Kids Animations */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.bounce {
+    animation: bounce 2s infinite;
+}
+
+.spin {
+    animation: spin 3s linear infinite;
+}
+
+.float {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Hero section floating animation */
+.float-animation {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Sparkle animation for buttons */
+.sparkle {
+    position: relative;
+    overflow: hidden;
+}
+
+.sparkle::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+    animation: sparkle 3s infinite;
+    opacity: 0;
+}
+
+@keyframes sparkle {
+    0% { transform: rotate(0deg); opacity: 0; }
+    25% { opacity: 1; }
+    50% { transform: rotate(180deg); opacity: 0; }
+    100% { transform: rotate(360deg); opacity: 0; }
+}
+
+/* Animated floating elements */
+.floating-element {
+    position: fixed;
+    z-index: -1;
+    opacity: 0.7;
+    animation-duration: 8s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+}
+
+.float-1 {
+    top: 10%;
+    left: 5%;
+    animation-name: floatAnimation1;
+}
+
+.float-2 {
+    top: 20%;
+    right: 10%;
+    animation-name: floatAnimation2;
+}
+
+.float-3 {
+    bottom: 15%;
+    left: 15%;
+    animation-name: floatAnimation3;
+}
+
+.float-4 {
+    bottom: 25%;
+    right: 20%;
+    animation-name: floatAnimation4;
+}
+
+@keyframes floatAnimation1 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-20px, -20px) rotate(5deg); }
+    50% { transform: translate(0, -40px) rotate(0deg); }
+    75% { transform: translate(20px, -20px) rotate(-5deg); }
+}
+
+@keyframes floatAnimation2 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(30px, -10px) rotate(-10deg); }
+    50% { transform: translate(0, -50px) rotate(0deg); }
+    75% { transform: translate(-30px, -10px) rotate(10deg); }
+}
+
+@keyframes floatAnimation3 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-25px, 15px) rotate(8deg); }
+    50% { transform: translate(0, 30px) rotate(0deg); }
+    75% { transform: translate(25px, 15px) rotate(-8deg); }
+}
+
+@keyframes floatAnimation4 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(20px, -25px) rotate(-7deg); }
+    50% { transform: translate(0, -40px) rotate(0deg); }
+    75% { transform: translate(-20px, -25px) rotate(7deg); }
+}
+
+/* Kids Typography */
+.kids-heading {
+    font-family: 'Comic Sans MS', 'Chilanka', cursive;
+    color: #333;
+    position: relative;
+    display: inline-block;
+}
+
+.kids-heading::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--kids-yellow), var(--kids-green), var(--kids-blue));
+    border-radius: 3px;
+}
+
+/* Kids Task Items */
+.kids-task {
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background-color: white;
+    border-left: 4px solid var(--kids-blue);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.kids-task:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.kids-task::before {
+    content: "★";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--kids-yellow);
+    font-size: 1.2rem;
+}
+
+.kids-task.completed {
+    border-left-color: var(--kids-green);
+    opacity: 0.8;
+}
+
+.kids-task.completed::before {
+    content: "✓";
+    color: var(--kids-green);
+}
+
+/* Kids Reward System */
+.kids-reward {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--kids-soft-yellow) 0%, var(--kids-soft-pink) 100%);
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.kids-reward .stars {
+    font-size: 2rem;
+    color: var(--kids-yellow);
+    margin: 10px 0;
+}
+
+/* Kids Learning Cards */
+.kids-learning-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.kids-learning-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.kids-learning-card .card-header {
+    background: linear-gradient(135deg, var(--kids-blue) 0%, var(--kids-purple) 100%);
+    color: white;
+    border: none;
+    font-weight: bold;
+}
+
+/* Kids Story Section */
+.kids-story {
+    background: linear-gradient(135deg, var(--kids-soft-blue) 0%, var(--kids-lime) 100%);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.kids-story::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 50px;
+    height: 50px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFD166'%3E%3Cpath d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14H7v-4h4v4zm0-6H7V7h4v4zm6 6h-4v-4h4v4zm0-6h-4V7h4v4z'/%3E%3C/svg%3E");
+    background-size: contain;
+    opacity: 0.3;
+}
+
+/* Routine Page Specific Styles */
+.routine-category-card {
+    text-align: center;
+    padding: 20px;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    height: 100%;
+}
+
+.routine-category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.routine-category-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.routine-task-list {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.routine-settings-panel {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.progress-report-btn {
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-weight: 600;
+}
+
+/* Hero section styling */
+.hero-section {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+    color: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Shadow utilities */
+.shadow-soft {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Fade in animation */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Task item styling */
+.task-item {
+    transition: all 0.3s ease;
+}
+
+.task-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Card height utilities */
+.h-100 {
+    height: 100%;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .kids-section {
+        padding: 15px;
+    }
+    
+    .kids-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+    
+    .kids-heading {
+        font-size: 1.5rem;
+    }
+    
+    .routine-category-card {
+        margin-bottom: 15px;
+    }
+    
+    .hero-section {
+        padding: 1rem;
+    }
+}

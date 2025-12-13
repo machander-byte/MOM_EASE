@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+
+{% block title %}Messages - MomEase{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center fade-in">
+    <h1><i class="fas fa-envelope"></i> Messages & Communications</h1>
+    <p class="lead">Stay connected with your family, teachers, and community</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-pink shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-inbox fa-2x mb-3"></i>
+                <h5>Inbox</h5>
+                <p class="mb-0">12 unread</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-blue shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-paper-plane fa-2x mb-3"></i>
+                <h5>Sent</h5>
+                <p class="mb-0">42 messages</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-green shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-star fa-2x mb-3"></i>
+                <h5>Starred</h5>
+                <p class="mb-0">8 messages</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card text-center gradient-card-purple shadow-soft">
+            <div class="card-body">
+                <i class="fas fa-users fa-2x mb-3"></i>
+                <h5>Groups</h5>
+                <p class="mb-0">5 communities</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-4">
+        <div class="card shadow-soft">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-folder"></i> Folders</h5>
+                <button class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="#" class="list-group-item list-group-item-action active">
+                    <i class="fas fa-inbox me-2"></i> Inbox
+                    <span class="badge bg-primary float-end">12</span>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-paper-plane me-2"></i> Sent
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-star me-2"></i> Starred
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-trash-alt me-2"></i> Trash
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-archive me-2"></i> Archive
+                </a>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft mt-4">
+            <div class="card-header">
+                <h5><i class="fas fa-users"></i> Contact Groups</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-user-friends me-2 text-primary"></i> Family
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-chalkboard-teacher me-2 text-success"></i> Teachers
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-school me-2 text-info"></i> School Admin
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-heart me-2 text-danger"></i> Parenting Group
+                </a>
+                <a href="#" class="list-group-item list-group-item-action">
+                    <i class="fas fa-seedling me-2 text-warning"></i> Eco Parents
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-8">
+        <div class="card shadow-soft">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-inbox"></i> Inbox</h5>
+                <div>
+                    <button class="btn btn-sm btn-outline-secondary me-2">
+                        <i class="fas fa-sync"></i>
+                    </button>
+                    <button class="btn btn-sm btn-primary">
+                        <i class="fas fa-plus"></i> New Message
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th style="width: 5%;"></th>
+                                <th style="width: 25%;">From</th>
+                                <th style="width: 50%;">Subject</th>
+                                <th style="width: 20%;">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-warning">
+                                <td><i class="fas fa-star text-warning"></i></td>
+                                <td><strong>School Admin</strong></td>
+                                <td><strong>Urgent: Parent-Teacher Meeting Schedule</strong></td>
+                                <td>Today, 9:30 AM</td>
+                            </tr>
+                            <tr class="table-warning">
+                                <td></td>
+                                <td><strong>Sarah's Teacher</strong></td>
+                                <td><strong>Weekly Progress Report - Sarah Patel</strong></td>
+                                <td>Yesterday</td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-star text-warning"></i></td>
+                                <td>Parenting Group</td>
+                                <td>Monthly Meetup - December Activities</td>
+                                <td>Nov 25</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>Rajesh Patel</td>
+                                <td>Meeting Reminder - Tomorrow 6 PM</td>
+                                <td>Nov 24</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>Dr. Sharma</td>
+                                <td>Appointment Confirmation - Dec 5th</td>
+                                <td>Nov 23</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>School Admin</td>
+                                <td>Holiday Schedule - Christmas Break</td>
+                                <td>Nov 22</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>Eco Parents</td>
+                                <td>Community Garden Workshop</td>
+                                <td>Nov 21</td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>Rohan's Teacher</td>
+                                <td>Art Project Submission Guidelines</td>
+                                <td>Nov 20</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card shadow-soft mt-4">
+            <div class="card-header">
+                <h5><i class="fas fa-paper-plane"></i> Compose Message</h5>
+            </div>
+            <div class="card-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">To</label>
+                        <select class="form-select">
+                            <option>Select recipient or group</option>
+                            <option>Sarah's Teacher</option>
+                            <option>Rohan's Teacher</option>
+                            <option>School Admin</option>
+                            <option>Parenting Group</option>
+                            <option>Family Members</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-control" placeholder="Message subject">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="5" placeholder="Write your message here..."></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Attachments</label>
+                        <input type="file" class="form-control">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

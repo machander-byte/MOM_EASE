@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Poems & Stories - MomEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/css/playful.css" rel="stylesheet">
+    <style>
+        /* Colorful poem and story cards */
+        .content-card {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            margin-bottom: 25px;
+        }
+        
+        .content-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .content-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+        }
+        
+        /* Gradient headers for different content types */
+        .poem-card::before {
+            background: linear-gradient(90deg, #FF6B6B, #FF8E8E);
+        }
+        
+        .story-card::before {
+            background: linear-gradient(90deg, #4ECDC4, #7EDDD6);
+        }
+        
+        .favorite-card::before {
+            background: linear-gradient(90deg, #9B5DE5, #B47DFA);
+        }
+        
+        /* Colorful badges */
+        .badge-poem {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E) !important;
+        }
+        
+        .badge-story {
+            background: linear-gradient(135deg, #4ECDC4, #7EDDD6) !important;
+        }
+        
+        .badge-favorite {
+            background: linear-gradient(135deg, #9B5DE5, #B47DFA) !important;
+        }
+        
+        /* Icon backgrounds */
+        .icon-bg {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .icon-poem {
+            background: linear-gradient(135deg, #FFD166, #FF9A00);
+        }
+        
+        .icon-story {
+            background: linear-gradient(135deg, #06D6A0, #00BBF9);
+        }
+        
+        .icon-favorite {
+            background: linear-gradient(135deg, #EF476F, #FF9A00);
+        }
+        
+        /* Stats cards */
+        .stats-card {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Form styling */
+        .generator-form {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Button styling */
+        .btn-generate {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-generate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        .btn-audio {
+            background: linear-gradient(135deg, #4ECDC4, #7EDDD6);
+            border: none;
+            border-radius: 50px;
+            padding: 8px 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-read {
+            background: linear-gradient(135deg, #9B5DE5, #B47DFA);
+            border: none;
+            border-radius: 50px;
+            padding: 8px 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        /* Content item styling */
+        .content-item {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #4ECDC4;
+        }
+        
+        .content-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .poem-item {
+            border-left-color: #FF6B6B;
+        }
+        
+        .story-item {
+            border-left-color: #4ECDC4;
+        }
+        
+        .favorite-item {
+            border-left-color: #9B5DE5;
+        }
+        
+        /* Hero section enhancements */
+        .hero-section {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            color: white;
+            border-radius: 30px;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Decorative elements */
+        .decoration {
+            position: absolute;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .decoration-star {
+            font-size: 3rem;
+            top: 20px;
+            right: 30px;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .decoration-heart {
+            font-size: 2.5rem;
+            bottom: 30px;
+            left: 40px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .decoration-cloud {
+            font-size: 4rem;
+            top: 40%;
+            left: 10%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+        
+        /* Content display modal */
+        .content-display {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .content-title {
+            color: #FF6B6B;
+            border-bottom: 3px solid #4ECDC4;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .content-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+        
+        /* Audio player */
+        .audio-player {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid #4ECDC4;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 2rem 1rem;
+            }
+            
+            .content-item {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-home-heart text-primary"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/routine">
+                            <i class="fas fa-calendar-alt"></i> Daily Routine
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/poems_stories">
+                            <i class="fas fa-book-open"></i> Poems & Stories
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-tools"></i> Tools
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/calendar">Calendar</a></li>
+                            <li><a class="dropdown-item" href="/health">Health Tracker</a></li>
+                            <li><a class="dropdown-item" href="/budget">Budget Tracker</a></li>
+                            <li><a class="dropdown-item" href="/notes">Notes & Reminders</a></li>
+                            <li><a class="dropdown-item" href="/sessions">Learning Sessions</a></li>
+                            <li><a class="dropdown-item" href="/inbox">Messages</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/quick_tools">Quick Tools Hub</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-language"></i> English
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" onclick="switchLanguage('en')">English</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchLanguage('hi')">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchLanguage('te')">తెలుగు</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> User
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="/profile">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <div class="hero-section text-center fade-in">
+            <div class="decoration decoration-star">★</div>
+            <div class="decoration decoration-heart">❤</div>
+            <div class="decoration decoration-cloud">☁</div>
+            <h1><i class="fas fa-book-open"></i> AI Poems & Stories</h1>
+            <p class="lead">Generate personalized poems and stories for your children</p>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="stats-card text-center gradient-card-pink shadow-soft h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <div class="icon-bg icon-poem mx-auto">
+                            <i class="fas fa-feather-alt fa-2x text-white"></i>
+                        </div>
+                        <h5>Poems</h5>
+                        <h3 class="mb-0">15</h3>
+                        <p class="mb-0 text-muted">generated</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stats-card text-center gradient-card-blue shadow-soft h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <div class="icon-bg icon-story mx-auto">
+                            <i class="fas fa-book fa-2x text-white"></i>
+                        </div>
+                        <h5>Stories</h5>
+                        <h3 class="mb-0">12</h3>
+                        <p class="mb-0 text-muted">created</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stats-card text-center gradient-card-green shadow-soft h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <div class="icon-bg icon-favorite mx-auto">
+                            <i class="fas fa-heart fa-2x text-white"></i>
+                        </div>
+                        <h5>Favorites</h5>
+                        <h3 class="mb-0">8</h3>
+                        <p class="mb-0 text-muted">saved</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stats-card text-center gradient-card-purple shadow-soft h-100">
+                    <div class="card-body d-flex flex-column justify-content-center">
+                        <div class="icon-bg mx-auto" style="background: linear-gradient(135deg, #118AB2, #073B4C);">
+                            <i class="fas fa-history fa-2x text-white"></i>
+                        </div>
+                        <h5>History</h5>
+                        <h3 class="mb-0">27</h3>
+                        <p class="mb-0 text-muted">view all</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="generator-form">
+                    <h5 class="mb-4"><i class="fas fa-robot"></i> AI Content Generator</h5>
+                    <form id="contentForm">
+                        <div class="mb-3">
+                            <label class="form-label">Child's Name</label>
+                            <input type="text" class="form-control" id="childName" placeholder="Enter child's name" required>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Age</label>
+                                <select class="form-select" id="childAge" required>
+                                    <option value="">Select age</option>
+                                    <option value="2">2 years</option>
+                                    <option value="3">3 years</option>
+                                    <option value="4">4 years</option>
+                                    <option value="5">5 years</option>
+                                    <option value="6">6 years</option>
+                                    <option value="7">7 years</option>
+                                    <option value="8">8 years</option>
+                                    <option value="9">9 years</option>
+                                    <option value="10">10 years</option>
+                                    <option value="11">11 years</option>
+                                    <option value="12">12 years</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Type</label>
+                                <select class="form-select" id="contentType" required>
+                                    <option value="">Select type</option>
+                                    <option value="poem">Poem</option>
+                                    <option value="story">Story</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Theme/Topic</label>
+                            <input type="text" class="form-control" id="contentTheme" placeholder="e.g., animals, friendship, adventure">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Language</label>
+                            <select class="form-select" id="contentLanguage">
+                                <option value="English">English</option>
+                                <option value="Hindi">Hindi</option>
+                                <option value="Telugu">Telugu</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Special Instructions (Optional)</label>
+                            <textarea class="form-control" id="specialInstructions" rows="3" placeholder="Any specific requirements or preferences"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-generate w-100" id="generateBtn">
+                            <i class="fas fa-paper-plane"></i> Generate Content
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Loading indicator -->
+                <div id="loadingIndicator" class="text-center my-4" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Generating your personalized content...</p>
+                </div>
+                
+                <!-- Generated content display -->
+                <div id="generatedContent" class="content-display mt-4" style="display: none;">
+                    <h3 class="content-title" id="contentTitle"></h3>
+                    <div class="audio-player">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5><i class="fas fa-volume-up"></i> Listen to Content</h5>
+                            <div>
+                                <button class="btn btn-audio me-2" id="playAudioBtn">
+                                    <i class="fas fa-play"></i> Play
+                                </button>
+                                <button class="btn btn-outline-secondary" id="pauseAudioBtn" disabled>
+                                    <i class="fas fa-pause"></i> Pause
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <input type="range" class="form-range" id="audioProgress" min="0" max="100" value="0">
+                        </div>
+                    </div>
+                    <div class="content-text mt-4" id="contentText"></div>
+                    <div class="mt-4">
+                        <button class="btn btn-read" id="saveFavoriteBtn">
+                            <i class="fas fa-heart"></i> Save to Favorites
+                        </button>
+                        <button class="btn btn-outline-primary ms-2" id="regenerateBtn">
+                            <i class="fas fa-redo"></i> Regenerate
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card shadow-soft mt-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-history"></i> Recent Creations</h5>
+                        <button class="btn btn-sm btn-outline-primary" id="refreshHistoryBtn">
+                            <i class="fas fa-sync"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="content-item poem-item">
+                            <div class="d-flex justify-content-between">
+                                <h6><i class="fas fa-feather-alt text-danger me-2"></i> The Brave Little Tiger</h6>
+                                <span class="badge badge-poem">Poem</span>
+                            </div>
+                            <p class="mb-2">A story about courage and friendship for Sarah Patel (Age 6)</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Created: Nov 26, 2025</small>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-primary me-1" onclick="viewContent('poem', 'The Brave Little Tiger')">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-success me-1" onclick="viewContent('poem', 'The Brave Little Tiger')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-item story-item">
+                            <div class="d-flex justify-content-between">
+                                <h6><i class="fas fa-book text-success me-2"></i> Friendship Garden</h6>
+                                <span class="badge badge-story">Story</span>
+                            </div>
+                            <p class="mb-2">A tale about sharing and caring for Rohan Patel (Age 5)</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Created: Nov 25, 2025</small>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-primary me-1" onclick="viewContent('story', 'Friendship Garden')">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-success me-1" onclick="viewContent('story', 'Friendship Garden')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-item poem-item">
+                            <div class="d-flex justify-content-between">
+                                <h6><i class="fas fa-feather-alt text-warning me-2"></i> Counting with Monkeys</h6>
+                                <span class="badge badge-poem">Poem</span>
+                            </div>
+                            <p class="mb-2">Fun counting poem with animal characters for both children</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Created: Nov 24, 2025</small>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-primary me-1" onclick="viewContent('poem', 'Counting with Monkeys')">
+                                        <i class="fas fa-volume-up"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-success me-1" onclick="viewContent('poem', 'Counting with Monkeys')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card shadow-soft mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-star"></i> Favorites</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="content-item favorite-item">
+                            <h6><i class="fas fa-book text-danger me-2"></i> The Magic Paintbrush</h6>
+                            <p class="small mb-2">An imaginative story about creativity and kindness</p>
+                            <div class="d-flex justify-content-between">
+                                <small class="text-muted">Sarah & Rohan</small>
+                                <button class="btn btn-sm btn-outline-primary" onclick="viewContent('story', 'The Magic Paintbrush')">
+                                    <i class="fas fa-play"></i> Read
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="content-item favorite-item">
+                            <h6><i class="fas fa-feather-alt text-info me-2"></i> Dreamland Adventure</h6>
+                            <p class="small mb-2">A whimsical poem about bedtime dreams</p>
+                            <div class="d-flex justify-content-between">
+                                <small class="text-muted">Sarah Patel</small>
+                                <button class="btn btn-sm btn-outline-primary" onclick="viewContent('poem', 'Dreamland Adventure')">
+                                    <i class="fas fa-play"></i> Read
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="content-item favorite-item">
+                            <h6><i class="fas fa-book text-success me-2"></i> The Helpful Elephant</h6>
+                            <p class="small mb-2">A moral story about helping others</p>
+                            <div class="d-flex justify-content-between">
+                                <small class="text-muted">Rohan Patel</small>
+                                <button class="btn btn-sm btn-outline-primary" onclick="viewContent('story', 'The Helpful Elephant')">
+                                    <i class="fas fa-play"></i> Read
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card shadow-soft">
+                    <div class="card-header">
+                        <h5><i class="fas fa-lightbulb"></i> Inspiration</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-3">
+                                <div class="d-flex">
+                                    <i class="fas fa-lightbulb text-warning me-2 mt-1"></i>
+                                    <div>
+                                        <h6>Personalized Content</h6>
+                                        <p class="small mb-0">Include your child's name and interests for more engaging stories</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="mb-3">
+                                <div class="d-flex">
+                                    <i class="fas fa-lightbulb text-success me-2 mt-1"></i>
+                                    <div>
+                                        <h6>Educational Value</h6>
+                                        <p class="small mb-0">Add moral lessons and educational themes to each story</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="d-flex">
+                                    <i class="fas fa-lightbulb text-info me-2 mt-1"></i>
+                                    <div>
+                                        <h6>Cultural Relevance</h6>
+                                        <p class="small mb-0">Create content that reflects your family's cultural values</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Modal -->
+    <div class="modal fade" id="contentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="audio-player">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5><i class="fas fa-volume-up"></i> Listen</h5>
+                            <div>
+                                <button class="btn btn-audio me-2" id="modalPlayBtn">
+                                    <i class="fas fa-play"></i> Play
+                                </button>
+                                <button class="btn btn-outline-secondary" id="modalPauseBtn" disabled>
+                                    <i class="fas fa-pause"></i> Pause
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <input type="range" class="form-range" id="modalAudioProgress" min="0" max="100" value="0">
+                        </div>
+                    </div>
+                    <div class="content-text mt-4" id="modalContentText"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-read" id="modalSaveFavoriteBtn">
+                        <i class="fas fa-heart"></i> Save to Favorites
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Language Switcher JS -->
+    <script src="../static/js/language-switcher.js"></script>
+    
+    <script>
+        // Global variables
+        let currentContent = null;
+        let audioPlaying = false;
+        let audioProgress = 0;
+        
+        // DOM Elements
+        const contentForm = document.getElementById('contentForm');
+        const generateBtn = document.getElementById('generateBtn');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const generatedContent = document.getElementById('generatedContent');
+        const contentTitle = document.getElementById('contentTitle');
+        const contentText = document.getElementById('contentText');
+        const playAudioBtn = document.getElementById('playAudioBtn');
+        const pauseAudioBtn = document.getElementById('pauseAudioBtn');
+        const audioProgressEl = document.getElementById('audioProgress');
+        const saveFavoriteBtn = document.getElementById('saveFavoriteBtn');
+        const regenerateBtn = document.getElementById('regenerateBtn');
+        
+        // Modal elements
+        const contentModal = new bootstrap.Modal(document.getElementById('contentModal'));
+        const modalTitle = document.getElementById('modalTitle');
+        const modalContentText = document.getElementById('modalContentText');
+        const modalPlayBtn = document.getElementById('modalPlayBtn');
+        const modalPauseBtn = document.getElementById('modalPauseBtn');
+        const modalAudioProgress = document.getElementById('modalAudioProgress');
+        const modalSaveFavoriteBtn = document.getElementById('modalSaveFavoriteBtn');
+        
+        // Form submission handler
+        contentForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const childName = document.getElementById('childName').value;
+            const childAge = document.getElementById('childAge').value;
+            const contentType = document.getElementById('contentType').value;
+            const contentTheme = document.getElementById('contentTheme').value;
+            const contentLanguage = document.getElementById('contentLanguage').value;
+            
+            // Validate inputs
+            if (!childName || !childAge || !contentType) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Show loading indicator
+            loadingIndicator.style.display = 'block';
+            generateBtn.disabled = true;
+            generateBtn.innerHTML = '<div class="spinner-border spinner-border-sm me-2" role="status"></div> Generating...';
+            
+            try {
+                // Prepare API request
+                const requestData = {
+                    childName: childName,
+                    age: parseInt(childAge),
+                    theme: contentTheme || undefined,
+                    language: contentLanguage
+                };
+                
+                // Call appropriate API endpoint
+                const apiUrl = contentType === 'poem' ? '/api/poem' : '/api/story';
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(requestData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    // Store current content
+                    currentContent = result.data;
+                    
+                    // Display generated content
+                    contentTitle.textContent = result.data.title;
+                    contentText.textContent = result.data.content;
+                    
+                    // Show content display
+                    loadingIndicator.style.display = 'none';
+                    generatedContent.style.display = 'block';
+                    
+                    // Scroll to content
+                    generatedContent.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    throw new Error(result.message || 'Failed to generate content');
+                }
+            } catch (error) {
+                console.error('Error generating content:', error);
+                alert('Error generating content: ' + error.message);
+                loadingIndicator.style.display = 'none';
+            } finally {
+                // Reset button
+                generateBtn.disabled = false;
+                generateBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Generate Content';
+            }
+        });
+        
+        // Audio playback functions
+        function playAudio() {
+            if (!currentContent) return;
+            
+            audioPlaying = true;
+            playAudioBtn.disabled = true;
+            pauseAudioBtn.disabled = false;
+            
+            // Simulate audio progress
+            const interval = setInterval(() => {
+                if (audioPlaying && audioProgress < 100) {
+                    audioProgress += 1;
+                    audioProgressEl.value = audioProgress;
+                    modalAudioProgress.value = audioProgress;
+                } else {
+                    clearInterval(interval);
+                    if (audioProgress >= 100) {
+                        stopAudio();
+                    }
+                }
+            }, 100);
+        }
+        
+        function pauseAudio() {
+            audioPlaying = false;
+            playAudioBtn.disabled = false;
+            pauseAudioBtn.disabled = true;
+        }
+        
+        function stopAudio() {
+            audioPlaying = false;
+            audioProgress = 0;
+            audioProgressEl.value = 0;
+            modalAudioProgress.value = 0;
+            playAudioBtn.disabled = false;
+            pauseAudioBtn.disabled = true;
+        }
+        
+        // Event listeners for audio controls
+        playAudioBtn.addEventListener('click', playAudio);
+        pauseAudioBtn.addEventListener('click', pauseAudio);
+        
+        modalPlayBtn.addEventListener('click', playAudio);
+        modalPauseBtn.addEventListener('click', pauseAudio);
+        
+        // View content function
+        function viewContent(type, title) {
+            // In a real implementation, this would fetch the content from the server
+            // For demo purposes, we'll simulate content
+            const sampleContent = type === 'poem' 
+                ? `${title}
+
+Roses are red,
+Violets are blue,
+Sugar is sweet,
+And so are you!`
+                : `${title}
+
+Once upon a time, in a land far away, there lived a brave little ${type} who went on an amazing adventure. Along the way, they met many friends and learned valuable lessons about kindness, courage, and friendship.
+
+The end.`;
+            
+            modalTitle.textContent = title;
+            modalContentText.textContent = sampleContent;
+            contentModal.show();
+        }
+        
+        // Save to favorites
+        saveFavoriteBtn.addEventListener('click', function() {
+            alert('Content saved to favorites!');
+        });
+        
+        modalSaveFavoriteBtn.addEventListener('click', function() {
+            alert('Content saved to favorites!');
+        });
+        
+        // Regenerate content
+        regenerateBtn.addEventListener('click', function() {
+            if (currentContent) {
+                // Resubmit the form with the same parameters
+                contentForm.dispatchEvent(new Event('submit'));
+            }
+        });
+        
+        // Refresh history
+        document.getElementById('refreshHistoryBtn').addEventListener('click', function() {
+            alert('History refreshed!');
+        });
+    </script>
+</body>
+</html>

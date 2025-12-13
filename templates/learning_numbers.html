@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numbers Learning - MomEase</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4ecdc4;
+            --secondary-color: #ff6b6b;
+            --accent-color: #ffd166;
+            --light-color: #f7f9fc;
+            --dark-color: #1a1a2e;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--light-color) 0%, #e0f7fa 100%);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: 15px;
+            margin: 1rem 0;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .gradient-card-blue {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            border: none;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .shadow-soft {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .kids-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .floating-element {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        
+        .float-1 {
+            top: 10%;
+            left: 5%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .float-2 {
+            top: 20%;
+            right: 10%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .float-3 {
+            bottom: 15%;
+            left: 10%;
+            animation: float 7s ease-in-out infinite;
+        }
+        
+        .float-4 {
+            bottom: 25%;
+            right: 15%;
+            animation: float 9s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Number cards */
+        .number-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+        
+        .number-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .number-display {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #4ecdc4;
+        }
+        
+        .count-example {
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            margin-top: 0.5rem;
+        }
+        
+        .word-example {
+            font-size: 1.2rem;
+            color: #333;
+            margin-top: 0.5rem;
+        }
+        
+        /* Interactive lesson styles */
+        .interactive-area {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin: 1rem 0;
+        }
+        
+        .answer-option {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .answer-option:hover {
+            transform: scale(1.02);
+        }
+        
+        .correct-answer {
+            background-color: #d4edda !important;
+            border-color: #c3e6cb !important;
+        }
+        
+        .incorrect-answer {
+            background-color: #f8d7da !important;
+            border-color: #f5c6cb !important;
+        }
+        
+        /* Counting activity */
+        .counter {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #4ecdc4;
+        }
+        
+        .counter-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .counter-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: #4ecdc4;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .counter-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating animated elements -->
+    <div class="floating-element float-1">
+        <i class="fas fa-star fa-2x text-warning"></i>
+    </div>
+    <div class="floating-element float-2">
+        <i class="fas fa-heart fa-2x text-danger"></i>
+    </div>
+    <div class="floating-element float-3">
+        <i class="fas fa-cloud fa-2x text-primary"></i>
+    </div>
+    <div class="floating-element float-4">
+        <i class="fas fa-moon fa-2x text-secondary"></i>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="home.html">
+                <i class="fas fa-home-heart"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="routine.html">
+                            <i class="fas fa-calendar-alt"></i> Daily Routine
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="poems_stories.html">
+                            <i class="fas fa-book-open"></i> Poems & Stories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="learning.html">
+                            <i class="fas fa-graduation-cap"></i> Learning Corner
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="parenting.html">
+                            <i class="fas fa-user-friends"></i> Parenting Zone
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="family.html">
+                            <i class="fas fa-users"></i> Family Management
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> User
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="hero-section text-center fade-in">
+                    <h1><i class="fas fa-sort-numeric-up"></i> Numbers Learning</h1>
+                    <p class="lead">Learn counting, addition, subtraction, and basic math with fun activities</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-soft">
+                    <div class="card-header">
+                        <h5><i class="fas fa-list-ol"></i> Numbers 1-20</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row" id="numbersContainer">
+                            <!-- Numbers will be dynamically loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card shadow-soft">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-calculator"></i> Number 5 Lesson</h5>
+                        <span class="badge bg-success">Beginner</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="interactive-area text-center">
+                            <div class="counter" id="counter">5</div>
+                            <div class="counter-controls">
+                                <button class="counter-btn" onclick="decreaseCounter()" id="decreaseBtn">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <button class="counter-btn" onclick="increaseCounter()" id="increaseBtn">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <p class="lead">This is the number five. Let's count with stars!</p>
+                            
+                            <div class="my-4" id="starsContainer">
+                                <!-- Stars will be dynamically generated -->
+                            </div>
+                            
+                            <div class="mt-4">
+                                <button class="btn btn-primary btn-lg me-2" onclick="playNumberSound()">
+                                    <i class="fas fa-volume-up"></i> Listen
+                                </button>
+                                <button class="btn btn-success btn-lg" onclick="nextNumber()">
+                                    <i class="fas fa-arrow-right"></i> Next
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h5>Practice Writing</h5>
+                            <div class="border rounded p-3 bg-light">
+                                <canvas id="writingCanvas" width="300" height="150" style="border: 1px solid #ccc; background: white;"></canvas>
+                            </div>
+                            <div class="mt-2">
+                                <button class="btn btn-outline-secondary btn-sm me-2" onclick="clearCanvas()">
+                                    <i class="fas fa-eraser"></i> Clear
+                                </button>
+                                <button class="btn btn-outline-primary btn-sm" onclick="showNumberExample()">
+                                    <i class="fas fa-eye"></i> Show Example
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card shadow-soft mt-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-puzzle-piece"></i> Fun Activity</h5>
+                    </div>
+                    <div class="card-body">
+                        <h5>How many apples are there?</h5>
+                        <div class="text-center my-3">
+                            <div id="appleContainer" class="my-3">
+                                <!-- Apples will be dynamically generated -->
+                            </div>
+                        </div>
+                        <div class="row mt-3 justify-content-center">
+                            <div class="col-md-2 col-3 mb-3">
+                                <div class="card answer-option border text-center py-3" onclick="checkAnswer(this, false, 3)">
+                                    <strong>3</strong>
+                                </div>
+                            </div>
+                            <div class="col-md-2 col-3 mb-3">
+                                <div class="card answer-option border text-center py-3" onclick="checkAnswer(this, true, 5)">
+                                    <strong>5</strong>
+                                </div>
+                            </div>
+                            <div class="col-md-2 col-3 mb-3">
+                                <div class="card answer-option border text-center py-3" onclick="checkAnswer(this, false, 7)">
+                                    <strong>7</strong>
+                                </div>
+                            </div>
+                            <div class="col-md-2 col-3 mb-3">
+                                <div class="card answer-option border text-center py-3" onclick="checkAnswer(this, false, 10)">
+                                    <strong>10</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="feedback" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card shadow-soft">
+                    <div class="card-header">
+                        <h5><i class="fas fa-gamepad"></i> Math Games</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-primary" onclick="window.location.href='learning.html'">
+                                <i class="fas fa-sort-numeric-up"></i> Counting Game
+                            </button>
+                            <button class="btn btn-outline-success" onclick="window.location.href='learning.html'">
+                                <i class="fas fa-plus-circle"></i> Addition Practice
+                            </button>
+                            <button class="btn btn-outline-info" onclick="window.location.href='learning.html'">
+                                <i class="fas fa-minus-circle"></i> Subtraction Practice
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center py-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 MomEase - Smart Kids & Home Management Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Counter variables
+        let counterValue = 5;
+        const minCounter = 0;
+        const maxCounter = 20;
+        
+        // Play number sound function
+        function playNumberSound() {
+            // In a real app, this would play the actual sound
+            alert(`Playing the sound of number ${counterValue}`);
+        }
+        
+        // Next number function
+        function nextNumber() {
+            alert("Moving to the next number lesson!");
+            // In a real app, this would navigate to the next number lesson
+        }
+        
+        // Increase counter
+        function increaseCounter() {
+            if (counterValue < maxCounter) {
+                counterValue++;
+                updateCounterDisplay();
+            }
+        }
+        
+        // Decrease counter
+        function decreaseCounter() {
+            if (counterValue > minCounter) {
+                counterValue--;
+                updateCounterDisplay();
+            }
+        }
+        
+        // Update counter display
+        function updateCounterDisplay() {
+            document.getElementById('counter').textContent = counterValue;
+            updateStars();
+            updateApples();
+            updateButtons();
+        }
+        
+        // Update star display
+        function updateStars() {
+            const starsContainer = document.getElementById('starsContainer');
+            let starsHtml = '';
+            for (let i = 0; i < counterValue; i++) {
+                starsHtml += '<i class="fas fa-star text-warning mx-1" style="font-size: 2rem;"></i>';
+            }
+            starsContainer.innerHTML = starsHtml;
+        }
+        
+        // Update apple display
+        function updateApples() {
+            const appleContainer = document.getElementById('appleContainer');
+            let applesHtml = '';
+            for (let i = 0; i < counterValue; i++) {
+                applesHtml += `
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 100 100" class="mx-1">
+                    <!-- Heart-shaped apple -->
+                    <path d="M50,30 C60,15 80,20 75,40 C90,50 80,70 65,70 C60,80 55,85 50,85 C45,85 40,80 35,70 C20,70 10,50 25,40 C20,20 40,15 50,30 Z" fill="#e74c3c"/>
+                    <!-- Apple stem -->
+                    <path d="M48,25 L52,25 L52,32 L48,32 Z" fill="#8B4513"/>
+                    <!-- Apple leaf -->
+                    <path d="M52,28 Q60,25 58,35 Q55,32 52,28" fill="#27ae60"/>
+                </svg>`;
+            }
+            appleContainer.innerHTML = applesHtml;
+        }
+        
+        // Update button states
+        function updateButtons() {
+            document.getElementById('decreaseBtn').disabled = counterValue <= minCounter;
+            document.getElementById('increaseBtn').disabled = counterValue >= maxCounter;
+        }
+        
+        // Canvas functions for writing practice
+        function clearCanvas() {
+            const canvas = document.getElementById('writingCanvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        
+        function showNumberExample() {
+            const canvas = document.getElementById('writingCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Clear canvas first
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw example number
+            ctx.font = '100px Comic Sans MS';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#4ecdc4';
+            ctx.fillText(counterValue.toString(), canvas.width/2, canvas.height/2);
+        }
+        
+        // Answer checking function
+        function checkAnswer(element, isCorrect, selectedNumber) {
+            // Reset all options
+            document.querySelectorAll('.answer-option').forEach(option => {
+                option.classList.remove('border-success', 'border-danger', 'correct-answer', 'incorrect-answer');
+            });
+            
+            const feedback = document.getElementById('feedback');
+            
+            if (isCorrect) {
+                element.classList.add('border-success', 'correct-answer');
+                feedback.innerHTML = `<div class="alert alert-success"><i class="fas fa-check-circle"></i> Correct! There are ${selectedNumber} apples.</div>`;
+            } else {
+                element.classList.add('border-danger', 'incorrect-answer');
+                feedback.innerHTML = '<div class="alert alert-danger"><i class="fas fa-times-circle"></i> Try again! Count the apples carefully.</div>';
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            const canvas = document.getElementById('writingCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas background
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw dotted lines for writing practice
+            ctx.strokeStyle = '#ddd';
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height/2);
+            ctx.lineTo(canvas.width, canvas.height/2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            
+            // Load numbers data
+            loadNumbers();
+            
+            // Initialize displays
+            updateCounterDisplay();
+        });
+        
+        // Load numbers data
+        function loadNumbers() {
+            // Fetch generated numbers data from API
+            fetch('/api/learning/generate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({type: 'numbers'})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Process the generated data
+                    populateNumbersContainer(data.data.items);
+                } else {
+                    // Fallback to static data if API fails
+                    loadStaticNumbers();
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching numbers data:', error);
+                // Fallback to static data if API fails
+                loadStaticNumbers();
+            });
+        }
+        
+        // Populate numbers container with generated data
+        function populateNumbersContainer(items) {
+            // Populate numbers container
+            const numbersContainer = document.getElementById('numbersContainer');
+            let numbersHtml = '';
+            items.forEach((item, index) => {
+                numbersHtml += `
+                <div class="col-md-2 col-3 mb-3">
+                    <div class="number-card" onclick="selectNumber(${item.number})">
+                        <div class="number-display">${item.number}</div>
+                        <div class="word-example">${item.word}</div>
+                        <div class="count-example">${item.count_example}</div>
+                    </div>
+                </div>`;
+            });
+            numbersContainer.innerHTML = numbersHtml;
+        }
+        
+        // Fallback function with static data
+        function loadStaticNumbers() {
+            const numbers = [];
+            for (let i = 1; i <= 20; i++) {
+                numbers.push({
+                    number: i,
+                    word: getNumberWord(i),
+                    count: i
+                });
+            }
+            
+            // Populate numbers container
+            const numbersContainer = document.getElementById('numbersContainer');
+            let numbersHtml = '';
+            numbers.forEach((item, index) => {
+                numbersHtml += `
+                <div class="col-md-2 col-3 mb-3">
+                    <div class="number-card" onclick="selectNumber(${item.number})">
+                        <div class="number-display">${item.number}</div>
+                        <div class="word-example">${item.word}</div>
+                    </div>
+                </div>`;
+            });
+            numbersContainer.innerHTML = numbersHtml;
+        }
+        
+        // Get word representation of number
+        function getNumberWord(num) {
+            const words = [
+                '', 'one', 'two', 'three', 'four', 'five', 
+                'six', 'seven', 'eight', 'nine', 'ten',
+                'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen',
+                'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'
+            ];
+            return words[num] || num.toString();
+        }
+        
+        // Select a number
+        function selectNumber(number) {
+            counterValue = number;
+            updateCounterDisplay();
+            alert(`You selected the number ${number}!`);
+            // In a real app, this would load the specific lesson for the selected number
+        }
+    </script>
+</body>
+</html>

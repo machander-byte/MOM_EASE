@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Video - MomEase</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffd166;
+            --light-color: #f7f9fc;
+            --dark-color: #1a1a2e;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--light-color) 0%, #e0f7fa 100%);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: 15px;
+            margin: 1rem 0;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .video-container {
+            background: black;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        
+        .video-player {
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            position: relative;
+        }
+        
+        .video-player iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .video-controls {
+            background: rgba(0,0,0,0.8);
+            padding: 1rem;
+            border-radius: 0 0 15px 15px;
+        }
+        
+        .related-video {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .related-video:hover {
+            transform: scale(1.02);
+        }
+        
+        .quiz-question {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-home-heart"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/routine">
+                            <i class="fas fa-calendar-alt"></i> Daily Routine
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/poems_stories">
+                            <i class="fas fa-book-open"></i> Poems & Stories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/learning">
+                            <i class="fas fa-graduation-cap"></i> Learning Corner
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/parenting">
+                            <i class="fas fa-user-friends"></i> Parenting Zone
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/family">
+                            <i class="fas fa-users"></i> Family Management
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> User
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="/profile">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="hero-section text-center">
+                    <h1><i class="fas fa-play-circle"></i> ABC Song with Animations</h1>
+                    <p class="lead">Learn alphabets with fun songs and colorful animations</p>
+                    <div class="mt-2">
+                        <span class="badge bg-info me-2">5 mins</span>
+                        <span class="badge bg-secondary">1.2M views</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-lg-8">
+                <div class="video-container">
+                    <div class="video-player">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="ABC Song" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-controls d-flex justify-content-between align-items-center">
+                        <div>
+                            <button class="btn btn-light me-2" onclick="togglePlayPause()">
+                                <i class="fas fa-pause"></i>
+                            </button>
+                            <button class="btn btn-light me-2" onclick="toggleVolume()">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <span class="text-white">2:45 / 5:00</span>
+                        </div>
+                        <div>
+                            <button class="btn btn-light me-2" onclick="toggleFullscreen()">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                            <button class="btn btn-light" onclick="showCaptions()">
+                                <i class="fas fa-closed-captioning"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <h4>ABC Song with Animations</h4>
+                        <p>Join our friendly animal characters as they sing the alphabet song with colorful animations. This fun video helps children learn the letters A to Z through music and visual aids.</p>
+                        <div class="d-flex">
+                            <span class="badge bg-primary me-2">Education</span>
+                            <span class="badge bg-success me-2">Music</span>
+                            <span class="badge bg-info">Kids</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <h5><i class="fas fa-question-circle"></i> Quick Quiz</h5>
+                    <p class="mt-3">What letter comes after B in the alphabet?</p>
+                    <div class="mt-3">
+                        <button class="btn btn-outline-primary me-2" onclick="checkAnswer(this, false)">A</button>
+                        <button class="btn btn-outline-primary me-2" onclick="checkAnswer(this, true)">C</button>
+                        <button class="btn btn-outline-primary me-2" onclick="checkAnswer(this, false)">D</button>
+                    </div>
+                    <div id="quiz-feedback" class="mt-3"></div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-list"></i> Video Playlist</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="related-video mb-3 p-2 border rounded" onclick="loadVideo('abc_song')">
+                            <div class="d-flex">
+                                <div class="me-2" style="min-width: 80px;">
+                                    <img src="https://via.placeholder.com/80x45/FF6B6B/FFFFFF?text=▶" alt="Thumbnail" class="img-fluid rounded">
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">ABC Song with Animations</h6>
+                                    <small class="text-muted">5:00</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="related-video mb-3 p-2 border rounded" onclick="loadVideo('counting_20')">
+                            <div class="d-flex">
+                                <div class="me-2" style="min-width: 80px;">
+                                    <img src="https://via.placeholder.com/80x45/4ECDC4/FFFFFF?text=▶" alt="Thumbnail" class="img-fluid rounded">
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Counting to 20</h6>
+                                    <small class="text-muted">8:00</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="related-video mb-3 p-2 border rounded" onclick="loadVideo('shape_hunt')">
+                            <div class="d-flex">
+                                <div class="me-2" style="min-width: 80px;">
+                                    <img src="https://via.placeholder.com/80x45/FFD166/FFFFFF?text=▶" alt="Thumbnail" class="img-fluid rounded">
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Shape Hunt Adventure</h6>
+                                    <small class="text-muted">10:00</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="related-video p-2 border rounded" onclick="loadVideo('animal_friends')">
+                            <div class="d-flex">
+                                <div class="me-2" style="min-width: 80px;">
+                                    <img src="https://via.placeholder.com/80x45/96E6A1/FFFFFF?text=▶" alt="Thumbnail" class="img-fluid rounded">
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">Our Animal Friends</h6>
+                                    <small class="text-muted">12:00</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-download"></i> Download Resources</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-primary" onclick="downloadResource('worksheet')">
+                                <i class="fas fa-file-pdf"></i> Alphabet Worksheet (PDF)
+                            </button>
+                            <button class="btn btn-outline-success" onclick="downloadResource('coloring')">
+                                <i class="fas fa-paint-brush"></i> Coloring Pages (PDF)
+                            </button>
+                            <button class="btn btn-outline-info" onclick="downloadResource('flashcards')">
+                                <i class="fas fa-cards"></i> Flash Cards (PDF)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center py-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 MomEase - Smart Kids & Home Management Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Video control functions
+        function togglePlayPause() {
+            alert("Toggling play/pause");
+        }
+        
+        function toggleVolume() {
+            alert("Toggling volume");
+        }
+        
+        function toggleFullscreen() {
+            alert("Toggling fullscreen");
+        }
+        
+        function showCaptions() {
+            alert("Showing captions");
+        }
+        
+        // Video loading function
+        function loadVideo(videoId) {
+            alert(`Loading video: ${videoId}`);
+            // In a real app, this would load the selected video
+        }
+        
+        // Download function
+        function downloadResource(type) {
+            alert(`Downloading ${type} resource`);
+            // In a real app, this would trigger a file download
+        }
+        
+        // Quiz function
+        function checkAnswer(button, isCorrect) {
+            // Reset all buttons
+            document.querySelectorAll('.btn-outline-primary').forEach(btn => {
+                btn.classList.remove('btn-success', 'btn-danger');
+            });
+            
+            const feedback = document.getElementById('quiz-feedback');
+            
+            if (isCorrect) {
+                button.classList.remove('btn-outline-primary');
+                button.classList.add('btn-success');
+                feedback.innerHTML = '<div class="alert alert-success"><i class="fas fa-check-circle"></i> Correct! C comes after B.</div>';
+            } else {
+                button.classList.remove('btn-outline-primary');
+                button.classList.add('btn-danger');
+                feedback.innerHTML = '<div class="alert alert-danger"><i class="fas fa-times-circle"></i> Try again! Think about the alphabet order.</div>';
+            }
+        }
+    </script>
+</body>
+</html>

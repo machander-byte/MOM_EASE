@@ -1,0 +1,711 @@
+<!-- Extends base template -->
+<!-- In Flask, we would include this differently, but for now we'll make it a standalone page -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Corner - MomEase</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts for Telugu -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu&display=swap" rel="stylesheet">
+    <!-- Playful CSS -->
+    <link href="../static/css/playful.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffd166;
+            --light-color: #f7f9fc;
+            --dark-color: #1a1a2e;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--light-color) 0%, #e0f7fa 100%);
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', Noto Sans Telugu, sans-serif;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: 15px;
+            margin: 1rem 0;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .gradient-card-pink {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            border: none;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .gradient-card-blue {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            border: none;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .gradient-card-green {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            border: none;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .gradient-card-purple {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            border: none;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .gradient-card-orange {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            border: none;
+            color: #333;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .shadow-soft {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .module-card {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .module-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .module-card h5 {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .kids-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .floating-element {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        
+        .float-1 {
+            top: 10%;
+            left: 5%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .float-2 {
+            top: 20%;
+            right: 10%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .float-3 {
+            bottom: 15%;
+            left: 10%;
+            animation: float 7s ease-in-out infinite;
+        }
+        
+        .float-4 {
+            bottom: 25%;
+            right: 15%;
+            animation: float 9s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Progress bar styles */
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+        }
+        
+        .progress-bar {
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating animated elements -->
+    <div class="floating-element float-1">
+        <i class="fas fa-star fa-2x text-warning"></i>
+    </div>
+    <div class="floating-element float-2">
+        <i class="fas fa-heart fa-2x text-danger"></i>
+    </div>
+    <div class="floating-element float-3">
+        <i class="fas fa-cloud fa-2x text-primary"></i>
+    </div>
+    <div class="floating-element float-4">
+        <i class="fas fa-moon fa-2x text-secondary"></i>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="home.html">
+                <i class="fas fa-home-heart"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="routine.html">
+                            <i class="fas fa-calendar-alt"></i> Daily Routine
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="poems_stories.html">
+                            <i class="fas fa-book-open"></i> Poems & Stories
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="learning.html">
+                            <i class="fas fa-graduation-cap"></i> Learning Corner
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="parenting.html">
+                            <i class="fas fa-user-friends"></i> Parenting Zone
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="family.html">
+                            <i class="fas fa-users"></i> Family Management
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <!-- Language Switcher -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-language"></i> <span id="languageText">English</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="hi">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="te">తెలుగు</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> User
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="hero-section text-center fade-in">
+                    <h1><i class="fas fa-graduation-cap"></i> <span data-i18n="learning_corner">Learning Corner</span></h1>
+                    <p class="lead" data-i18n="interactive_learning_content">Interactive learning content for kids - alphabets, numbers, shapes, culture, and more</p>
+                    <p class="lead" data-i18n="click_category_start">Click on any category below to start learning!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4" id="categories-container">
+            <!-- Categories will be loaded here -->
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow-soft">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-book-reader"></i> <span data-i18n="featured_lessons">Featured Lessons</span></h5>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary me-2">
+                                <i class="fas fa-filter"></i> <span data-i18n="filter">Filter</span>
+                            </button>
+                            <button class="btn btn-sm btn-primary">
+                                <i class="fas fa-search"></i> <span data-i18n="search">Search</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row" id="featured-lessons-container">
+                            <!-- Featured lessons will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card shadow-soft mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-tv"></i> <span data-i18n="video_lessons">Video Lessons</span></h5>
+                    </div>
+                    <div class="card-body" id="video-lessons-container">
+                        <!-- Video lessons will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="card shadow-soft">
+                    <div class="card-header">
+                        <h5><i class="fas fa-memory"></i> <span data-i18n="flash_cards">Flash Cards</span></h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2" id="flash-cards-container">
+                            <!-- Flash cards will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4" id="progress-section">
+            <div class="col-12">
+                <div class="card shadow-soft">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-line"></i> <span data-i18n="learning_progress">Learning Progress</span></h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center" id="progress-container">
+                            <!-- Progress data will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center py-3 mt-5">
+        <div class="container">
+            <p>&copy; 2025 MomEase - Smart Kids & Home Management Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Language Switcher JS -->
+    <script src="../static/js/language-switcher.js"></script>
+    
+    <script>
+        // Fetch learning content when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            fetchLearningContent();
+        });
+
+        // Fetch learning content from API
+        function fetchLearningContent() {
+            // For file-based portal, we'll use sample data directly
+            showSampleData();
+        }
+
+        // Show sample data for file-based portal
+        function showSampleData() {
+            const sampleData = {
+                categories: [
+                    {
+                        id: "alphabets",
+                        title: "Alphabets",
+                        icon: "fas fa-font",
+                        description: "Learn both capital and small letters A to Z with phonics, writing practice, and pronunciation",
+                        color: "pink"
+                    },
+                    {
+                        id: "numbers",
+                        title: "Numbers",
+                        icon: "fas fa-sort-numeric-up",
+                        description: "Counting 1-20, addition, subtraction, and basic math with interactive activities",
+                        color: "blue"
+                    },
+                    {
+                        id: "shapes",
+                        title: "Shapes",
+                        icon: "fas fa-shapes",
+                        description: "Geometric shapes: circle, square, triangle, rectangle, and more with drawing practice",
+                        color: "green"
+                    }
+                ],
+                featuredLessons: [
+                    {
+                        id: "fruits_counting",
+                        title: "Counting with Fruits",
+                        description: "Learn numbers 1-10 with colorful fruits and interactive exercises",
+                        icon: "fas fa-apple-alt",
+                        category: "numbers",
+                        difficulty: "Beginner",
+                        duration: "10 mins",
+                        completed: true,
+                        ageGroup: "3-5 years"
+                    },
+                    {
+                        id: "basic_shapes",
+                        title: "Basic Shapes",
+                        description: "Identify circles, squares, triangles, and more with fun activities",
+                        icon: "fas fa-circle",
+                        category: "shapes",
+                        difficulty: "Beginner",
+                        duration: "12 mins",
+                        completed: true,
+                        ageGroup: "3-5 years"
+                    }
+                ],
+                videoLessons: [
+                    {
+                        id: "abc_song",
+                        title: "ABC Song with Animations",
+                        description: "Learn alphabets with fun songs and colorful animations",
+                        thumbnail: "fas fa-play-circle",
+                        category: "alphabets",
+                        duration: "5 mins",
+                        views: "1.2M",
+                        ageGroup: "2-5 years"
+                    },
+                    {
+                        id: "counting_20",
+                        title: "Counting to 20",
+                        description: "Interactive counting lesson with objects and animals",
+                        thumbnail: "fas fa-play-circle",
+                        category: "numbers",
+                        duration: "8 mins",
+                        views: "850K",
+                        ageGroup: "3-6 years"
+                    }
+                ],
+                flashCards: [
+                    {
+                        id: "alphabet_cards",
+                        title: "Alphabet Flash Cards",
+                        icon: "fas fa-font",
+                        category: "alphabets",
+                        totalCards: 26,
+                        newCards: 4
+                    },
+                    {
+                        id: "number_cards",
+                        title: "Number Flash Cards",
+                        icon: "fas fa-sort-numeric-up",
+                        category: "numbers",
+                        totalCards: 20,
+                        newCards: 0
+                    }
+                ]
+            };
+            
+            updateCategories(sampleData.categories);
+            updateFeaturedLessons(sampleData.featuredLessons);
+            updateVideoLessons(sampleData.videoLessons);
+            updateFlashCards(sampleData.flashCards);
+            // Removed progress tracking as per user preference
+        }
+
+        // Update categories section
+        function updateCategories(categories) {
+            const container = document.getElementById('categories-container');
+            if (!container) return;
+            
+            let html = '';
+            categories.forEach(category => {
+                html += `
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card text-center gradient-card-${category.color} shadow-soft h-100" onclick="exploreCategory('${category.id}', '${category.title}')">
+                        <div class="card-body">
+                            <i class="${category.icon} fa-2x mb-3"></i>
+                            <h5>${category.title}</h5>
+                            <p class="mb-2">${category.description}</p>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Update featured lessons section
+        function updateFeaturedLessons(lessons) {
+            const container = document.getElementById('featured-lessons-container');
+            if (!container) return;
+            
+            let html = '';
+            lessons.forEach(lesson => {
+                const completedClass = lesson.completed ? 'btn-success' : 'btn-primary';
+                const completedText = lesson.completed ? 'Completed' : 'Start Lesson';
+                
+                html += `
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="display-3 text-${getLessonColor(lesson.category)}">
+                                    <i class="${lesson.icon}"></i>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge bg-secondary">${lesson.difficulty}</span>
+                                    <br>
+                                    <small class="text-muted">${lesson.ageGroup}</small>
+                                </div>
+                            </div>
+                            <h5>${lesson.title}</h5>
+                            <p class="text-muted">${lesson.description}</p>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-muted">${lesson.duration}</span>
+                                ${lesson.completed ? '<span class="badge bg-success">Completed</span>' : ''}
+                            </div>
+                            <button class="btn btn-sm ${completedClass}" onclick="startLesson('${lesson.id}')">${completedText}</button>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Update video lessons section
+        function updateVideoLessons(videos) {
+            const container = document.getElementById('video-lessons-container');
+            if (!container) return;
+            
+            let html = '';
+            videos.forEach(video => {
+                html += `
+                <div class="kids-section p-3 mb-3">
+                    <div class="ratio ratio-16x9">
+                        <div class="bg-light rounded d-flex align-items-center justify-content-center position-relative" onclick="playVideo('${video.id}')" style="cursor: pointer;">
+                            <i class="${video.thumbnail} fa-3x text-muted"></i>
+                            <div class="position-absolute top-50 start-50 translate-middle">
+                                <i class="fas fa-play-circle fa-3x text-primary opacity-75"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <h6 class="mt-2">${video.title}</h6>
+                    <p class="small text-muted mb-1">${video.description}</p>
+                    <div class="d-flex justify-content-between">
+                        <small class="text-muted">${video.duration}</small>
+                        <small class="text-muted">${video.views} views</small>
+                    </div>
+                    <small class="text-muted">${video.ageGroup}</small>
+                </div>`;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Update flash cards section
+        function updateFlashCards(cards) {
+            const container = document.getElementById('flash-cards-container');
+            if (!container) return;
+            
+            let html = '';
+            cards.forEach(card => {
+                const newBadge = card.newCards > 0 ? `<span class="badge bg-danger ms-2">${card.newCards} new</span>` : '';
+                html += `
+                <button class="btn btn-outline-${getCardColor(card.category)} d-flex justify-content-between align-items-center mb-2" onclick="openFlashCard('${card.id}')">
+                    <span><i class="${card.icon}"></i> ${card.title}</span>
+                    <div>
+                        <small class="text-muted me-2">${card.totalCards} cards</small>
+                        ${newBadge}
+                    </div>
+                </button>`;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Update progress section
+        function updateProgress(categories) {
+            // Removed progress tracking as per user preference
+            const container = document.getElementById('progress-container');
+            if (container) {
+                container.innerHTML = '';
+            }
+        }
+
+        // Helper functions for colors
+        function getLessonColor(category) {
+            const colors = {
+                'alphabets': 'primary',
+                'numbers': 'success',
+                'shapes': 'info',
+                'colors': 'warning',
+                'animals': 'danger',
+                'culture': 'primary',
+                'festivals': 'success',
+                'values': 'info'
+            };
+            return colors[category] || 'primary';
+        }
+
+        function getCardColor(category) {
+            const colors = {
+                'alphabets': 'primary',
+                'numbers': 'success',
+                'shapes': 'info',
+                'colors': 'warning',
+                'animals': 'danger',
+                'values': 'primary'
+            };
+            return colors[category] || 'primary';
+        }
+
+        function getProgressColor(id) {
+            // Removed progress tracking as per user preference
+            return 'primary';
+        }
+
+        // Action functions for file-based portal
+        function viewCategory(categoryId) {
+            // Navigate to the category learning page
+            // For file-based portal, we need to construct the file path
+            if (categoryId) {
+                // Map category IDs to their respective HTML files
+                const categoryFiles = {
+                    'alphabets': 'learning_alphabets.html',
+                    'numbers': 'learning_numbers.html',
+                    'shapes': 'learning_shapes.html'
+                };
+                
+                const fileName = categoryFiles[categoryId] || 'learning_category.html';
+                window.location.href = fileName;
+            }
+        }
+        
+        // Enhanced category viewing with animation
+        function exploreCategory(categoryId, categoryName) {
+            // Add a visual effect
+            const card = event.currentTarget;
+            card.style.transform = 'scale(0.95)';
+            card.style.transition = 'all 0.3s ease';
+            
+            // Show a notification
+            showNotification(`Loading ${categoryName} learning content...`);
+            
+            // Navigate after a short delay for visual effect
+            setTimeout(() => {
+                viewCategory(categoryId);
+            }, 500);
+        }
+        
+        // Show notification function
+        function showNotification(message) {
+            // Create notification element if it doesn't exist
+            let notification = document.getElementById('learning-notification');
+            if (!notification) {
+                notification = document.createElement('div');
+                notification.id = 'learning-notification';
+                notification.style.position = 'fixed';
+                notification.style.top = '20px';
+                notification.style.right = '20px';
+                notification.style.backgroundColor = '#4ecdc4';
+                notification.style.color = 'white';
+                notification.style.padding = '15px 20px';
+                notification.style.borderRadius = '8px';
+                notification.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+                notification.style.zIndex = '1000';
+                notification.style.opacity = '0';
+                notification.style.transition = 'opacity 0.3s ease';
+                document.body.appendChild(notification);
+            }
+            
+            // Show message
+            notification.textContent = message;
+            notification.style.opacity = '1';
+            
+            // Hide after 2 seconds
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 2000);
+        }
+
+        function startLesson(lessonId) {
+            // For file-based portal, we can't navigate to specific lessons
+            alert("In the file-based portal, please visit the specific lesson page directly.");
+        }
+
+        function playVideo(videoId) {
+            // For file-based portal, we can't navigate to specific videos
+            alert("In the file-based portal, please visit the specific video page directly.");
+        }
+
+        function openFlashCard(cardId) {
+            // For file-based portal, we can't navigate to specific flash cards
+            alert("In the file-based portal, please visit the specific flash card page directly.");
+        }
+
+        // Educational content functions
+        function startCategoryLesson(lessonId) {
+            // For file-based portal, we can't navigate to specific lessons
+            alert("In the file-based portal, please visit the specific lesson page directly.");
+        }
+    </script>
+    
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

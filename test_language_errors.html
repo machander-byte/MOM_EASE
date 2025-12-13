@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Error Test</title>
+</head>
+<body>
+    <h1>Language Error Test</h1>
+    <p>This page tests if there are any JavaScript errors preventing language switching.</p>
+    
+    <div id="results"></div>
+    
+    <script>
+        window.onerror = function(message, source, lineno, colno, error) {
+            document.getElementById('results').innerHTML += 
+                `<p><strong>Error:</strong> ${message}<br>
+                <strong>Source:</strong> ${source}<br>
+                <strong>Line:</strong> ${lineno}</p>`;
+        };
+        
+        window.addEventListener('error', function(e) {
+            document.getElementById('results').innerHTML += 
+                `<p><strong>Script Error:</strong> ${e.message}<br>
+                <strong>Filename:</strong> ${e.filename}<br>
+                <strong>Line:</strong> ${e.lineno}</p>`;
+        });
+    </script>
+    
+    <script src="./static/js/language-switcher.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('results').innerHTML += '<p>DOM Loaded Successfully</p>';
+            
+            // Test if functions are available
+            const functions = ['switchLanguage', 'translate', 'getCurrentLanguage', 'updatePageLanguage'];
+            functions.forEach(func => {
+                if (typeof window[func] === 'function') {
+                    document.getElementById('results').innerHTML += 
+                        `<p>${func}: Available</p>`;
+                } else {
+                    document.getElementById('results').innerHTML += 
+                        `<p>${func}: NOT AVAILABLE</p>`;
+                }
+            });
+            
+            // Test language data
+            try {
+                if (typeof languageData !== 'undefined') {
+                    document.getElementById('results').innerHTML += 
+                        `<p>languageData: Available (${Object.keys(languageData).length} languages)</p>`;
+                } else {
+                    document.getElementById('results').innerHTML += 
+                        `<p>languageData: NOT AVAILABLE</p>`;
+                }
+            } catch (e) {
+                document.getElementById('results').innerHTML += 
+                    `<p>Error accessing languageData: ${e.message}</p>`;
+            }
+            
+            // Test language names
+            try {
+                if (typeof languageNames !== 'undefined') {
+                    document.getElementById('results').innerHTML += 
+                        `<p>languageNames: Available (${Object.keys(languageNames).length} languages)</p>`;
+                } else {
+                    document.getElementById('results').innerHTML += 
+                        `<p>languageNames: NOT AVAILABLE</p>`;
+                }
+            } catch (e) {
+                document.getElementById('results').innerHTML += 
+                    `<p>Error accessing languageNames: ${e.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>

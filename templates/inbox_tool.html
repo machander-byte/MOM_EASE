@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages Inbox - MomEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../static/css/playful.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../home_standalone.html">
+                <i class="fas fa-home-heart text-primary"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../home_standalone.html">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../dashboard_standalone.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="routine.html">
+                            <i class="fas fa-calendar-alt"></i> Daily Routine
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="poems_stories.html">
+                            <i class="fas fa-book-open"></i> Poems & Stories
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-tools"></i> Tools
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="calendar_tool.html">Calendar</a></li>
+                            <li><a class="dropdown-item" href="health_tool.html">Health Tracker</a></li>
+                            <li><a class="dropdown-item" href="budget_tool.html">Budget Tracker</a></li>
+                            <li><a class="dropdown-item" href="notes_tool.html">Notes & Reminders</a></li>
+                            <li><a class="dropdown-item" href="sessions_tool.html">Learning Sessions</a></li>
+                            <li><a class="dropdown-item" href="inbox_tool.html">Messages</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="quick_tools.html">Quick Tools Hub</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-language"></i> <span id="languageText">English</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="hi">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="te">తెలుగు</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> <span id="usernameDisplay">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="profile.html">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <div class="hero-section text-center fade-in">
+            <h1><i class="fas fa-envelope"></i> Messages Inbox</h1>
+            <p class="lead">Communicate with family members and teachers</p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="card shadow-soft">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-inbox"></i> Folders</h5>
+                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#composeModal">
+                            <i class="fas fa-plus"></i> Compose
+                        </button>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a href="#" class="list-group-item list-group-item-action active">
+                            <i class="fas fa-inbox me-2"></i> Inbox <span class="badge bg-primary float-end">12</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <i class="fas fa-paper-plane me-2"></i> Sent
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <i class="fas fa-star me-2"></i> Starred
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <i class="fas fa-trash-alt me-2"></i> Trash
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <i class="fas fa-user-friends me-2"></i> Family Group
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <i class="fas fa-school me-2"></i> School Contacts
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="card shadow-soft mt-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-users"></i> Contacts</h5>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <i class="fas fa-user-circle fa-2x text-primary"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">John Patel</h6>
+                                    <small class="text-muted">Father</small>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <i class="fas fa-user-circle fa-2x text-success"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">Priya Patel</h6>
+                                    <small class="text-muted">Mother</small>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <i class="fas fa-chalkboard-teacher fa-2x text-info"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">Mrs. Sharma</h6>
+                                    <small class="text-muted">Sarah's Teacher</small>
+                                </div>
+                            </div>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <i class="fas fa-chalkboard-teacher fa-2x text-warning"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">Mr. Kumar</h6>
+                                    <small class="text-muted">Rohan's Teacher</small>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-8">
+                <div class="card shadow-soft">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-inbox"></i> Inbox</h5>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary me-1">
+                                <i class="fas fa-sync"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="message-item border-bottom p-3 hover-effect">
+                            <div class="d-flex">
+                                <div class="me-3">
+                                    <i class="fas fa-chalkboard-teacher fa-2x text-info"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="mb-1">Mrs. Sharma <span class="badge bg-primary">School</span></h6>
+                                        <small class="text-muted">2 hours ago</small>
+                                    </div>
+                                    <h6 class="mb-1">Parent-Teacher Meeting Reminder</h6>
+                                    <p class="mb-0 text-muted">Just a reminder about our scheduled meeting tomorrow at 3:00 PM...</p>
+                                </div>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-star"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="message-item border-bottom p-3 hover-effect bg-light">
+                            <div class="d-flex">
+                                <div class="me-3">
+                                    <i class="fas fa-user-circle fa-2x text-success"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="mb-1">John Patel <span class="badge bg-success">Family</span></h6>
+                                        <small class="text-muted">Yesterday</small>
+                                    </div>
+                                    <h6 class="mb-1">Grocery List</h6>
+                                    <p class="mb-0 text-muted">Don't forget to pick up milk, bread, and fruits on your way home...</p>
+                                </div>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-star"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="message-item border-bottom p-3 hover-effect">
+                            <div class="d-flex">
+                                <div class="me-3">
+                                    <i class="fas fa-chalkboard-teacher fa-2x text-warning"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="mb-1">Mr. Kumar <span class="badge bg-primary">School</span></h6>
+                                        <small class="text-muted">Dec 10</small>
+                                    </div>
+                                    <h6 class="mb-1">Rohan's Progress Report</h6>
+                                    <p class="mb-0 text-muted">I'm pleased to share Rohan's progress report for this quarter...</p>
+                                </div>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-star"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="message-item border-bottom p-3 hover-effect">
+                            <div class="d-flex">
+                                <div class="me-3">
+                                    <i class="fas fa-user-circle fa-2x text-primary"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="mb-1">Priya Patel <span class="badge bg-success">Family</span></h6>
+                                        <small class="text-muted">Dec 9</small>
+                                    </div>
+                                    <h6 class="mb-1">Weekend Plans</h6>
+                                    <p class="mb-0 text-muted">Let's plan a family outing to the zoo this weekend...</p>
+                                </div>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-star"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="message-item p-3 hover-effect">
+                            <div class="d-flex">
+                                <div class="me-3">
+                                    <i class="fas fa-school fa-2x text-danger"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="mb-1">School Administration <span class="badge bg-danger">Official</span></h6>
+                                        <small class="text-muted">Dec 8</small>
+                                    </div>
+                                    <h6 class="mb-1">Holiday Schedule</h6>
+                                    <p class="mb-0 text-muted">Please note the revised holiday schedule for the upcoming break...</p>
+                                </div>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-star"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-center mt-3">
+                    <nav>
+                        <ul class="pagination">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Previous</a>
+                            </li>
+                            <li class="page-item active">
+                                <a class="page-link" href="#">1</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">2</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">3</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compose Message Modal -->
+    <div class="modal fade" id="composeModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-pencil-alt"></i> Compose Message</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">To</label>
+                            <select class="form-select">
+                                <option>Select recipient</option>
+                                <option>John Patel (Father)</option>
+                                <option>Priya Patel (Mother)</option>
+                                <option>Mrs. Sharma (Sarah's Teacher)</option>
+                                <option>Mr. Kumar (Rohan's Teacher)</option>
+                                <option>Family Group</option>
+                                <option>School Contacts</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Subject</label>
+                            <input type="text" class="form-control" placeholder="Message subject">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="6" placeholder="Write your message here..."></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Attachments (Optional)</label>
+                            <input type="file" class="form-control">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Language Switcher JS -->
+    <script src="../static/js/language-switcher.js"></script>
+    
+    <script>
+        // Initialize inbox functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize language switching
+            if (typeof updatePageLanguage === 'function') {
+                updatePageLanguage();
+            }
+            
+            // Set up language switching event listeners if not already set up
+            if (typeof switchLanguage === 'function') {
+                const languageItems = document.querySelectorAll('[data-lang]');
+                languageItems.forEach(item => {
+                    // Check if event listener is already attached
+                    if (!item.dataset.listenerAttached) {
+                        item.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            const lang = this.getAttribute('data-lang');
+                            switchLanguage(lang);
+                        });
+                        item.dataset.listenerAttached = 'true';
+                    }
+                });
+            }
+            
+            // Apply saved theme
+            const savedTheme = localStorage.getItem('selectedTheme');
+            if (savedTheme) {
+                document.body.classList.add(`theme-${savedTheme}`);
+            }
+            
+            // Handle logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('user');
+                    window.location.href = '../home_standalone.html';
+                });
+            }
+            
+            // Display user information
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && user.username) {
+                const usernameDisplay = document.getElementById('usernameDisplay');
+                if (usernameDisplay) {
+                    usernameDisplay.textContent = user.username;
+                }
+            }
+            
+            // Handle send message button
+            const sendMessageBtn = document.querySelector('.modal-footer .btn-primary');
+            if (sendMessageBtn) {
+                sendMessageBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form values
+                    const toSelect = document.querySelector('#composeModal select');
+                    const subjectInput = document.querySelector('#composeModal input[type="text"]');
+                    const messageTextarea = document.querySelector('#composeModal textarea');
+                    
+                    const to = toSelect ? toSelect.value : '';
+                    const subject = subjectInput ? subjectInput.value : '';
+                    const message = messageTextarea ? messageTextarea.value : '';
+                    
+                    // Simple validation
+                    if (!to || to === 'Select recipient') {
+                        alert('Please select a recipient');
+                        return;
+                    }
+                    
+                    if (!subject.trim()) {
+                        alert('Please enter a subject');
+                        return;
+                    }
+                    
+                    if (!message.trim()) {
+                        alert('Please enter a message');
+                        return;
+                    }
+                    
+                    // Simulate sending message (in a real app, this would be an AJAX call)
+                    console.log('Sending message:', { to, subject, message });
+                    
+                    // Show success message
+                    alert('Message sent successfully!');
+                    
+                    // Reset form and close modal
+                    if (toSelect) toSelect.selectedIndex = 0;
+                    if (subjectInput) subjectInput.value = '';
+                    if (messageTextarea) messageTextarea.value = '';
+                    
+                    // Close the modal
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('composeModal'));
+                    if (modal) {
+                        modal.hide();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

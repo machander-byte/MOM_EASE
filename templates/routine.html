@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Routine - MomEase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts for Telugu -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu&display=swap" rel="stylesheet">
+    <link href="../static/css/playful.css" rel="stylesheet">
+    <style>
+        /* Colorful routine styling */
+        .routine-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .routine-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .routine-header {
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+            color: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+        }
+        
+        /* Colorful task cards */
+        .task-card {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-left: 5px solid #4ECDC4;
+        }
+        
+        .task-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Color coding for different routine sections */
+        .morning-task {
+            border-left-color: #FF6B6B;
+        }
+        
+        .study-task {
+            border-left-color: #4ECDC4;
+        }
+        
+        .sleep-task {
+            border-left-color: #9B5DE5;
+        }
+        
+        .meal-task {
+            border-left-color: #FFD166;
+        }
+        
+        .activity-task {
+            border-left-color: #06D6A0;
+        }
+        
+        /* Gradient badges */
+        .badge-morning {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E) !important;
+        }
+        
+        .badge-study {
+            background: linear-gradient(135deg, #4ECDC4, #7EDDD6) !important;
+        }
+        
+        .badge-sleep {
+            background: linear-gradient(135deg, #9B5DE5, #B47DFA) !important;
+        }
+        
+        .badge-meal {
+            background: linear-gradient(135deg, #FFD166, #FFAA33) !important;
+        }
+        
+        .badge-activity {
+            background: linear-gradient(135deg, #06D6A0, #00BBF9) !important;
+        }
+        
+        /* Progress cards */
+        .progress-card {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        /* Icon backgrounds */
+        .icon-bg {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .icon-morning {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+        }
+        
+        .icon-study {
+            background: linear-gradient(135deg, #4ECDC4, #7EDDD6);
+        }
+        
+        .icon-sleep {
+            background: linear-gradient(135deg, #9B5DE5, #B47DFA);
+        }
+        
+        .icon-meal {
+            background: linear-gradient(135deg, #FFD166, #FFAA33);
+        }
+        
+        .icon-activity {
+            background: linear-gradient(135deg, #06D6A0, #00BBF9);
+        }
+        
+        /* Stats cards */
+        .stats-card {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Form styling */
+        .routine-form {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Button styling */
+        .btn-routine {
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-save {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+            color: white;
+        }
+        
+        .btn-add {
+            background: linear-gradient(135deg, #4ECDC4, #7EDDD6);
+            color: white;
+        }
+        
+        .btn-view {
+            background: linear-gradient(135deg, #9B5DE5, #B47DFA);
+            color: white;
+        }
+        
+        /* Hero section */
+        .hero-routine {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            color: white;
+            border-radius: 30px;
+            padding: 2.5rem;
+            margin: 1.5rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Decorative elements */
+        .decoration {
+            position: absolute;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .decoration-star {
+            font-size: 2.5rem;
+            top: 20px;
+            right: 30px;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .decoration-heart {
+            font-size: 2rem;
+            bottom: 30px;
+            left: 40px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-routine {
+                padding: 1.5rem;
+            }
+            
+            .task-card {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="../home_standalone.html">
+                <i class="fas fa-home-heart text-primary"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../home_standalone.html">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="routine.html">
+                            <i class="fas fa-calendar-alt"></i> Daily Routine
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="poems_stories.html">
+                            <i class="fas fa-book-open"></i> Poems & Stories
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-tools"></i> Tools
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="../quick_tools.html">Quick Tools Hub</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-language"></i> <span id="languageText" data-i18n="nav_language">English</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="hi">हिंदी</a></li>
+                            <li><a class="dropdown-item" href="#" data-lang="te">తెలుగు</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> User
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="../profile.html">
+                                <i class="fas fa-user-circle"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4">
+        <div class="hero-routine text-center fade-in">
+            <div class="decoration decoration-star">★</div>
+            <div class="decoration decoration-heart">❤</div>
+            <h1><i class="fas fa-calendar-alt"></i> <span data-i18n="daily_routine_planner">Daily Routine Planner</span></h1>
+            <p class="lead" data-i18n="create_manage_routines">Create and manage your kids' daily schedules with fun activities</p>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-3 col-6">
+                <div class="stats-card text-center p-3 h-100">
+                    <i class="fas fa-sun fa-2x text-danger mb-2"></i>
+                    <h5 data-i18n="morning">Morning</h5>
+                    <h4>8</h4>
+                    <p class="mb-0 text-muted" data-i18n="tasks">tasks</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stats-card text-center p-3 h-100">
+                    <i class="fas fa-book-open fa-2x text-success mb-2"></i>
+                    <h5 data-i18n="study">Study</h5>
+                    <h4>6</h4>
+                    <p class="mb-0 text-muted" data-i18n="sessions">sessions</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stats-card text-center p-3 h-100">
+                    <i class="fas fa-moon fa-2x text-purple mb-2"></i>
+                    <h5 data-i18n="sleep">Sleep</h5>
+                    <h4>4</h4>
+                    <p class="mb-0 text-muted" data-i18n="routines">routines</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stats-card text-center p-3 h-100">
+                    <i class="fas fa-chart-line fa-2x text-info mb-2"></i>
+                    <h5 data-i18n="progress">Progress</h5>
+                    <h4>85%</h4>
+                    <p class="mb-0 text-muted" data-i18n="completed">completed</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="routine-section">
+                    <h4><i class="fas fa-cloud-sun"></i> <span data-i18n="morning_routine">Morning Routine</span></h4>
+                    <div class="task-card morning-task p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-bg icon-morning">
+                                    <i class="fas fa-tooth text-white"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0" data-i18n="brush_teeth">Brush Teeth</h5>
+                                    <p class="mb-0 text-muted" data-i18n="brush_teeth_time">7:00 AM - 7:10 AM</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-morning" data-i18n="morning">Morning</span>
+                        </div>
+                        <p class="mt-2 mb-0" data-i18n="brush_teeth_instructions">Brush teeth for 2 minutes with fluoride toothpaste</p>
+                        <div class="mt-2">
+                            <button class="btn btn-sm btn-success mark-complete">
+                                <i class="fas fa-check"></i> Mark Complete
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-task ms-2">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="task-card morning-task p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-bg icon-morning">
+                                    <i class="fas fa-shower text-white"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0" data-i18n="morning_bath">Morning Bath</h5>
+                                    <p class="mb-0 text-muted" data-i18n="morning_bath_time">7:10 AM - 7:30 AM</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-morning" data-i18n="morning">Morning</span>
+                        </div>
+                        <p class="mt-2 mb-0" data-i18n="morning_bath_instructions">Quick shower and get dressed for the day</p>
+                        <div class="mt-2">
+                            <button class="btn btn-sm btn-success mark-complete">
+                                <i class="fas fa-check"></i> Mark Complete
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-task ms-2">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="task-card morning-task p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-bg icon-morning">
+                                    <i class="fas fa-utensils text-white"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Breakfast</h5>
+                                    <p class="mb-0 text-muted">7:30 AM - 8:00 AM</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-morning">Morning</span>
+                        </div>
+                        <p class="mt-2 mb-0">Healthy breakfast with fruits and milk</p>
+                        <div class="mt-2">
+                            <button class="btn btn-sm btn-success mark-complete">
+                                <i class="fas fa-check"></i> Mark Complete
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-task ms-2">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="routine-section">
+                    <h4><i class="fas fa-book"></i> Study Time</h4>
+                    <div class="task-card study-task p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-bg icon-study">
+                                    <i class="fas fa-calculator text-white"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Mathematics</h5>
+                                    <p class="mb-0 text-muted">9:00 AM - 9:45 AM</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-study">Study</span>
+                        </div>
+                        <p class="mt-2 mb-0">Practice multiplication tables and solve problems</p>
+                        <div class="mt-2">
+                            <button class="btn btn-sm btn-success mark-complete">
+                                <i class="fas fa-check"></i> Mark Complete
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-task ms-2">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="task-card study-task p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-bg icon-study">
+                                    <i class="fas fa-book-reader text-white"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">English Reading</h5>
+                                    <p class="mb-0 text-muted">10:00 AM - 10:45 AM</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-study">Study</span>
+                        </div>
+                        <p class="mt-2 mb-0">Read chapter 5 from the English textbook</p>
+                        <div class="mt-2">
+                            <button class="btn btn-sm btn-success mark-complete">
+                                <i class="fas fa-check"></i> Mark Complete
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-task ms-2">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="routine-section">
+                    <h4><i class="fas fa-moon"></i> Sleep Routine</h4>
+                    <div class="task-card sleep-task p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-bg icon-sleep">
+                                    <i class="fas fa-book-open text-white"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Bedtime Story</h5>
+                                    <p class="mb-0 text-muted">8:00 PM - 8:30 PM</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-sleep">Sleep</span>
+                        </div>
+                        <p class="mt-2 mb-0">Read a bedtime story together</p>
+                        <div class="mt-2">
+                            <button class="btn btn-sm btn-success mark-complete">
+                                <i class="fas fa-check"></i> Mark Complete
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-task ms-2">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="task-card sleep-task p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-bg icon-sleep">
+                                    <i class="fas fa-lightbulb text-white"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">Lights Out</h5>
+                                    <p class="mb-0 text-muted">8:30 PM</p>
+                                </div>
+                            </div>
+                            <span class="badge badge-sleep">Sleep</span>
+                        </div>
+                        <p class="mt-2 mb-0">Turn off lights and go to sleep</p>
+                        <div class="mt-2">
+                            <button class="btn btn-sm btn-success mark-complete">
+                                <i class="fas fa-check"></i> Mark Complete
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-task ms-2">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="routine-form mb-4">
+                    <h5><i class="fas fa-plus-circle"></i> Add New Task</h5>
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Task Name</label>
+                            <input type="text" class="form-control" placeholder="e.g., Brush Teeth">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <select class="form-select">
+                                <option>Morning Routine</option>
+                                <option>Study Time</option>
+                                <option>Sleep Routine</option>
+                                <option>Meals</option>
+                                <option>Activities</option>
+                            </select>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Start Time</label>
+                                <input type="time" class="form-control">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">End Time</label>
+                                <input type="time" class="form-control">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" rows="2" placeholder="Task details"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-add w-100">
+                            <i class="fas fa-plus"></i> Add Task
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="card progress-card">
+                    <div class="card-header bg-primary text-white">
+                        <h5><i class="fas fa-chart-bar"></i> Weekly Progress</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Monday</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress mb-3">
+                            <div class="progress-bar" role="progressbar" style="width: 85%"></div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tuesday</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 92%"></div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Wednesday</span>
+                            <span>78%</span>
+                        </div>
+                        <div class="progress mb-3">
+                            <div class="progress-bar bg-info" role="progressbar" style="width: 78%"></div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <span>Thursday</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar bg-warning" role="progressbar" style="width: 88%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Language Switcher JS -->
+    <script src="../static/js/language-switcher.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Language switching is handled by language-switcher.js
+            // No additional setup needed here
+            
+            // Apply saved theme
+            const savedTheme = localStorage.getItem('selectedTheme');
+            if (savedTheme) {
+                document.body.classList.add(`theme-${savedTheme}`);
+            }
+            
+            // Handle logout
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    localStorage.removeItem('user');
+                    window.location.href = '../home_standalone.html';
+                });
+            }
+            
+            // Handle form submission for adding new tasks
+            const taskForm = document.querySelector('.routine-form form');
+            if (taskForm) {
+                taskForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form values
+                    const taskName = this.querySelector('input[type="text"]').value;
+                    const category = this.querySelector('select').value;
+                    const startTime = this.querySelector('input[type="time"]:nth-of-type(1)').value;
+                    const endTime = this.querySelector('input[type="time"]:nth-of-type(2)').value;
+                    const description = this.querySelector('textarea').value;
+                    
+                    if (taskName.trim() === '') {
+                        alert('Please enter a task name');
+                        return;
+                    }
+                    
+                    // Create new task element
+                    const taskCard = document.createElement('div');
+                    taskCard.className = 'task-card p-3';
+                    
+                    // Determine category class
+                    let categoryClass = '';
+                    let badgeClass = '';
+                    let iconClass = '';
+                    let icon = '';
+                    
+                    switch(category) {
+                        case 'Morning Routine':
+                            categoryClass = 'morning-task';
+                            badgeClass = 'badge-morning';
+                            iconClass = 'icon-morning';
+                            icon = 'fa-sun';
+                            break;
+                        case 'Study Time':
+                            categoryClass = 'study-task';
+                            badgeClass = 'badge-study';
+                            iconClass = 'icon-study';
+                            icon = 'fa-book';
+                            break;
+                        case 'Sleep Routine':
+                            categoryClass = 'sleep-task';
+                            badgeClass = 'badge-sleep';
+                            iconClass = 'icon-sleep';
+                            icon = 'fa-moon';
+                            break;
+                        case 'Meals':
+                            categoryClass = 'meal-task';
+                            badgeClass = 'badge-meal';
+                            iconClass = 'icon-meal';
+                            icon = 'fa-utensils';
+                            break;
+                        case 'Activities':
+                            categoryClass = 'activity-task';
+                            badgeClass = 'badge-activity';
+                            iconClass = 'icon-activity';
+                            icon = 'fa-gamepad';
+                            break;
+                        default:
+                            categoryClass = 'study-task';
+                            badgeClass = 'badge-study';
+                            iconClass = 'icon-study';
+                            icon = 'fa-book';
+                    }
+                    
+                    taskCard.classList.add(categoryClass);
+                    
+                    // Format time for display
+                    const timeDisplay = startTime && endTime ? `${startTime} - ${endTime}` : (startTime || 'Time not set');
+                    
+                    taskCard.innerHTML = `
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-bg ${iconClass}">
+                                    <i class="fas ${icon} text-white"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">${taskName}</h5>
+                                    <p class="mb-0 text-muted">${timeDisplay}</p>
+                                </div>
+                            </div>
+                            <span class="badge ${badgeClass}">${category.split(' ')[0]}</span>
+                        </div>
+                        <p class="mt-2 mb-0">${description || 'No description provided'}</p>
+                        <div class="mt-2">
+                            <button class="btn btn-sm btn-success mark-complete">
+                                <i class="fas fa-check"></i> Mark Complete
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-task ms-2">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    `;
+                    
+                    // Add to appropriate section
+                    let targetSection;
+                    switch(category) {
+                        case 'Morning Routine':
+                            targetSection = document.querySelector('.routine-section:nth-child(1)');
+                            break;
+                        case 'Study Time':
+                            targetSection = document.querySelector('.routine-section:nth-child(2)');
+                            break;
+                        case 'Sleep Routine':
+                            targetSection = document.querySelector('.routine-section:nth-child(3)');
+                            break;
+                        default:
+                            targetSection = document.querySelector('.routine-section:nth-child(2)');
+                    }
+                    
+                    if (targetSection) {
+                        targetSection.appendChild(taskCard);
+                    } else {
+                        // If section not found, add to first section
+                        document.querySelector('.routine-section').appendChild(taskCard);
+                    }
+                    
+                    // Add event listeners to new buttons
+                    const markCompleteBtn = taskCard.querySelector('.mark-complete');
+                    const deleteBtn = taskCard.querySelector('.delete-task');
+                    
+                    markCompleteBtn.addEventListener('click', function() {
+                        taskCard.style.opacity = '0.7';
+                        taskCard.style.borderLeftColor = '#28a745';
+                        markCompleteBtn.disabled = true;
+                        markCompleteBtn.innerHTML = '<i class="fas fa-check-circle"></i> Completed';
+                        alert(`${taskName} marked as complete!`);
+                    });
+                    
+                    deleteBtn.addEventListener('click', function() {
+                        if (confirm(`Are you sure you want to delete "${taskName}"?`)) {
+                            taskCard.remove();
+                            alert(`${taskName} has been deleted.`);
+                        }
+                    });
+                    
+                    // Reset form
+                    taskForm.reset();
+                    
+                    // Show success message
+                    alert(`Task "${taskName}" has been added successfully!`);
+                });
+            }
+            
+            // Add event listeners to existing mark complete and delete buttons
+            document.querySelectorAll('.mark-complete').forEach(button => {
+                button.addEventListener('click', function() {
+                    const taskCard = this.closest('.task-card');
+                    taskCard.style.opacity = '0.7';
+                    taskCard.style.borderLeftColor = '#28a745';
+                    this.disabled = true;
+                    this.innerHTML = '<i class="fas fa-check-circle"></i> Completed';
+                    const taskName = taskCard.querySelector('h5').textContent;
+                    alert(`${taskName} marked as complete!`);
+                });
+            });
+            
+            document.querySelectorAll('.delete-task').forEach(button => {
+                button.addEventListener('click', function() {
+                    const taskCard = this.closest('.task-card');
+                    const taskName = taskCard.querySelector('h5').textContent;
+                    if (confirm(`Are you sure you want to delete "${taskName}"?`)) {
+                        taskCard.remove();
+                        alert(`${taskName} has been deleted.`);
+                    }
+                });
+            });
+            
+            // Display user information
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (user && user.username) {
+                const usernameElements = document.querySelectorAll('.navbar-brand, .nav-link.dropdown-toggle');
+                usernameElements.forEach(el => {
+                    if (el.innerHTML.includes('User')) {
+                        el.innerHTML = el.innerHTML.replace('User', user.username);
+                    }
+                });
+            }
+        });
+    </script>
+    
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

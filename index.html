@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MomEase - Smart Kids & Home Management Portal</title>
+    <meta name="description" content="A multilingual portal for moms to manage kids' schedules, learning, and family activities in English, Hindi, and Telugu.">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for Telugu -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ffd166;
+            --light-color: #f7f9fc;
+            --dark-color: #1a535c;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, Noto Sans Telugu, sans-serif;
+            background-color: var(--light-color);
+            color: #333;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            padding: 10px 25px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #ff5252;
+            transform: translateY(-2px);
+        }
+        
+        footer {
+            background-color: white;
+            border-top: 1px solid #eee;
+            margin-top: 3rem;
+            padding: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-home-heart text-primary"></i> MomEase
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="templates/home.html">Enter Portal</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#languages">Languages</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container">
+        <div class="hero-section text-center">
+            <h1 class="display-4 fw-bold mb-3">Welcome to MomEase</h1>
+            <p class="lead mb-4">Your Smart Kids & Home Management Portal</p>
+            <p class="mb-4">Designed especially for moms to manage kids' schedules, learning, and family life in English, Hindi, and Telugu.</p>
+            <a href="register.html" class="btn btn-light btn-lg">
+                <i class="fas fa-arrow-right"></i> Get Started
+            </a>
+        </div>
+
+        <!-- Features Section -->
+        <section id="features" class="py-5">
+            <h2 class="text-center mb-5">Why Choose MomEase?</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="feature-icon text-primary">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h5>Kids Daily Routine</h5>
+                        <p class="text-muted">Manage morning routines, homework, water intake, exercise, and sleep schedules.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="feature-icon text-success">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h5>AI Poems & Stories</h5>
+                        <p class="text-muted">Generate fun poems, moral stories, and regional tales in multiple languages.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="feature-icon text-info">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h5>Learning Corner</h5>
+                        <p class="text-muted">Alphabets, numbers, shapes, Indian culture, festivals, and moral values.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="feature-icon text-warning">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h5>Parenting Zone</h5>
+                        <p class="text-muted">Health tips, nutrition advice, vaccination reminders, and growth tracking.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="feature-icon text-danger">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h5>Family Management</h5>
+                        <p class="text-muted">Grocery lists, budget tracker, meal planner, and event organizer.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card card p-4 text-center">
+                        <div class="feature-icon text-secondary">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5>Safety & SOS</h5>
+                        <p class="text-muted">Emergency contacts, doctor directory, and hospital locator.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Languages Section -->
+        <section id="languages" class="py-5 bg-light rounded-3 p-4 mb-5">
+            <h2 class="text-center mb-4">Multilingual Support</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <p class="lead">MomEase supports three languages for better accessibility:</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-4 mt-4">
+                        <div class="text-center">
+                            <div class="display-4 mb-2">🇺🇸</div>
+                            <h5>English</h5>
+                            <p class="text-muted">Global communication</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="display-4 mb-2">🇮🇳</div>
+                            <h5>हिंदी</h5>
+                            <p class="text-muted">India's most spoken language</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="display-4 mb-2">🇮🇳</div>
+                            <h5>తెలుగు</h5>
+                            <p class="text-muted">South India's prominent language</p>
+                        </div>
+                    </div>
+                    <p class="mt-4">Switch between languages with one click for a personalized experience.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-home-heart"></i> MomEase</h5>
+                    <p>A smart portal designed for modern moms to manage kids' routines, learning, and family activities with ease.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-decoration-none">Home</a></li>
+                        <li><a href="#features" class="text-decoration-none">Features</a></li>
+                        <li><a href="#languages" class="text-decoration-none">Languages</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Connect</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none"><i class="fab fa-facebook me-2"></i>Facebook</a></li>
+                        <li><a href="#" class="text-decoration-none"><i class="fab fa-instagram me-2"></i>Instagram</a></li>
+                        <li><a href="#" class="text-decoration-none"><i class="fab fa-twitter me-2"></i>Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p>&copy; 2025 MomEase - Smart Kids & Home Management Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
