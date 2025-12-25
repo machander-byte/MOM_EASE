@@ -1,4 +1,5 @@
 # MomEase - Smart Kids & Home Management Portal
+link of the portal https://mom-ease-gilt.vercel.app/
 
 A multilingual (Hindi + English + Telugu) portal designed specially for moms to manage kids' daily schedules, learning, and family activities.
 
